@@ -546,6 +546,20 @@ RECIPES["bcm_3d_wing_matrix"] = dict(
     nCycles=60000,
 )
 
+# ---- Low-Mach / laminar-bubble block, added on top of a GR recipe ------------------------
+# options.update(recipes.LOW_MACH) after recipes.options(...). Explained option by option, with the
+# runs, in docs/solver_tuning.md. Tested on the gr_2d_scalar ladder with matrix dissipation (NACA 0012,
+# Mach 0.05-0.2, Tu 0.03-0.5 %: 16 of 16; seven laminar-bubble cases at Mach 0.089, Re 2e5-1e6: 7 of 7)
+# and on gr_3d_wing_matrix (3D wing and wing-body cases at low Mach number).
+# In 3D set turbL2Convergence to 0: the 1e-8 gate is never met there.
+LOW_MACH = {
+    "ANKStallSwitchIters": 40,            # advance the phase on a stall; 20 costs +54 % at Mach 0.05, 10 fails
+    "ANKStallSwitchCharOff": True,        # stall in second-order coupled ANK -> low-Mach time step off
+    "turbL2Convergence": 1e-8,            # every transition equation 8 orders below its own peak (2D)
+    "ANKTransitionGlobalLambda": False,   # per-cell limiting of gamma and Re_theta_t updates
+    "ANKLinResMax": 0.9,                  # no CFL cut for an inexact linear solve at depth
+}
+
 DESCRIPTION = {
     "gr_2d_scalar": "GR 2D scalar: ANK -> CANK 1e-5 -> CSANK 1e-6, no NK (campaign 24, jobs 1962375-79)",
     "gr_2d_scalar_polar": "GR 2D scalar polars: ANK -> CANK 1e-2 -> CSANK 1e-5, no NK (24-B, jobs 1961834-39)",

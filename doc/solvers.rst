@@ -349,6 +349,34 @@ Because there are multiple solver algorithms available to solve the turbulence m
 If the ``turbKSP`` solver is being used, the users can set ``'ANKTurbKSPDebug'`` to ``True``, and monitor the information printed for each nonlinear turbulence iteration.
 All the fixes mentioned in this section will apply to the standalone ``turbKSP`` solver as it uses the same default algorithm with the ANK solver.
 
+Transition Models at Low Mach Number
+************************************
+
+This applies to the ``SA-noft2-Gamma-Retheta`` model at low Mach number, low free-stream turbulence intensity, or with a laminar separation bubble.
+Three failure modes were identified, and each has its own option.
+The complete guide, with the tested values, log excerpts and worked examples, is ``docs/solver_tuning.md``.
+
+The first failure mode is a stall just above a switch threshold.
+The total residual norm is dominated by the mean flow, so the transition equations can cycle while the total residual sits flat slightly above :py:data:`ANKCoupledSwitchTol` or :py:data:`ANKSecondOrdSwitchTol`, and the stronger formulation never starts.
+The log shows the segregated or first-order coupled solver at the CFL limit with full steps and no progress.
+Set :py:data:`ANKStallSwitchIters` to ``40``: the solver then advances to the coupled, and then to the second-order formulation, when the residual has not halved in 40 iterations.
+Moving the two thresholds by hand to a higher value did not work on these cases, and a wait of 10 iterations left the solver on a wrong state.
+
+The second failure mode is a floor at 7-8 orders of magnitude with a laminar separation bubble.
+The log shows the second-order coupled solver at the CFL limit, full steps, a linear residual at its target, and a density residual that wanders around a fixed level.
+The cause is the characteristic time step (:py:data:`ANKCharTimeStepType`), which does not vanish in cells with near-zero velocity.
+Set :py:data:`ANKStallSwitchCharOff` to ``True``, so that a stall in this phase switches the characteristic time step off.
+A run that already sits on the floor can be restarted with :py:data:`ANKCharTimeStepType` set to ``None``.
+After the switch, a three-dimensional case can stay on a plateau at 4-6 orders for more than a hundred iterations before it converges; this is not a stall.
+Starting without the characteristic time step is not an alternative, because the start-up transient then fails in half of the bubble cases.
+
+The third failure mode is a solve that reports convergence while the transition equations are only 4-5 orders below their own peaks.
+Set :py:data:`turbL2Convergence` to ask each turbulence and transition equation for its own reduction; ``1e-7`` to ``1e-8`` are reached in two dimensions at a cost of 9-16 % more linear iterations.
+In three dimensions ``1e-8`` was never met, so use zero or about ``1e-4`` there, and zero for restarts.
+
+Two existing options complete the set-up: :py:data:`ANKTransitionGlobalLambda` set to ``False``, which turns the drag oscillations of bubble cases into fixed values, and :py:data:`ANKLinResMax` set to ``0.9``, which stops the CFL from collapsing when a linear solve is inexact deep in the convergence.
+:py:data:`ANKCharMachFloor` and :py:data:`ANKCharPresCutoff` modify the characteristic time step itself; they converged fewer cases than the stall switch and are kept for restarts.
+
 Special Cases
 *************
 

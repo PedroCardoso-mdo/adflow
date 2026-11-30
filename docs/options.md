@@ -8,7 +8,8 @@ plus three upstream options that gained a choice. Upstream options are documente
 
 "Models" says which model reads the option: GR = `SA-noft2-Gamma-Retheta`, SA-γ = `SA-noft2-Gamma`,
 SA-BCM = `useSABCM`, all = independent of the turbulence model. Model equations: [models.md](models.md).
-Validated values: [recipes.md](recipes.md). Options that existed during development and were removed:
+Validated values: [recipes.md](recipes.md). Tuning of the stall switch, the convergence gate and the
+low-Mach time-step options: [solver_tuning.md](solver_tuning.md). Options that existed during development and were removed:
 [tried_and_rejected.md](tried_and_rejected.md).
 
 ## Model options (24)
@@ -66,7 +67,7 @@ not tied to a model.
 | `NKLSRelax`                 | `False`  | all      | Relaxed NK cubic line search: Armijo constant 1e-3 and turbulence pre-limit factor 3.0 instead of upstream's 1e-2 and 2.0. pyADflow sets it True for the two γ models.                                              |
 | `TurbDADICoupled`           | `"full"` | GR, SA-γ | Coupling of the turbulence DADI solve: `decoupled` (scalar solves), `transition` (ν̃ scalar + γ–R̅eθt block), `full` (3×3 block for GR, 2×2 for SA-γ).                                                                |
 | `turbL2Convergence`         | `0.0`    | all      | Per-equation convergence gate: the solve also requires every turbulence and transition residual to be below this factor times its own peak. 0 = off (total residual only, upstream behaviour).                      |
-| `transitionGammaFloor`      | `0.0`    | GR, SA-γ | Lower bound of γ in the ANK update limiters only (the residual keeps 1e-10). Releases cells stuck on the bound with a constant γ residual; 1e-4 to 1e-2. 0 = off.                                                   |
+| `transitionGammaFloor`      | `0.0`    | GR, SA-γ | Lower bound of γ in the ANK update limiters only (the residual keeps 1e-10). Tested on clipped cells: no gain over a restart without it ([solver_tuning.md](solver_tuning.md), section 7). 0 = off.                 |
 | `ANKStallSwitchIters`       | `0`      | all      | Stall-triggered phase advance of ANK: if the residual is not halved within this many iterations (below 1e-3 relative, steps ≥ 0.5), go coupled, then second order, without waiting for the thresholds. 0 = off.     |
 | `ANKStallSwitchCharOff`     | `False`  | all      | Third stage of the stall switch: a stall in second-order coupled ANK turns the characteristic time step off for the rest of the solve (floor of laminar-bubble cases at low Mach).                                  |
 | `ANKCharMachFloor`          | `1e-4`   | all      | K in the cut-off M² ≥ K·M∞² of the local Mach number in the characteristic time step. The default is the value hard-coded upstream.                                                                                 |
