@@ -45,7 +45,7 @@ box(ax, col[1], 6.1, W, H, "2  Surface mesh", ["structured patches on the wall",
                                                "and bubbles are expected"], fc=BLUE)
 box(ax, col[2], 6.1, W, H, "3  Volume mesh (pyHyp)", ["hyperbolic extrusion to the far field", "first cell y+ < 1",
                                                       "overset: one grid per body + background"], fc=BLUE)
-box(ax, col[2], 3.45, W, H, "4  ADflow run (MPI)", ["$ mpirun -np 256 python run.py", "options dict: options_explained.md",
+box(ax, col[2], 3.45, W, H, "4  ADflow run (MPI)", ["$ mpirun -np 256 python run.py", "options: solver_and_options.md",
                                                     "model GR, matrix dissipation", "stop at 8 orders of the residual"], fc=ORANGE)
 box(ax, col[1], 3.45, W, H, "5  Check the log", ["git banner on top (which code ran)", "residual down 8 orders?",
                                                  "per-equation Res columns flat?", "cl, cd fixed to 4+ digits?"], fc=ORANGE)

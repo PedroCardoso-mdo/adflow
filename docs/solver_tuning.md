@@ -36,7 +36,7 @@ options.update({
 })
 ```
 
-A complete dictionary with them is in [options_explained.md](options_explained.md). (For developers: the
+A complete dictionary with them is in [solver_and_options.md](solver_and_options.md). (For developers: the
 same block is `LOW_MACH` in `examples/transition/recipes.py`.)
 
 | Option                      | Value in the block | Default | Role in one line                                                                              | Section |
@@ -380,7 +380,7 @@ replace the stall switch.
 | `ANKCFLLimit`               | 1e8                | Do not lower it to stabilise a bubble case: 1e4 diverged, 1e3 was much slower on earlier campaigns. Do not raise it either: 1e13 switches the low-Mach time step off (section 2.3).                                                                                                                 |
 | `ANKCharTimeStepType`       | `"VLR"`            | Needed for the start-up transient at low Mach number (table in 3.2). `"Turkel"` was not tested.                                                                                                                                                                                                     |
 | `ANKUnsteadyLSTol`          | 2.0                | Lets a step be accepted while the unsteady residual at most doubles. On a 3D wing-body case, 1.0 removed the residual kick-backs but not the plateau. Keep 2.0. |
-| `srcDtDeactivateIters`      | 5 in 2D, 200 in 3D | Keeps the source-term time-step restriction on until that many consecutive clean second-order steps (see solver_explained.md, §3b). Restart of a stalled 3D wing state with it at 0: hundreds of cells clipped to γ = 1e-10 stay clipped; with it on they are released within 20 steps. |
+| `srcDtDeactivateIters`      | 5 in 2D, 200 in 3D | Keeps the source-term time-step restriction on until that many consecutive clean second-order steps (see solver_and_options.md). Restart of a stalled 3D wing state with it at 0: hundreds of cells clipped to γ = 1e-10 stay clipped; with it on they are released within 20 steps. |
 | `solutionPrecision`         | `"double"`         | A single-precision volume is useless for a restart: γ residual 1.3e-5 after the restart against 1.0e-6 before.                                                                                                                                                                                      |
 | `useNKSolver`               | `False`            | Second-order coupled ANK at CFL 1e8 is the final phase. NK has no pseudo-time term and stalled on these models ([recipes.md](recipes.md), section 5).                                                                                                                                               |
 | `ANKMaxIter`                | 40 (default)       | The Krylov cap per step. A linear residual of 0.5–0.9 with the cap reached is normal on a 3D plateau (section 6, example D) and does not need a larger cap by itself.                                                                                                                               |

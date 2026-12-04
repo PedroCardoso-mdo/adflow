@@ -49,8 +49,7 @@ cat >> "$TMP/index.rst" << 'EOF'
 
    transition/index
    transition/start_here
-   transition/solver_explained
-   transition/options_explained
+   transition/solver_and_options
    transition/troubleshooting
    transition/low_mach
    transition/validation_overview

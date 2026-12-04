@@ -9,7 +9,7 @@ Before anything else, make sure the run can be diagnosed:
 - `monitorVariables` must contain `resturb` and `totalr`. Without the per-equation `Res` columns, none of
   the diagnoses below can be made.
 - Look at the **last 50–100 iterations**, not the last line.
-- [solver_explained.md](solver_explained.md) explains the log columns.
+- [solver_and_options.md](solver_and_options.md) explains the log columns.
 
 ![Decision tree](figures/troubleshooting_tree.png)
 
@@ -79,7 +79,23 @@ Never kill an ADflow job outright: the flow state is lost. Send `SIGUSR2` instea
 ADflow then writes the volume and surface solution and returns, and the script still writes its
 results. Use the volume to restart.
 
-## 6. Where the evidence is
+## 6. Restarting a stalled run
+
+Restart from the last volume file, which must be in double precision:
+
+```python
+options["restartFile"] = "output/case_000_vol.cgns"
+options["turbL2Convergence"] = 0          # the gate is relative to the peak of THIS solve
+# for a run that stalled late, optionally:
+options["ANKCoupledSwitchTol"] = 1e3      # start directly in the coupled second-order phase
+options["ANKSecondOrdSwitchTol"] = 1e3
+options["ANKCharTimeStepType"] = "None"   # VLR off: the cure for the floor of a bubble state
+options["ANKMaxIter"] = 80                # more linear iterations per step (default 40)
+```
+
+These do not cure a mesh problem ([low_mach.md](low_mach.md), §2).
+
+## 7. Where the evidence is
 
 Every row above comes from runs. Numbers, logs and the options that were tried and did not work are in
 [solver_tuning.md](solver_tuning.md) (sections 3, 5, 6 and 7) and [tried_and_rejected.md](tried_and_rejected.md).

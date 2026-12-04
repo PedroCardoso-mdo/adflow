@@ -1,7 +1,7 @@
 # Start here
 
 This page is for an engineer who has to run this code without having been part of its development. Read the
-pages in the order of the table below. After the first four you should be able to set up a case, run it,
+pages in the order of the table below. After the first two you should be able to set up a case, run it,
 tell from the log whether it converged, and fix it if it did not.
 
 ## What this code is, and why it exists
@@ -35,11 +35,10 @@ This documentation explains what happens inside step 4 and how to act at step 5.
 
 | Order | Page                                           | You will learn                                                                          |
 | ----: | ---------------------------------------------- | --------------------------------------------------------------------------------------- |
-|     1 | [solver_explained.md](solver_explained.md)     | What the solver does in each phase, and how to read the convergence log                 |
-|     2 | [options_explained.md](options_explained.md)   | Which options to set, what each one does, why it is on, what goes wrong without it      |
-|     3 | [troubleshooting.md](troubleshooting.md)       | Why a run is not converging, from what the log shows, and what to change                |
-|     4 | [low_mach.md](low_mach.md)                     | The latest work: low Mach number, laminar bubbles, lessons from 3D runs                 |
-|     5 | [validation_overview.md](validation_overview.md) | Evidence that the model is right: comparison with the paper and with experiments     |
+|     1 | [solver_and_options.md](solver_and_options.md) | The option set, what each option does and why, how the solver works, how to read the log |
+|     2 | [troubleshooting.md](troubleshooting.md)       | Why a run is not converging, from what the log shows, and what to change                |
+|     3 | [low_mach.md](low_mach.md)                     | The latest work: low Mach number, laminar bubbles, lessons from 3D runs                 |
+|     4 | [validation_overview.md](validation_overview.md) | Evidence that the model is right: comparison with the paper and with experiments     |
 
 The other pages are reference material, written for the developers: every option
 ([options.md](options.md)), the equations ([models.md](models.md)), the validated recipes per case
@@ -48,7 +47,7 @@ and the code ([developer.md](developer.md)).
 
 ## Five rules that prevent most failed runs
 
-1. **Start from the option dictionary in [options_explained.md](options_explained.md), never from an empty one.** The ADflow defaults are tuned for
+1. **Start from the option dictionary in [solver_and_options.md](solver_and_options.md), never from an empty one.** The ADflow defaults are tuned for
    transonic, fully turbulent flow. Two of them destroy a transition run:
    - `eddyVisInfRatio` (0.009) wipes out the laminar region;
    - `ANKCFLLimit` (1e5) stalls the solver.
@@ -71,6 +70,6 @@ and the code ([developer.md](developer.md)).
 | cdp / cdv         | pressure and viscous (friction) parts of cd                                                               |
 | Tu                | free-stream turbulence intensity in %; lower Tu = longer laminar run = harder to converge                 |
 | laminar bubble    | the laminar layer separates, becomes turbulent in the separated region and reattaches; hardest case      |
-| ANK / CANK / CSANK | the three solver phases ([solver_explained.md](solver_explained.md))                                     |
+| ANK / CANK / CSANK | the three solver phases ([solver_and_options.md](solver_and_options.md))                                     |
 | CFL               | size of the pseudo-time step; it grows as the solve converges, up to `ANKCFLLimit`                        |
-| recipe            | a validated set of options; the complete one for a 3D wing is written out in [options_explained.md](options_explained.md) |
+| recipe            | a validated set of options; the complete one for a 3D wing is written out in [solver_and_options.md](solver_and_options.md) |
