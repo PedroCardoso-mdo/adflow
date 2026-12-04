@@ -125,7 +125,7 @@ These change the answer.
 | `turbulenceModel` **[branch]** | `"SA-noft2-Gamma-Retheta"` | GR: SA plus γ (0 laminar, 1 turbulent; it multiplies SA production) and R̅eθt, which carries the onset criterion from the free stream, so transition depends on the pressure gradient upstream. Fully turbulent SA on S809: 116 counts instead of 64 |
 | `useft2SA` | `False` | Removes SA's own laminar "trip" term, which would fight γ |
 | `turbIntensityInf` **[branch]** | Tu / 100 | Main physical input: sets the onset correlation (lower Tu, later transition). NACA 0012: cd 62.2 counts at Tu 0.5 %, 50.85 at 0.03 % |
-| `eddyVisInfRatio` | 2.79e-7 | Free-stream eddy viscosity (ν̃/ν = 0.1, the paper's value). The default 0.009 makes the boundary layer turbulent: +17 % cd on NLF(1)-0416 |
+| `eddyVisInfRatio` | 2.79e-7 | Free-stream eddy viscosity (ν̃/ν = 0.1, the paper's value). The default 0.009 makes the boundary layer turbulent: +15 % cd on NLF(1)-0416 (65.58 → 75.51 counts) |
 | `discretization`, `vis4` | matrix, 0.04 | Dissipation per wave (\|u\|, \|u\| ± c) instead of one scalar \|u\|+c. The scalar scheme makes results drift with Mach: NACA 0012 cdp 13.6 → 17.8 counts and x_tr 0.239 → 0.265 c from Mach 0.2 to 0.05. Matrix does not |
 | `epsShear` **[branch: made an option]** | 0.0 | Floor on the convected-wave eigenvalue (V_l). 0 is the paper's value; a floor adds dissipation exactly where transition is decided. The 3D matrix-dissipation adjoint with bubbles does not converge yet, and this limiter is being studied |
 

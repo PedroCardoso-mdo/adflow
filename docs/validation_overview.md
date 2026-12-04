@@ -17,9 +17,12 @@ Both are at Mach 0.1, on 193 224-cell meshes.
 
 | Quantity                               | This code                     | Paper                         |
 | -------------------------------------- | ----------------------------- | ----------------------------- |
-| NLF(1)-0416, α 4°, cd                  | 65.3 counts (cl 0.961)        | 65.4 counts (cl 0.964)        |
-| S809 drag bucket, α 0–5°               | 63.1–65.9 counts              | 63–66 counts                  |
-| Mean difference from the paper, cd(α)  | NLF 1.1 counts, S809 1.2 counts | —                           |
+| NLF(1)-0416, α 4°, cd                  | 65.2 counts (cl 0.961)        | 65.4 counts (cl 0.964)        |
+| S809 drag bucket, α 0–5°               | 63.7–65.2 counts              | 63–66 counts                  |
+
+These are the runs of the figure (ν̃∞ ratio 2.79e-7). An earlier matrix series on the same airfoils, at
+5e-7 and with S809 on a 98 736-cell mesh, differs from the paper by 1.1 counts (NLF) and 1.2 counts (S809)
+on average ([validation.md](validation.md), §2).
 
 How to read the figure:
 
@@ -40,7 +43,7 @@ How to read the figure:
 | -------------------------------------- | ----------------------------------------------------------------------------------------------------------- | ------------------------------------------------------ |
 | Plain SA (no transition) against upstream ADflow | Identical results: the branch does not change the fully turbulent solver                          | [verification.md](verification.md), §4                |
 | Flat plate (zero pressure gradient)    | cd 19.5–20.1 counts on three grids against a reference band of 18.4–19.5; transition at x ≈ 1.0, as in the reference (upper edge of the band) | [validation.md](validation.md), §7                    |
-| Derivatives (adjoint)                  | GR totals against complex step to better than 5e-8 (development branch); on this code the fixed-state checks pass | [verification.md](verification.md), §1–3              |
+| Derivatives (adjoint)                  | GR adjoint against complex step on a wing: α 2e-7, span 1e-8, shape median 6e-8 (largest 7.2e-4), limited by the depth of the complex-step solve. On this code the fixed-state checks pass | [verification.md](verification.md), §1–3              |
 
 ## 3. Mesh: what resolution transition needs
 

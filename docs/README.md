@@ -35,25 +35,10 @@ GR is the main model and the reference against which the other two are judged.
 | Adjoint | Tapenade forward, reverse and fast-reverse code for both transported models and for SA-BCM; field-split preconditioner; LGMRES                                                                              |
 | Output  | Transition diagnostics as volume and surface variables; a build stamp (git hash, branch, install time) printed at the top of every run                                                                      |
 
-## Quick start
+## How to start
 
-1. Build and install as upstream ADflow. Two notes are in developer.md: no OpenMP, and the Python version.
-2. Take the complete option dictionary from [solver_and_options.md](solver_and_options.md) and pass it to
-   `ADFLOW(options=...)` in your own script. Change only `gridFile`, `turbIntensityInf` and
-   `liftIndex` for a new case.
-3. Every log starts with a git banner (`| ADflow … | git <hash> (<branch>) |`), which tells which code
-   ran.
-
-Two settings matter more than any other:
-- `eddyVisInfRatio` must be set per model. The ADflow default 0.009 removes the laminar region.
-- `ANKCFLLimit` must be raised to 1e8.
-
-Keep the whole dictionary: its stall switch, convergence gate and step-control options are what make
-low-Mach, low-Tu and laminar-bubble cases converge. [solver_and_options.md](solver_and_options.md) explains
-each option.
-
-For developers: the validated option sets of every campaign are also collected as Python dictionaries
-in `examples/transition/recipes.py`, with runnable case scripts (`run_airfoil.py`, `smoke_all.sh`).
+Read [start_here.md](start_here.md). It gives the analysis chain, the reading order and the complete option
+dictionary.
 
 ## Pages
 

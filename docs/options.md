@@ -41,7 +41,7 @@ low-Mach time-step options: [solver_tuning.md](solver_tuning.md). Options that e
 | `SABCMTanhWidth`             | `0.08`    | SA-BCM           | Width of the tanh intermittency blend. Smooth form only.                                                                                                                                                                                  |
 | `turbIntensityInf`           | `0.001`   | GR, SA-γ, SA-BCM | Free-stream turbulence intensity as a fraction (0.001 = 0.1 %). Input of the onset correlations of all three models; sets R̅eθt∞ for GR.                                                                                                   |
 
-## Solver options (23)
+## Solver options (24)
 
 `epsAcoustic` and `epsShear` are discretisation coefficients; they are listed here because they are
 not tied to a model.

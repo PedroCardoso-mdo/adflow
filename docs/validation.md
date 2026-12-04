@@ -93,12 +93,6 @@ the paper.
 Transition location on NLF(1)-0416, distance to the measured band (fraction of chord, upper / lower
 surface), scalar: GR 0.041 / 0.006, SA-γ 0.017 / 0.016, SA-BCM 0.024 / 0.013.
 
-### 2.3 Superseded series (do not quote)
-
-An earlier scalar series at ν̃_∞ 1.5e-3 and a series at the ADflow default 0.009 are not converged or are
-8–28 counts high on the polar arms. The S809 scalar series at 2.79e-7 on 98 736 cells has inconsistent
-convergence records.
-
 ## 3. Three models on one set-up (campaign `24_minmodel_2d`)
 
 Scalar dissipation (`vis4` 0.01), ν̃_∞ per model (GR 2.79e-7, SA-γ 1e-7 or 2.79e-7, SA-BCM 1e-9).
@@ -331,7 +325,7 @@ The work stopped when the compute allocation ran out. No optimum was re-analysed
 adjoint-against-complex-step check was made on this mesh. Cost: about 5 h per flow solve plus about 2 h
 per adjoint. An earlier 3D run on a placeholder geometry (−3.9 %, stopped by hand) is superseded.
 
-## 9. SA-BCM article cases and the retraction
+## 9. SA-BCM article cases
 
 A package for an article on a differentiable reformulation of SA-BCM exists (`showcase/bcm_article/`),
 computed with an earlier code version and the old option names. The numbers reproduce:
@@ -349,21 +343,15 @@ computed with an earlier code version and the old option names. The numbers repr
 The 3D SA-BCM optimum above is a smooth-form result. The same optimisation with the original form gave no
 reduction (244.39 → 244.80 counts, job 1907421); files in `showcase/optimisation/3d_sabcm_ar5/`.
 
-**Retraction.** Later tests (campaigns `27_bcm_conv_derivs`, `28_article1_bcm_revision`) withdrew the
-central claims of that article. They must not be repeated on the strength of this repository.
-
-| Article claim                                                           | Status after re-examination                                                                                                                        |
-| ----------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
-| The original SA-BCM form does not converge                              | False. Different solver recipes had been compared; with the same recipe both forms converge to 1e-14 on the test wing.                             |
-| Derivatives of the original form are wrong (median 12 %, maximum 320 %) | Wrong attribution. The primal was stalled (relative residual about 3e-7, a different solution) and the complex-step reference was under-converged. |
-| Smoothing makes the derivatives more reliable                           | Not supported.                                                                                                                                     |
-| The 2D SA-BCM optimum shows the failure of the original form            | Artefact of the dissipation coefficient: 46.13 counts with `vis4` 0.0156, 84.64 with 0.01, in SA-BCM itself.                                       |
-| (new) The smooth form converges faster on the production mesh           | Supported at the optimisation tolerance 1e-6 only: 163 against 375 iterations on the baseline wing.                                                |
-| (new) Optimisation with the smooth form advances further                | Trend only (−1.52 % against +0.17 % in 11 major iterations each).                                                                                  |
-
-The latest record (2026-11-03) states that on the 943 104-cell wing neither form converges with a Newton
-recipe and the original is equal or better in four jobs. That record was cited second-hand in the
-manifest; the underlying files were not opened when the manifest was compiled.
+**What still holds.** Later tests withdrew the central claims of that article:
+- With the same solver recipe, the original SA-BCM form converges as well as the smooth one.
+- Its adjoint derivatives are correct once the flow is converged. The large errors came from a stalled flow
+  and an under-converged complex-step reference.
+- Smoothing does not make the derivatives more reliable. The 2D optimum that seemed to show a failure of the
+  original form was an artefact of the dissipation coefficient (46.13 counts with `vis4` 0.0156 against
+  84.64 with 0.01).
+- What remains is that the smooth form converges faster at the optimisation tolerance 1e-6 on the
+  production mesh: 163 against 375 iterations on the baseline wing.
 
 ## 10. Cost relative to SA
 

@@ -43,8 +43,20 @@ Find the row that matches. Phases (`ANK`, `CANK`, `CSANK`) are the `Iter Type` c
 | cd oscillates by counts with a regular period; bubble visible in Cf | The global step limit makes the bubble cycle | `ANKTransitionGlobalLambda=False` |
 | CFL halving every iteration deep in the solve, Lin Res just above 0.1 | CFL controller reacting to inexact linear solves | `ANKLinResMax=0.9` |
 | Steps 0.01–0.3 for many iterations in the coupled phases | γ at the transition front limits the global step | `ANKTransitionGlobalLambda=False` |
-| γ residual constant to 3–4 digits, total residual flat at 4–7 orders | Cells clipped at γ = 1e-10 | `srcDtDeactivateIters` must not be 0 (200 in 3D); the build must contain commit 1e14f99e (see the git banner) |
+| γ residual constant to 3–4 digits, total residual flat at 4–7 orders | Cells clipped at γ = 1e-10 | `srcDtDeactivateIters` must not be 0 (200 in 3D); the build must contain commit 39d6dbf1 (see the git banner) |
 | Residual between 4 and 5.5 orders with a period of 12–15 iterations **at every CFL**; forces constant to 0.2 count | The transition decision sits on its threshold in a few cells: the mesh is too coarse along the chord in a bubble | No solver option fixes it. Refine the mesh along the chord in the bubble: about 8 cells along a bubble cycled, 2.5 times finer converged. See [low_mach.md](low_mach.md), §2 |
+
+### Other cases: CFL ceiling, NK, crossflow, large 3D meshes
+
+| What the log shows | Cause | What to change |
+| --- | --- | --- |
+| CFL equal to `ANKCFLLimit`, Step 1.00, healthy Lin Res, no progress | The CFL ceiling is saturated | Raise `ANKCFLLimit` to 1e8. A tighter linear tolerance does not help |
+| NK at step 0.00, residual creeping in the 12th digit | NK engaged too early | Restart with `useNKSolver=False`; on a 3D wing this closed the last order in 2–27 iterations |
+| Residual flat near 1–2e-5 on a shape with a laminar bubble (GR, matrix) | Second order starts too late | `ANKSecondOrdSwitchTol=1e-4` |
+| Flat plateau for hours on a crossflow case, Step 1.00, Lin Res about 0.05 | The crossflow front still settling: the sickle wing sat at 4.8 orders for about 15 h, then dropped 20× in 80 iterations | Check that γ and R̅eθt still change before stopping |
+| Limit cycle near 1e-5, a few cells with γ at its lower bound | Seen on S809 α 7° with matrix dissipation before the coupled-ANK bound fix (included) | If it persists, the flow may have no steady solution (low Tu, laminar bubble) |
+| CSANK oscillates after about 3.5e-8 on a large 3D mesh | A small adjustment of the front kicks the residual | Accept the level (forces are fixed there) |
+| Out of memory in the coupled phase | Memory is set by the preconditioner fill, not by the Krylov subspace | Estimate 34 kB per cell plus 0.1 GB per rank; add nodes rather than cutting the fill |
 
 ## 3. Three checks that settle most doubts
 
