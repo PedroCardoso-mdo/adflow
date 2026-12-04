@@ -84,7 +84,6 @@ ADflow default 0.009 (NLF(1)-0416, α 4°: GR 65.58 → 75.51 counts; campaign `
 | NACA 0012, Re 2.92e6         | 0.005 and 0.003    | 2.79e-7                     |                                                                                                    |
 | NLF(2)-0415 swept, crossflow | 0.002              | 2.79e-7                     |                                                                                                    |
 | Sickle wing, crossflow       | 0.0017             | 5e-7                        | Difference from 2.79e-7 not reconciled.                                                            |
-| AR5 wing                     | 0.0025             | 0.009 (ADflow default)      | Run before the sensitivity was known; not the recommended value.                                   |
 | Flat plate, Re 2.5e6         | 0.0010             | 5e-7                        |                                                                                                    |
 
 A steady GR solution does not always exist: on a strongly laminar optimised airfoil the solver reached
@@ -108,7 +107,7 @@ A steady GR solution does not always exist: on a strongly laminar optimised airf
 | No multigrid, no wall functions       | `MGCycle="sg"` is required in practice; `useWallFunctions=True` is an error.                                                         |
 | Block residual path only              | `useBlockettes` is forced off (performance cost, not a correctness issue).                                                           |
 | Crossflow needs matrix dissipation    | Scalar dissipation under-predicts the helicity; see [validation.md](validation.md).                                                  |
-| Chordwise mesh resolution             | On the AR5 wing the transition front converges only from 397 points around the section; 181 points give x/c 0.33 instead of 0.62.    |
+| Chordwise mesh resolution             | On a 3D wing the transition front converged only from about 400 points around the section; 181 points put it at about half its converged chord position.    |
 | Sensitivity to dissipation and to ν̃_∞ | Scalar and matrix dissipation give different drag on the same mesh (S809 α 4°: 66.42 against 63.86 counts on the 193 224-cell mesh). |
 | Deep Newton convergence               | Below a relative residual of about 5e-9 the NK linear solve saturates on 3D wings; the limit is the preconditioner.                  |
 | Rotating frames                       | The source terms are written in the relative frame, but no rotating case has been run ([developer.md](developer.md)).                |

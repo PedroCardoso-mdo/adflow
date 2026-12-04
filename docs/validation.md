@@ -24,7 +24,7 @@ reduced N orders, no reference agreement claimed; **provisional** = will be redo
 | NLF(2)-0415 infinite swept wing, crossflow      | GR + crossflow, matrix | P&Z, experiment                             | validated; 7 Reynolds numbers, 8 orders                                                           |
 | Same wing, scalar dissipation                   | GR + crossflow, scalar | P&Z                                         | negative result: converges, no crossflow front                                                    |
 | Sickle wing, grid of the paper's authors        | GR + crossflow, matrix | P&Z                                         | converged 6.25 orders (target 8 not reached); forces near the paper; front comparison qualitative |
-| AR5 wing with winglet                           | GR                     | none (mesh study)                           | converged 8 orders on 4 of 5 levels; not mesh-converged                                           |
+| 3D wing                                         | GR                     | none (mesh study)                           | converged 8 orders on 4 of 5 levels; not mesh-converged                                           |
 | Flat plate, fully turbulent                     | SA                     | CFL3D / FUN3D (NASA TMR)                    | validated; +0.08 % in drag on the finest grid                                                     |
 | Flat plate, free transition                     | GR                     | reference band from other codes             | converged 8 orders on the three grids; at the upper edge of the band                                            |
 | 2D shape optimisation, single-point             | GR                     | —                                           | finished                                                                                          |
@@ -204,27 +204,15 @@ Not validation: in-house meshes of the same wing give converged solutions (five 
 closed; the geometry of the in-house meshes is the suspect. The authors' grid was received privately and
 is not redistributed with this repository.
 
-## 6. AR5 wing with winglet (campaign `11_ar5_corrected_foil`)
+## 6. 3D wing: mesh study
 
-GR, crossflow off, M 0.0816, Re 1.127e6, α 1.8°, Tu 0.25 %, scalar dissipation at the ADflow defaults
-(`vis4` 0.0156) and ν̃_∞ at the ADflow default 0.009. There is no reference solution; this is a solver and
-mesh study.
-
-|     Cells |       Orders reduced |      cl | cd [counts] |    cdp |   cdv | Onset x/c at 5 % span |
-| --------: | -------------------: | ------: | ----------: | -----: | ----: | --------------------: |
-|   459 452 |                 8.00 | 0.90955 |      459.28 | 423.43 | 35.84 |                  0.23 |
-|   904 134 |                 8.07 | 0.93011 |      416.80 | 384.44 | 32.36 |                  0.28 |
-| 1 783 442 |                 8.04 | 0.94849 |      388.56 | 356.16 | 32.40 |                  0.28 |
-| 3 667 320 |                 8.05 | 0.95822 |      359.07 | 326.26 | 32.81 |                  0.33 |
-| 7 415 408 | 7.61 (not converged) | 0.96054 |      339.05 | 304.29 | 34.76 |                  0.33 |
-
-Status: **converged 8 orders on four levels; not mesh-converged.** cd still moves 5.6 % between the two
-finest levels (all in cdp), so Richardson extrapolation is not usable. A separate chordwise ladder at
-fixed spanwise resolution (254 to 752 points around the section, 8.6–27.2 M cells) shows that the
-transition front converges only from 397 points up, at x/c = 0.62 ± 0.015; the family above (181 points)
-gives 0.33. Over that ladder cd moves 4 % while the onset moves 63 %. Convergence depth of the chordwise
-ladder runs was not tabulated (the 397-point mesh is quoted at 7.04 orders). The free-stream ν̃ of this
-study predates the sensitivity study of Section 3.3.
+GR, crossflow off, low Mach number, scalar dissipation, on a family of five meshes from 0.46 to 7.4 M cells.
+There is no reference solution: this is a solver and mesh study.
+- The solve converged 8 orders on four levels; the finest stopped at 7.6.
+- The answer is **not mesh-converged**: cd still moved 5.6 % between the two finest levels, all of it in cdp.
+- A separate chordwise ladder showed that the transition front converges only from about 400 points around
+  the section. With fewer points the front sits at about half its converged chord position, while cd moves
+  only a few per cent. Check the front, not only the forces, when choosing a 3D mesh.
 
 ## 7. Flat plate (campaign `10_tmr_flatplate`)
 
@@ -308,22 +296,10 @@ of 69 evaluations.
 
 ### 8.5 3D wing optimisation with GR (attempt, unfinished)
 
-Campaign `08_optimization/3d_c376`. AR5 wing, 13.68 M cells (397 points around the section), 182 shape
-variables plus α, minimise cd at cl = 0.8932 with volume and thickness constraints, GR without crossflow,
-scalar `vis4` 0.01, ν̃_∞ 5e-7, 4 nodes × 32 ranks, each solve to 7 orders, adjoint to 1e-3.
-
-| Run                    | Tu     |             Start cd [counts] |                       Best cd |                         Change | cl at best (target 0.8932) | Major iterations | State                                  |
-| ---------------------- | ------ | ----------------------------: | ----------------------------: | -----------------------------: | -------------------------: | ---------------: | -------------------------------------- |
-| GR                     | 0.4 %  | 287.0 (cdp 255.28, cdv 31.73) | 269.0 (cdp 239.29, cdv 29.74) |                         −6.3 % |                    0.88728 |                6 | lift constraint not met                |
-| GR                     | 0.5 %  |                         287.1 |                         269.5 |                         −6.1 % |                    0.88834 |               12 | still moving; last evaluation diverged |
-| GR                     | 0.25 % |                         286.8 |                         275.3 |                         −4.0 % |                    0.88988 |                4 | incomplete                             |
-| GR from the SA optimum | 0.5 %  |                         303.6 |                         276.3 | −3.8 % against the GR baseline |                    0.89865 |                5 | incomplete                             |
-| SA control             | —      |                         362.8 |                         345.2 |                         −4.9 % |                    0.89320 |               22 | converged                              |
-
-Status: **attempt.** The lift constraint is open by 0.5–0.7 %, so part of the drag reduction is less lift.
-The work stopped when the compute allocation ran out. No optimum was re-analysed from a cold start and no
-adjoint-against-complex-step check was made on this mesh. Cost: about 5 h per flow solve plus about 2 h
-per adjoint. An earlier 3D run on a placeholder geometry (−3.9 %, stopped by hand) is superseded.
+A 3D wing optimisation with GR was attempted (13.7 M cells, 182 shape variables, adjoint to 1e-3). It was
+not finished: the lift constraint stayed open by 0.5–0.7 %, so part of the drag reduction was lift, and no
+optimum was re-analysed from a cold start. Cost: about 5 h per flow solve and 2 h per adjoint. No result
+from it should be quoted.
 
 ## 9. SA-BCM article cases
 
@@ -337,11 +313,8 @@ computed with an earlier code version and the old option names. The numbers repr
 | 2D, SA optimisation                                |           92.19 |         75.87 |           16.32 | −2.1 % (vs SA)                        |
 | 2D, SA-BCM optimisation                            |           46.13 |         33.03 |           13.10 | −32.4 %                               |
 | 2D, SA optimum re-optimised with SA-BCM            |           46.39 |         37.47 |            8.92 | −32.0 %                               |
-| 3D AR5 wing (943 104 cells), SA baseline → optimum | 324.47 → 313.45 | 87.14 → 85.99 | 237.34 → 227.46 | −3.40 %                               |
-| 3D, SA-BCM baseline (untrimmed) → optimum          | 244.57 → 240.53 | 32.34 → 31.74 | 212.23 → 208.79 | −1.65 % (about −1.4 % after trimming); smooth form |
 
-The 3D SA-BCM optimum above is a smooth-form result. The same optimisation with the original form gave no
-reduction (244.39 → 244.80 counts, job 1907421); files in `showcase/optimisation/3d_sabcm_ar5/`.
+A 3D wing case of the same article is not reproduced here.
 
 **What still holds.** Later tests withdrew the central claims of that article:
 - With the same solver recipe, the original SA-BCM form converges as well as the smooth one.
@@ -373,7 +346,7 @@ GR scaling on one node: flow solve 1.0 / 1.9 / 3.2× faster on 32 / 64 / 128 ran
 | Converged solutions recomputed with the cleaned branch (none yet).                                         |
 | A written per-α difference table and transition locations for the 2D matrix series.                        |
 | Sickle wing to 8 orders; station-wise x_tr against the paper; explanation of the in-house-mesh sign of CL. |
-| Mesh-converged AR5 forces; 3D optimisation finished and verified from a cold start.                        |
+| Mesh-converged 3D forces; 3D optimisation finished and verified from a cold start.                        |
 | Final SA-γ calibration and all SA-γ results; final SA-BCM matrix optima.                                   |
 | An independent judge (not GR) for the cross-model comparison of optima.                                    |
 | Any rotating case.                                                                                         |

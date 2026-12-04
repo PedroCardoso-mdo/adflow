@@ -12,14 +12,12 @@
 # (smoke_reference.json holds the first rows of the cluster logs).
 #
 # Usage:   ./smoke_all.sh                 # every case
-#          ./smoke_all.sh sickle ar5      # only the cases whose name contains one of the words
+#          ./smoke_all.sh sickle swept    # only the cases whose name contains one of the words
 # Environment (defaults in brackets):
 #          NP [6]          ranks per case
 #          SMOKE_DIR       [<repo>/showcase/smoke_runs]
 #          MPIRUN          ["mpirun -np $NP --bind-to core"]
-#          SKIP_LARGE=1    skip the meshes above 3 M cells (sickle wing 4.4 M: ~60 GB; AR5 L1 3.7 M)
-# The c376 optimisation mesh (13.7 M cells) never runs here; its set-up is exercised on the L4
-# mesh of the same family.
+#          SKIP_LARGE=1    skip the meshes above 3 M cells (sickle wing 4.4 M: ~60 GB)
 set -uo pipefail
 HERE=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 REPO=$(cd "$HERE/../.." && pwd)
@@ -73,10 +71,6 @@ run airfoil_s809_gr_matrix              run_airfoil.py --airfoil s809    --model
 # ---- run_swept_nlf0415.py: crossflow, matrix (validated) and scalar (counter-example, as it ran: Re on sqrt(2))
 run swept_nlf0415_matrix                run_swept_nlf0415.py --reynolds 2.0e6 $A
 run swept_nlf0415_scalar                run_swept_nlf0415.py --reynolds 2.0e6 --dissipation scalar --reynoldsLength 1.41421356 $A
-# ---- run_ar5_wing.py
-run ar5_gr_L4                           run_ar5_wing.py --model gr --level L4 $A
-run ar5_bcm                             run_ar5_wing.py --model bcm --nCycles 5
-run ar5_sa                              run_ar5_wing.py --model sa --alpha 1.5 --nCycles 5
 # ---- opt_airfoil.py: build the problem and evaluate the NACA 0012 at point A (Tu 0.3 %, cl 0.5)
 B="--points 0.3:0.5 --baselineOnly $A"
 run opt_airfoil_gr_scalar               opt_airfoil.py --model gr     $B
@@ -85,12 +79,8 @@ run opt_airfoil_sgamma_matrix           opt_airfoil.py --model sgamma --dissipat
 run opt_airfoil_bcmo_matrix             opt_airfoil.py --model bcmo   --dissipation matrix $B
 run opt_airfoil_sa_scalar               opt_airfoil.py --model sa     $B
 run opt_airfoil_gr_matrix_multipoint    opt_airfoil.py --model gr     --dissipation matrix --points 0.3:0.5,0.6:0.5,0.3:0.7 --baselineOnly $A
-# ---- opt_ar5_wing.py
-run opt_ar5_bcm_article                 opt_ar5_wing.py --case bcm_article --baselineOnly --nCycles 5
-run opt_ar5_gr_c376_on_L4               opt_ar5_wing.py --case gr_c376 --baselineOnly $A --mesh "$MESH/ar5_wing/corrected_foil_ar5_vol_L4.cgns"
 # ---- large meshes last
 if [ "${SKIP_LARGE:-0}" != 1 ]; then
-  run ar5_gr_L1                         run_ar5_wing.py --model gr --level L1 $A
   run sickle_wing                       run_sickle_wing.py $A
 fi
 

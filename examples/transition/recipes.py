@@ -68,7 +68,7 @@ DISSIPATION = {
         "dissipationScalingExponent": 0.67,
         "acousticScaleFactor": 1.0,
     },
-    # ADflow default scalar JST (vis4 0.0156): the AR5 refinement study (campaign 11) and the
+    # ADflow default scalar JST (vis4 0.0156): an earlier 3D wing refinement study and the
     # SA-BCM article ran with it. Kept only to reproduce those numbers.
     "scalar_default": {
         "discretization": "central plus scalar dissipation",
@@ -313,13 +313,12 @@ RECIPES["gr_3d_crossflow_sickle"] = {
     "monitorVariables": ["resrho", "cl", "cd", "resturb", "totalr"],
 }
 
-# ---- GR, 3D wing without crossflow: AR5 wing + winglet (campaign 11) --------------------
+# ---- GR, 3D wing without crossflow, with NK -------------------------------------------
 # First leg: ANK -> CANK at 1e-4 -> CSANK at 3e-5 -> NK at 1e-6. Second leg: restart from the
 # last volume with useNKSolver False (CSANK closes the last order in 2-27 iterations).
-# L/11_ar5_corrected_foil/batch_jobs/ar5cf.sh:77-80 + common/run_ar5cf.py:211-252;
 # jobs 1810888-92 (leg 1) and 1810916-25 (leg 2): L4..L1 at 1e-8, L0 at 7.6 orders.
 # ILU(3) stalls NK on this family and ILU(1) costs 18 % more iterations: fill 2 on both.
-RECIPES["gr_3d_wing_ar5"] = {
+RECIPES["gr_3d_wing_nk"] = {
     "smoother": "DADI",
     "MGCycle": "sg",
     "useANKSolver": True,
@@ -344,13 +343,13 @@ RECIPES["gr_3d_wing_ar5"] = {
     "monitorVariables": ["resrho", "cl", "cd", "resturb", "totalr"],
 }
 
-# ---- AR5 wing, matrix dissipation, 397-wrap mesh c376 (13.68 M cells): the three models ----
+# ---- 3D wing, matrix dissipation (13.68 M cells): the three models ----------------------
 # GR: ANK -> CANK at 1e-2 -> CSANK at 1e-4, no NK, CFL limit 1e8, source time-step restriction
 # kept for 200 iterations, target 1e-7 (no mesh of this family reaches 1e-8 unattended).
-# H/08_optimization/3d_c376/{job_c376_mtx_cross.sh,run_c376_mtx_cross.py}, job 1849168 (2 nodes,
+# job 1849168 (2 nodes,
 # 128 ranks, restart from a GR solution): 7.7 orders with crossflow off, 8.7 with crossflow on.
 RECIPES["gr_3d_wing_matrix"] = dict(
-    RECIPES["gr_3d_wing_ar5"],
+    RECIPES["gr_3d_wing_nk"],
     ANKCoupledSwitchTol=1e-2,
     ANKSecondOrdSwitchTol=1e-4,
     useNKSolver=False,
@@ -371,15 +370,15 @@ RECIPES["sgamma_3d_wing_matrix"] = dict(
     adjointSolver="GMRES",
 )
 
-# GR 3D wing optimisation on the 397-wrap mesh c376 (13.68 M cells) -- an ATTEMPT, not finished.
-# H/08_optimization/3d_c376/{vars_master.py,solver_setup.py}. ANK -> CANK at 1e-2 -> CSANK at 1e-3,
+# GR 3D wing optimisation (13.68 M cells) -- an ATTEMPT, not finished.
+# ANK -> CANK at 1e-2 -> CSANK at 1e-3,
 # no NK, 7 orders (no mesh of this family reaches 8 unattended).
 # The file defaults are 1e-4 / 3e-5 and the first job (1830863) ran them; every later job
 # (1844851, 1931137, 1939946) was submitted with ANKCOUP=1e-2 ANKSO=1e-3 (option dump in the logs).
 # Adjoint: additive Schwarz + GMRES, because field split does not fit 4 nodes on this mesh
 # (jobs 1928936/37, 1929286/87 OOM); tolerance 1e-3 read off a psi-history study (job 1825800).
-RECIPES["gr_3d_wing_ar5_opt"] = dict(
-    RECIPES["gr_3d_wing_ar5"],
+RECIPES["gr_3d_wing_opt"] = dict(
+    RECIPES["gr_3d_wing_nk"],
     ANKCoupledSwitchTol=1e-2,
     ANKSecondOrdSwitchTol=1e-3,
     useNKSolver=False,
@@ -480,7 +479,7 @@ RECIPES["bcm_2d_tuned"] = dict(
 RECIPES["sa_2d"] = dict(RECIPES["bcm_2d"])           # plain SA = SA-BCM recipe with useSABCM False
 RECIPES["sa_2d_tuned"] = dict(RECIPES["bcm_2d_tuned"])
 
-# ---- SA-BCM and SA, 3D wing (SA-BCM article, AR5 wing, 943 104 cells) --------------------
+# ---- SA-BCM and SA, 3D wing (SA-BCM article) ----------------------------------------------
 # showcase/bcm_article/cluster_package/06_opt_3d/02_c2_opt_tu025/{run.py,vars_master.py}
 # (jobs 1904652 optimisation, 1904793 baseline; 64 ranks; baseline 163 iterations / 312 s).
 # ANK from CFL 1 -> second-order ANK at 1e-3; target 1e-6, so NK (switch 1e-7) is never reached.
@@ -530,7 +529,7 @@ RECIPES["sa_3d_wing"] = dict(
 
 # One-line description of every recipe (printed by the example scripts)
 # SA-BCM (and SA) on the same mesh: coupled turbulence at 1e-2, second order at 1e-4, no NK,
-# CFL limit 1e8, target 1e-7. L/15_sabcm_polars/jobs/job_c376_bcm_mtx.sh, job 1849321 (2 nodes,
+# CFL limit 1e8, target 1e-7. job 1849321 (2 nodes,
 # 128 ranks, cold start, 9.2 h: stopped at 6.5 orders). That job also set acousticScaleFactor 0.15
 # and eddyVisInfRatio 5e-7; the case script sets them.
 RECIPES["bcm_3d_wing_matrix"] = dict(
@@ -568,19 +567,19 @@ DESCRIPTION = {
     "gr_3d_crossflow_swept": "GR swept wing: ANK -> CANK 1e-2 -> CSANK 1e-5 -> NK 1e-6 (job 1826778)",
     "gr_3d_crossflow_swept_scalar": "GR swept wing, scalar ladder: CANK 1e-3 -> CSANK 1e-5 -> NK 1e-6 (resweep_ladder)",
     "gr_3d_crossflow_sickle": "GR sickle wing v14: ANK -> CANK 1e-3 -> CSANK 1e-6, no NK, per-node damping",
-    "gr_3d_wing_ar5": "GR AR5 wing: ANK -> CANK 1e-4 -> CSANK 3e-5 -> NK 1e-6, then no-NK restart (jobs 1810888-925)",
-    "gr_3d_wing_ar5_opt": "GR AR5 c376 optimisation: ANK -> CANK 1e-2 -> CSANK 1e-3, no NK, 1e-7 (jobs 1844851, 1931137)",
+    "gr_3d_wing_nk": "GR 3D wing: ANK -> CANK 1e-4 -> CSANK 3e-5 -> NK 1e-6, then no-NK restart (jobs 1810888-925)",
+    "gr_3d_wing_opt": "GR 3D wing optimisation: ANK -> CANK 1e-2 -> CSANK 1e-3, no NK, 1e-7 (jobs 1844851, 1931137)",
     "sgamma_2d": "SA-gamma 2D: ANK -> second order 1e-2, never coupled, no NK (jobs 1962375-79, 1961969-74)",
     "sgamma_2d_tuned": "SA-gamma 2D tuned: couple 1e-5, second order 1e-4 (jobs 2197279, 2199671)",
     "bcm_2d": "SA-BCM 2D: ANK -> second order 1e-3, no NK, 3 turbulence sub-iterations (jobs 1962377, 1961957-62)",
     "bcm_2d_tuned": "SA-BCM 2D tuned: VLR + line-search tolerances + CFL 1e8, second order 1e-4 (job 2198926)",
     "sa_2d": "SA 2D: the SA-BCM recipe with the model off (jobs 1962365-70)",
     "sa_2d_tuned": "SA 2D tuned: the tuned SA-BCM recipe with the model off (job_mp7_mtx.sh)",
-    "bcm_3d_wing": "SA-BCM AR5 wing (article): ANK from CFL 1 -> second order 1e-3, target 1e-6 (jobs 1904652, 1904793)",
-    "sa_3d_wing": "SA AR5 wing (article baseline / C1): as bcm_3d_wing, CFL limit 3e5",
-    "gr_3d_wing_matrix": "GR AR5 13.7 M mesh, matrix: ANK -> CANK 1e-2 -> CSANK 1e-4, no NK, 1e-7 (job 1849168)",
-    "sgamma_3d_wing_matrix": "SA-gamma AR5 13.7 M mesh, matrix: second order 1e-2, never coupled, no NK (not validated in 3D)",
-    "bcm_3d_wing_matrix": "SA-BCM / SA AR5 13.7 M mesh, matrix: CANK 1e-2 -> CSANK 1e-4, no NK, 1e-7 (job 1849321)",
+    "bcm_3d_wing": "SA-BCM 3D wing (article): ANK from CFL 1 -> second order 1e-3, target 1e-6 (jobs 1904652, 1904793)",
+    "sa_3d_wing": "SA 3D wing (article baseline): as bcm_3d_wing, CFL limit 3e5",
+    "gr_3d_wing_matrix": "GR 3D wing, matrix: ANK -> CANK 1e-2 -> CSANK 1e-4, no NK, 1e-7 (job 1849168)",
+    "sgamma_3d_wing_matrix": "SA-gamma 3D wing, matrix: second order 1e-2, never coupled, no NK (not validated in 3D)",
+    "bcm_3d_wing_matrix": "SA-BCM / SA 3D wing, matrix: CANK 1e-2 -> CSANK 1e-4, no NK, 1e-7 (job 1849321)",
 }
 assert set(DESCRIPTION) == set(RECIPES)
 

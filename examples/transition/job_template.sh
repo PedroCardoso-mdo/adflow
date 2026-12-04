@@ -24,7 +24,7 @@
 #   * to stop a job by hand:  scancel --signal=USR2 <jobid>   (a plain scancel loses the flow state);
 #   * OMP_NUM_THREADS=1 and contiguous cores (-m block:block --cpu-bind=cores);
 #   * ADflow is memory-bound: for 3D cases give more ranks to one case rather than packing more
-#     cases (sickle wing: 64 ranks and ~100 GB; AR5 L1: 64 ranks and ~105 GB; AR5 L0 and the c376
+#     cases (sickle wing: 64 ranks and ~100 GB; a 3.7 M-cell wing: 64 ranks and ~105 GB; larger meshes
 #     optimisation need 2 and 4 nodes).
 #   * every log starts with the ADflow banner (version | git hash | install time): check it.
 set -uo pipefail
@@ -62,9 +62,8 @@ lane nlf0416_sa_a4     32 3h run_airfoil.py --airfoil nlf0416 --model sa     --a
 #   swept wing, 7 Reynolds numbers (7 x 18 = 126):
 #     for re in 1.796238e6 2.0e6 2.203762e6 2.37e6 2.498432e6 3.0e6 3.498432e6; do
 #       lane swept_re$re 18 3h run_swept_nlf0415.py --reynolds $re; done
-#   sickle wing + AR5 L2 (64 + 64):
+#   sickle wing (64):
 #     lane sickle 64 23h run_sickle_wing.py --writeVolume
-#     lane ar5_L2 64 3h  run_ar5_wing.py --model gr --level L2 --writeVolume
 #   two single-point optimisations (64 + 64, 48 h):
 #     lane c2_gr     64 47h opt_airfoil.py --model gr --points 0.3:0.5
 #     lane c2_gr_mtx 64 47h opt_airfoil.py --model gr --points 0.3:0.5 --dissipation matrix
