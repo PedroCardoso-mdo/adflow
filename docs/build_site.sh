@@ -22,6 +22,8 @@ rm -rf "$TMP/_build"
 # 2. The Markdown pages. README.md is the landing page of the section.
 mkdir "$TMP/transition"
 cp "$ROOT"/docs/*.md "$TMP/transition/"
+cp -r "$ROOT/docs/figures" "$TMP/transition/figures"
+rm -rf "$TMP/transition/figures/src"
 mv "$TMP/transition/README.md" "$TMP/transition/index.md"
 
 # 3. Read Markdown, give every heading an anchor, let table cells wrap.
@@ -43,9 +45,20 @@ cat >> "$TMP/index.rst" << 'EOF'
 
 .. toctree::
    :maxdepth: 1
-   :caption: Transition models
+   :caption: Transition models: getting started
 
    transition/index
+   transition/start_here
+   transition/solver_explained
+   transition/options_explained
+   transition/troubleshooting
+   transition/low_mach
+   transition/validation_overview
+
+.. toctree::
+   :maxdepth: 1
+   :caption: Transition models: reference
+
    transition/models
    transition/recipes
    transition/solver_tuning
