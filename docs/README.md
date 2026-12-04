@@ -5,6 +5,16 @@ Spalart–Allmaras (SA) RANS solver, the solver and adjoint extensions they need
 Tapenade-differentiated code that makes them usable in gradient-based optimisation.
 With plain SA the code behaves as upstream (checked, see [verification.md](verification.md)).
 
+> **New to this code? Read [start_here.md](start_here.md) first.** It explains the analysis chain from
+> geometry to forces, and gives the order in which to read the getting-started pages:
+> - how the solver works;
+> - which options to use and why;
+> - troubleshooting a run that does not converge;
+> - the latest low-Mach work;
+> - the validation in figures.
+>
+> The rest of this page is a summary for developers.
+
 ## The three models
 
 | Short name     | How to select                                                      | Transport equations | Reference                                                                              | Status                                                                                                                                         |
@@ -27,32 +37,38 @@ GR is the main model and the reference against which the other two are judged.
 
 ## Quick start
 
-```bash
-# 1. Build and install as upstream ADflow (two notes in developer.md: no OpenMP, Python version).
-# 2. Meshes are not in git: put them under showcase/meshes or set TRANSITION_MESH_ROOT.
-cd examples/transition
-python run_airfoil.py --help         # case description, reference numbers, exact command
-mpirun -np 8 python run_airfoil.py --airfoil nlf0416 --model gr --alpha 4
-#    reference: cd 65.58 counts, cl 0.963, residual reduced 8 orders (32 ranks, 10 min)
-mpirun -np 6 python run_airfoil.py --airfoil nlf0416 --model gr --alpha 4 --nCycles 4   # 2-iteration smoke run
-./smoke_all.sh                       # every example for 2 iterations, compared with the reference logs
-sbatch job_template.sh               # Slurm template: several cases on one node
-```
+1. Build and install as upstream ADflow. Two notes are in developer.md: no OpenMP, and the Python version.
+2. Take the complete option dictionary from [options_explained.md](options_explained.md) and pass it to
+   `ADFLOW(options=...)` in your own script. Change only `gridFile`, `turbIntensityInf` and
+   `liftIndex` for a new case.
+3. Every log starts with a git banner (`| ADflow … | git <hash> (<branch>) |`), which tells which code
+   ran.
 
-In a script of your own, take the option dictionary from the recipes instead of writing it by hand:
+Two settings matter more than any other:
+- `eddyVisInfRatio` must be set per model. The ADflow default 0.009 removes the laminar region.
+- `ANKCFLLimit` must be raised to 1e8.
 
-```python
-import recipes   # examples/transition/recipes.py
-options = recipes.options("gr", "gr_2d_scalar", "scalar", tuPercent=0.15,
-                          gridFile="mesh.cgns", outputDir="out")
-```
+Keep the whole dictionary: its stall switch, convergence gate and step-control options are what make
+low-Mach, low-Tu and laminar-bubble cases converge. [options_explained.md](options_explained.md) explains
+each option.
 
-Two settings matter more than any other: `eddyVisInfRatio` must be set per model (the ADflow default 0.009
-removes the laminar region) and `ANKCFLLimit` must be raised to 1e8. Both are explained in [recipes.md](recipes.md).
-At low Mach number, low turbulence intensity or with a laminar separation bubble, add `recipes.LOW_MACH`
-to the recipe; [solver_tuning.md](solver_tuning.md) explains each option of it and how to read a run that stalls.
+For developers: the validated option sets of every campaign are also collected as Python dictionaries
+in `examples/transition/recipes.py`, with runnable case scripts (`run_airfoil.py`, `smoke_all.sh`).
 
 ## Pages
+
+**Getting started** (for users):
+
+| Page                                             | Content                                                                              |
+| ------------------------------------------------ | ------------------------------------------------------------------------------------ |
+| [start_here.md](start_here.md)                   | What the code is for, the analysis chain, reading order, five rules                  |
+| [solver_explained.md](solver_explained.md)       | Solver phases, low-Mach time step, CFL and step, how to read the log                 |
+| [options_explained.md](options_explained.md)     | The options of a 3D low-Mach run: what each does, why it is on, what fails without it |
+| [troubleshooting.md](troubleshooting.md)         | Why a run is not converging: symptom in the log, cause, what to change               |
+| [low_mach.md](low_mach.md)                       | Low Mach number and laminar bubbles in 2D; lessons from 3D runs; what is open        |
+| [validation_overview.md](validation_overview.md) | GR with matrix dissipation against the paper and the experiments, in figures         |
+
+**Reference** (for developers):
 
 | Page                                           | Content                                                                                      |
 | ---------------------------------------------- | -------------------------------------------------------------------------------------------- |
