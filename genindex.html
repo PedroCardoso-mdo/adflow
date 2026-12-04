@@ -1,0 +1,1314 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Index &mdash; ADflow  documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="_static/theme_overrides.css?v=f018f831" />
+      <link rel="stylesheet" type="text/css" href="_static/transition_tables.css?v=3d67bfd3" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="_static/doctools.js?v=9bcbadda"></script>
+      <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="_static/copybutton.js?v=f281be69"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="#" />
+    <link rel="search" title="Search" href="search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            ADflow
+              <img src="_static/MDO_Lab_logo_RTD.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="introduction.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="install.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tutorial.html">Tutorial</a></li>
+<li class="toctree-l1"><a class="reference internal" href="options.html">Options</a></li>
+<li class="toctree-l1"><a class="reference internal" href="costFunctions.html">Cost Functions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="costFunctions.html#references">References</a></li>
+<li class="toctree-l1"><a class="reference internal" href="API.html">pyADflow API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="solvers.html">Solvers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="performance.html">Performance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="devguide.html">Developers Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="verification.html">Verification and Validation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="citation.html">Citation</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Transition models: getting started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="transition/index.html">ADflow with laminar–turbulent transition models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transition/start_here.html">Start here</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transition/solver_and_options.html">Solver and options</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transition/troubleshooting.html">Troubleshooting: why is my run not converging?</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transition/low_mach.html">Results: low Mach number and laminar bubbles</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transition/validation_overview.html">Does the model give the right answer?</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Transition models: reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="transition/models.html">Transition models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transition/recipes.html">Validated solver recipes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transition/solver_tuning.html">Solver evidence: why the option set is what it is</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transition/options.html">Options added by this fork</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transition/validation.html">Validation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transition/verification.html">Verification</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transition/developer.html">Developer notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transition/tried_and_rejected.html">Tried and rejected</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">ADflow</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Index</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+
+<h1 id="index">Index</h1>
+
+<div class="genindex-jumpbox">
+ <a href="#A"><strong>A</strong></a>
+ | <a href="#B"><strong>B</strong></a>
+ | <a href="#C"><strong>C</strong></a>
+ | <a href="#D"><strong>D</strong></a>
+ | <a href="#E"><strong>E</strong></a>
+ | <a href="#F"><strong>F</strong></a>
+ | <a href="#G"><strong>G</strong></a>
+ | <a href="#I"><strong>I</strong></a>
+ | <a href="#L"><strong>L</strong></a>
+ | <a href="#M"><strong>M</strong></a>
+ | <a href="#N"><strong>N</strong></a>
+ | <a href="#O"><strong>O</strong></a>
+ | <a href="#P"><strong>P</strong></a>
+ | <a href="#Q"><strong>Q</strong></a>
+ | <a href="#R"><strong>R</strong></a>
+ | <a href="#S"><strong>S</strong></a>
+ | <a href="#T"><strong>T</strong></a>
+ | <a href="#U"><strong>U</strong></a>
+ | <a href="#V"><strong>V</strong></a>
+ | <a href="#W"><strong>W</strong></a>
+ | <a href="#Z"><strong>Z</strong></a>
+ 
+</div>
+<h2 id="A">A</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="costFunctions.html#aavgps">aavgps (built-in variable)</a>
+</li>
+      <li><a href="costFunctions.html#aavgptot">aavgptot (built-in variable)</a>
+</li>
+      <li><a href="options.html#acousticScaleFactor">acousticScaleFactor (built-in variable)</a>
+</li>
+      <li><a href="API.html#adflow.pyADflow.ADFLOW.addActuatorRegion">addActuatorRegion() (adflow.pyADflow.ADFLOW method)</a>
+</li>
+      <li><a href="API.html#adflow.pyADflow.ADFLOW.addArbitrarySlices">addArbitrarySlices() (adflow.pyADflow.ADFLOW method)</a>
+</li>
+      <li><a href="API.html#adflow.pyADflow.ADFLOW.addCylindricalSlices">addCylindricalSlices() (adflow.pyADflow.ADFLOW method)</a>
+</li>
+      <li><a href="API.html#adflow.pyADflow.ADFLOW.addFunction">addFunction() (adflow.pyADflow.ADFLOW method)</a>
+</li>
+      <li><a href="API.html#adflow.pyADflow.ADFLOW.addFunctions">addFunctions() (adflow.pyADflow.ADFLOW method)</a>
+</li>
+      <li><a href="API.html#adflow.pyADflow.ADFLOW.addIntegrationSurface">addIntegrationSurface() (adflow.pyADflow.ADFLOW method)</a>
+</li>
+      <li><a href="API.html#adflow.pyADflow.ADFLOW.addLiftDistribution">addLiftDistribution() (adflow.pyADflow.ADFLOW method)</a>
+</li>
+      <li><a href="API.html#adflow.pyADflow.ADFLOW.addSlices">addSlices() (adflow.pyADflow.ADFLOW method)</a>
+</li>
+      <li><a href="API.html#adflow.pyADflow.ADFLOW.addUserFunction">addUserFunction() (adflow.pyADflow.ADFLOW method)</a>
+</li>
+      <li><a href="API.html#adflow.pyADflow.ADFLOW">ADFLOW (class in adflow.pyADflow)</a>
+</li>
+      <li><a href="options.html#adjointAMGLevels">adjointAMGLevels (built-in variable)</a>
+</li>
+      <li><a href="options.html#adjointAMGNSmooth">adjointAMGNSmooth (built-in variable)</a>
+</li>
+      <li><a href="options.html#adjointDivTol">adjointDivTol (built-in variable)</a>
+</li>
+      <li><a href="options.html#adjointFieldSplitBlocks">adjointFieldSplitBlocks (built-in variable)</a>
+</li>
+      <li><a href="options.html#adjointFieldSplitType">adjointFieldSplitType (built-in variable)</a>
+</li>
+      <li><a href="options.html#adjointL2Convergence">adjointL2Convergence (built-in variable)</a>
+</li>
+      <li><a href="options.html#adjointL2ConvergenceAbs">adjointL2ConvergenceAbs (built-in variable)</a>
+</li>
+      <li><a href="options.html#adjointL2ConvergenceRel">adjointL2ConvergenceRel (built-in variable)</a>
+</li>
+      <li><a href="options.html#adjointLGMRESAugDim">adjointLGMRESAugDim (built-in variable)</a>
+</li>
+      <li><a href="options.html#adjointMaxIter">adjointMaxIter (built-in variable)</a>
+</li>
+      <li><a href="options.html#adjointMaxL2DeviationFactor">adjointMaxL2DeviationFactor (built-in variable)</a>
+</li>
+      <li><a href="options.html#adjointMonitorStep">adjointMonitorStep (built-in variable)</a>
+</li>
+      <li><a href="options.html#adjointSolver">adjointSolver (built-in variable)</a>
+</li>
+      <li><a href="options.html#adjointSubspaceSize">adjointSubspaceSize (built-in variable)</a>
+</li>
+      <li><a href="options.html#ADPC">ADPC (built-in variable)</a>
+</li>
+      <li><a href="API.html#adflow.pyADflow.ADFLOW.advanceTimeStepCounter">advanceTimeStepCounter() (adflow.pyADflow.ADFLOW method)</a>
+</li>
+      <li><a href="options.html#alphaFollowing">alphaFollowing (built-in variable)</a>
+</li>
+      <li><a href="options.html#alphaMode">alphaMode (built-in variable)</a>
+</li>
+      <li><a href="options.html#altitudeMode">altitudeMode (built-in variable)</a>
+</li>
+      <li><a href="options.html#ANKADPC">ANKADPC (built-in variable)</a>
+</li>
+      <li><a href="options.html#ANKAMGLevels">ANKAMGLevels (built-in variable)</a>
+</li>
+      <li><a href="options.html#ANKAMGNSmooth">ANKAMGNSmooth (built-in variable)</a>
+</li>
+      <li><a href="options.html#ANKASMOverlap">ANKASMOverlap (built-in variable)</a>
+</li>
+      <li><a href="options.html#ANKASMOverlapCoarse">ANKASMOverlapCoarse (built-in variable)</a>
+</li>
+      <li><a href="options.html#ANKCFL0">ANKCFL0 (built-in variable)</a>
+</li>
+      <li><a href="options.html#ANKCFLCutback">ANKCFLCutback (built-in variable)</a>
+</li>
+      <li><a href="options.html#ANKCFLExponent">ANKCFLExponent (built-in variable)</a>
+</li>
+      <li><a href="options.html#ANKCFLFactor">ANKCFLFactor (built-in variable)</a>
+</li>
+      <li><a href="options.html#ANKCFLLimit">ANKCFLLimit (built-in variable)</a>
+</li>
+      <li><a href="options.html#ANKCFLMin">ANKCFLMin (built-in variable)</a>
+</li>
+      <li><a href="options.html#ANKCFLMinCap">ANKCFLMinCap (built-in variable)</a>
+</li>
+      <li><a href="options.html#ANKCFLReset">ANKCFLReset (built-in variable)</a>
+</li>
+      <li><a href="options.html#ANKCharMachFloor">ANKCharMachFloor (built-in variable)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="options.html#ANKCharPresCutoff">ANKCharPresCutoff (built-in variable)</a>
+</li>
+      <li><a href="options.html#ANKCharTimeStepType">ANKCharTimeStepType (built-in variable)</a>
+</li>
+      <li><a href="options.html#ANKColScaleUnit">ANKColScaleUnit (built-in variable)</a>
+</li>
+      <li><a href="options.html#ANKConstCFLStep">ANKConstCFLStep (built-in variable)</a>
+</li>
+      <li><a href="options.html#ANKCoupledSwitchTol">ANKCoupledSwitchTol (built-in variable)</a>
+</li>
+      <li><a href="options.html#ANKGlobalPreconditioner">ANKGlobalPreconditioner (built-in variable)</a>
+</li>
+      <li><a href="options.html#ANKInnerPreconIts">ANKInnerPreconIts (built-in variable)</a>
+</li>
+      <li><a href="options.html#ANKInnerPreconItsCoarse">ANKInnerPreconItsCoarse (built-in variable)</a>
+</li>
+      <li><a href="options.html#ANKJacobianLag">ANKJacobianLag (built-in variable)</a>
+</li>
+      <li><a href="options.html#ANKLinearSolveBuffer">ANKLinearSolveBuffer (built-in variable)</a>
+</li>
+      <li><a href="options.html#ANKLinearSolveTol">ANKLinearSolveTol (built-in variable)</a>
+</li>
+      <li><a href="options.html#ANKLinResMax">ANKLinResMax (built-in variable)</a>
+</li>
+      <li><a href="options.html#ANKMaxIter">ANKMaxIter (built-in variable)</a>
+</li>
+      <li><a href="options.html#ANKNSubiterTurb">ANKNSubiterTurb (built-in variable)</a>
+</li>
+      <li><a href="options.html#ANKOuterPreconIts">ANKOuterPreconIts (built-in variable)</a>
+</li>
+      <li><a href="options.html#ANKPCILUFill">ANKPCILUFill (built-in variable)</a>
+</li>
+      <li><a href="options.html#ANKPCILUFillCoarse">ANKPCILUFillCoarse (built-in variable)</a>
+</li>
+      <li><a href="options.html#ANKPCUpdateCutoff">ANKPCUpdateCutoff (built-in variable)</a>
+</li>
+      <li><a href="options.html#ANKPCUpdateTol">ANKPCUpdateTol (built-in variable)</a>
+</li>
+      <li><a href="options.html#ANKPCUpdateTolAfterCutoff">ANKPCUpdateTolAfterCutoff (built-in variable)</a>
+</li>
+      <li><a href="options.html#ANKPhysicalLSTol">ANKPhysicalLSTol (built-in variable)</a>
+</li>
+      <li><a href="options.html#ANKPhysicalLSTolTurb">ANKPhysicalLSTolTurb (built-in variable)</a>
+</li>
+      <li><a href="options.html#ANKRejectOnLSExhausted">ANKRejectOnLSExhausted (built-in variable)</a>
+</li>
+      <li><a href="options.html#ANKSecondOrdSwitchTol">ANKSecondOrdSwitchTol (built-in variable)</a>
+</li>
+      <li><a href="options.html#ANKStallSwitchCharOff">ANKStallSwitchCharOff (built-in variable)</a>
+</li>
+      <li><a href="options.html#ANKStallSwitchIters">ANKStallSwitchIters (built-in variable)</a>
+</li>
+      <li><a href="options.html#ANKStepFactor">ANKStepFactor (built-in variable)</a>
+</li>
+      <li><a href="options.html#ANKStepMin">ANKStepMin (built-in variable)</a>
+</li>
+      <li><a href="options.html#ANKSubspaceSize">ANKSubspaceSize (built-in variable)</a>
+</li>
+      <li><a href="options.html#ANKSwitchTol">ANKSwitchTol (built-in variable)</a>
+</li>
+      <li><a href="options.html#ANKTransitionGlobalLambda">ANKTransitionGlobalLambda (built-in variable)</a>
+</li>
+      <li><a href="options.html#ANKTurbCFLScale">ANKTurbCFLScale (built-in variable)</a>
+</li>
+      <li><a href="options.html#ANKTurbKSPDebug">ANKTurbKSPDebug (built-in variable)</a>
+</li>
+      <li><a href="options.html#ANKUnsteadyLSFactor">ANKUnsteadyLSFactor (built-in variable)</a>
+</li>
+      <li><a href="options.html#ANKUnsteadyLSMaxIter">ANKUnsteadyLSMaxIter (built-in variable)</a>
+</li>
+      <li><a href="options.html#ANKUnsteadyLSTol">ANKUnsteadyLSTol (built-in variable)</a>
+</li>
+      <li><a href="options.html#ANKUseApproxSA">ANKUseApproxSA (built-in variable)</a>
+</li>
+      <li><a href="options.html#ANKUseFullVisc">ANKUseFullVisc (built-in variable)</a>
+</li>
+      <li><a href="options.html#ANKUseMatrixFree">ANKUseMatrixFree (built-in variable)</a>
+</li>
+      <li><a href="options.html#ANKUseTurbDADI">ANKUseTurbDADI (built-in variable)</a>
+</li>
+      <li><a href="options.html#applyAdjointPCSubspaceSize">applyAdjointPCSubspaceSize (built-in variable)</a>
+</li>
+      <li><a href="options.html#applyPCSubspaceSize">applyPCSubspaceSize (built-in variable)</a>
+</li>
+      <li><a href="options.html#approxPC">approxPC (built-in variable)</a>
+</li>
+      <li><a href="costFunctions.html#area">area (built-in variable)</a>
+</li>
+      <li><a href="options.html#ASMOverlap">ASMOverlap (built-in variable)</a>
+</li>
+      <li><a href="options.html#ASMOverlapCoarse">ASMOverlapCoarse (built-in variable)</a>
+</li>
+      <li><a href="costFunctions.html#axismoment">axismoment (built-in variable)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="B">B</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="options.html#backgroundVolScale">backgroundVolScale (built-in variable)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="options.html#betaMode">betaMode (built-in variable)</a>
+</li>
+      <li><a href="options.html#blockSplitting">blockSplitting (built-in variable)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="C">C</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="options.html#cavExponent">cavExponent (built-in variable)</a>
+</li>
+      <li><a href="costFunctions.html#cavitation">cavitation (built-in variable)</a>
+</li>
+      <li><a href="options.html#cavitationNumber">cavitationNumber (built-in variable)</a>
+</li>
+      <li><a href="options.html#cavSensorOffset">cavSensorOffset (built-in variable)</a>
+</li>
+      <li><a href="options.html#cavSensorSharpness">cavSensorSharpness (built-in variable)</a>
+</li>
+      <li><a href="costFunctions.html#cbend">cbend (built-in variable)</a>
+</li>
+      <li><a href="costFunctions.html#cd">cd (built-in variable)</a>
+</li>
+      <li><a href="costFunctions.html#cd0">cd0 (built-in variable)</a>
+</li>
+      <li><a href="costFunctions.html#cdalpha">cdalpha (built-in variable)</a>
+</li>
+      <li><a href="costFunctions.html#cdalphadot">cdalphadot (built-in variable)</a>
+</li>
+      <li><a href="costFunctions.html#cdm">cdm (built-in variable)</a>
+</li>
+      <li><a href="costFunctions.html#cdp">cdp (built-in variable)</a>
+</li>
+      <li><a href="costFunctions.html#cdv">cdv (built-in variable)</a>
+</li>
+      <li><a href="options.html#CFL">CFL (built-in variable)</a>
+</li>
+      <li><a href="options.html#CFLCoarse">CFLCoarse (built-in variable)</a>
+</li>
+      <li><a href="options.html#CFLLimit">CFLLimit (built-in variable)</a>
+</li>
+      <li><a href="costFunctions.html#cfx">cfx (built-in variable)</a>
+</li>
+      <li><a href="costFunctions.html#cfxm">cfxm (built-in variable)</a>
+</li>
+      <li><a href="costFunctions.html#cfxp">cfxp (built-in variable)</a>
+</li>
+      <li><a href="costFunctions.html#cfxv">cfxv (built-in variable)</a>
+</li>
+      <li><a href="costFunctions.html#cfy">cfy (built-in variable)</a>
+</li>
+      <li><a href="costFunctions.html#cfy0">cfy0 (built-in variable)</a>
+</li>
+      <li><a href="costFunctions.html#cfyalpha">cfyalpha (built-in variable)</a>
+</li>
+      <li><a href="costFunctions.html#cfyalphadot">cfyalphadot (built-in variable)</a>
+</li>
+      <li><a href="costFunctions.html#cfym">cfym (built-in variable)</a>
+</li>
+      <li><a href="costFunctions.html#cfyp">cfyp (built-in variable)</a>
+</li>
+      <li><a href="costFunctions.html#cfyv">cfyv (built-in variable)</a>
+</li>
+      <li><a href="costFunctions.html#cfz">cfz (built-in variable)</a>
+</li>
+      <li><a href="costFunctions.html#cfzm">cfzm (built-in variable)</a>
+</li>
+      <li><a href="costFunctions.html#cfzp">cfzp (built-in variable)</a>
+</li>
+      <li><a href="costFunctions.html#cfzv">cfzv (built-in variable)</a>
+</li>
+      <li><a href="API.html#adflow.pyADflow.ADFLOW.checkPartitioning">checkPartitioning() (adflow.pyADflow.ADFLOW method)</a>
+</li>
+      <li><a href="costFunctions.html#cl">cl (built-in variable)</a>
+</li>
+      <li><a href="costFunctions.html#cl0">cl0 (built-in variable)</a>
+</li>
+      <li><a href="costFunctions.html#clalpha">clalpha (built-in variable)</a>
+</li>
+      <li><a href="costFunctions.html#clalphadot">clalphadot (built-in variable)</a>
+</li>
+      <li><a href="costFunctions.html#clm">clm (built-in variable)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="options.html#closedSurfaceFamilies">closedSurfaceFamilies (built-in variable)</a>
+</li>
+      <li><a href="costFunctions.html#clp">clp (built-in variable)</a>
+</li>
+      <li><a href="costFunctions.html#clq">clq (built-in variable)</a>
+</li>
+      <li><a href="costFunctions.html#clqdot">clqdot (built-in variable)</a>
+</li>
+      <li><a href="costFunctions.html#clv">clv (built-in variable)</a>
+</li>
+      <li><a href="costFunctions.html#cm0">cm0 (built-in variable)</a>
+</li>
+      <li><a href="costFunctions.html#cmx">cmx (built-in variable)</a>
+</li>
+      <li><a href="costFunctions.html#cmy">cmy (built-in variable)</a>
+</li>
+      <li><a href="costFunctions.html#cmz">cmz (built-in variable)</a>
+</li>
+      <li><a href="costFunctions.html#cmzalpha">cmzalpha (built-in variable)</a>
+</li>
+      <li><a href="costFunctions.html#cmzalphadot">cmzalphadot (built-in variable)</a>
+</li>
+      <li><a href="costFunctions.html#cmzq">cmzq (built-in variable)</a>
+</li>
+      <li><a href="costFunctions.html#cmzqdot">cmzqdot (built-in variable)</a>
+</li>
+      <li><a href="options.html#coarseDiscretization">coarseDiscretization (built-in variable)</a>
+</li>
+      <li><a href="costFunctions.html#cofxx">cofxx (built-in variable)</a>
+</li>
+      <li><a href="costFunctions.html#cofxy">cofxy (built-in variable)</a>
+</li>
+      <li><a href="costFunctions.html#cofxz">cofxz (built-in variable)</a>
+</li>
+      <li><a href="costFunctions.html#cofyx">cofyx (built-in variable)</a>
+</li>
+      <li><a href="costFunctions.html#cofyy">cofyy (built-in variable)</a>
+</li>
+      <li><a href="costFunctions.html#cofyz">cofyz (built-in variable)</a>
+</li>
+      <li><a href="costFunctions.html#cofzx">cofzx (built-in variable)</a>
+</li>
+      <li><a href="costFunctions.html#cofzy">cofzy (built-in variable)</a>
+</li>
+      <li><a href="costFunctions.html#cofzz">cofzz (built-in variable)</a>
+</li>
+      <li><a href="costFunctions.html#colx">colx (built-in variable)</a>
+</li>
+      <li><a href="costFunctions.html#coly">coly (built-in variable)</a>
+</li>
+      <li><a href="costFunctions.html#colz">colz (built-in variable)</a>
+</li>
+      <li><a href="options.html#computeCavitation">computeCavitation (built-in variable)</a>
+</li>
+      <li><a href="API.html#adflow.pyADflow.ADFLOW.computeJacobianVectorProductBwd">computeJacobianVectorProductBwd() (adflow.pyADflow.ADFLOW method)</a>
+</li>
+      <li><a href="API.html#adflow.pyADflow.ADFLOW.computeJacobianVectorProductBwdFast">computeJacobianVectorProductBwdFast() (adflow.pyADflow.ADFLOW method)</a>
+</li>
+      <li><a href="API.html#adflow.pyADflow.ADFLOW.computeJacobianVectorProductFwd">computeJacobianVectorProductFwd() (adflow.pyADflow.ADFLOW method)</a>
+</li>
+      <li><a href="options.html#computeSepSensorKs">computeSepSensorKs (built-in variable)</a>
+</li>
+      <li><a href="API.html#adflow.pyADflow.ADFLOW.computeStabilityParameters">computeStabilityParameters() (adflow.pyADflow.ADFLOW method)</a>
+</li>
+      <li><a href="options.html#coupledSolution">coupledSolution (built-in variable)</a>
+</li>
+      <li><a href="costFunctions.html#cperror2">cperror2 (built-in variable)</a>
+</li>
+      <li><a href="costFunctions.html#cpmin">cpmin (built-in variable)</a>
+</li>
+      <li><a href="options.html#cpMinRho">cpMinRho (built-in variable)</a>
+</li>
+      <li><a href="options.html#cutCallback">cutCallback (built-in variable)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="D">D</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="options.html#debugZipper">debugZipper (built-in variable)</a>
+</li>
+      <li><a href="options.html#deltaT">deltaT (built-in variable)</a>
+</li>
+      <li><a href="options.html#designSurfaceFamily">designSurfaceFamily (built-in variable)</a>
+</li>
+      <li><a href="options.html#discretization">discretization (built-in variable)</a>
+</li>
+      <li><a href="options.html#dissContMagnitude">dissContMagnitude (built-in variable)</a>
+</li>
+      <li><a href="options.html#dissContMidpoint">dissContMidpoint (built-in variable)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="options.html#dissContSharpness">dissContSharpness (built-in variable)</a>
+</li>
+      <li><a href="options.html#dissipationLumpingParameter">dissipationLumpingParameter (built-in variable)</a>
+</li>
+      <li><a href="options.html#dissipationScalingExponent">dissipationScalingExponent (built-in variable)</a>
+</li>
+      <li><a href="costFunctions.html#drag">drag (built-in variable)</a>
+</li>
+      <li><a href="costFunctions.html#dragmomentum">dragmomentum (built-in variable)</a>
+</li>
+      <li><a href="costFunctions.html#dragpressure">dragpressure (built-in variable)</a>
+</li>
+      <li><a href="costFunctions.html#dragviscous">dragviscous (built-in variable)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="E">E</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="options.html#eddyVisInfRatio">eddyVisInfRatio (built-in variable)</a>
+</li>
+      <li><a href="options.html#epsAcoustic">epsAcoustic (built-in variable)</a>
+</li>
+      <li><a href="options.html#epsShear">epsShear (built-in variable)</a>
+</li>
+      <li><a href="options.html#equationMode">equationMode (built-in variable)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="options.html#equationType">equationType (built-in variable)</a>
+</li>
+      <li><a href="options.html#eulerWallTreatment">eulerWallTreatment (built-in variable)</a>
+</li>
+      <li><a href="API.html#adflow.pyADflow.ADFLOW.evalFunctions">evalFunctions() (adflow.pyADflow.ADFLOW method)</a>
+</li>
+      <li><a href="API.html#adflow.pyADflow.ADFLOW.evalFunctionsSens">evalFunctionsSens() (adflow.pyADflow.ADFLOW method)</a>
+</li>
+      <li><a href="options.html#explicitSurfaceCallback">explicitSurfaceCallback (built-in variable)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="F">F</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="options.html#firstRun">firstRun (built-in variable)</a>
+</li>
+      <li><a href="costFunctions.html#flowpower">flowpower (built-in variable)</a>
+</li>
+      <li><a href="options.html#flowType">flowType (built-in variable)</a>
+</li>
+      <li><a href="options.html#forcesAsTractions">forcesAsTractions (built-in variable)</a>
+</li>
+      <li><a href="costFunctions.html#forcexmomentum">forcexmomentum (built-in variable)</a>
+</li>
+      <li><a href="costFunctions.html#forcexpressure">forcexpressure (built-in variable)</a>
+</li>
+      <li><a href="costFunctions.html#forcexviscous">forcexviscous (built-in variable)</a>
+</li>
+      <li><a href="costFunctions.html#forceymomentum">forceymomentum (built-in variable)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="costFunctions.html#forceypressure">forceypressure (built-in variable)</a>
+</li>
+      <li><a href="costFunctions.html#forceyviscous">forceyviscous (built-in variable)</a>
+</li>
+      <li><a href="costFunctions.html#forcezmomentum">forcezmomentum (built-in variable)</a>
+</li>
+      <li><a href="costFunctions.html#forcezpressure">forcezpressure (built-in variable)</a>
+</li>
+      <li><a href="costFunctions.html#forcezviscous">forcezviscous (built-in variable)</a>
+</li>
+      <li><a href="options.html#frozenTurbulence">frozenTurbulence (built-in variable)</a>
+</li>
+      <li><a href="costFunctions.html#fx">fx (built-in variable)</a>
+</li>
+      <li><a href="costFunctions.html#fy">fy (built-in variable)</a>
+</li>
+      <li><a href="costFunctions.html#fz">fz (built-in variable)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="G">G</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="API.html#adflow.pyADflow.ADFLOW.getAdjoint">getAdjoint() (adflow.pyADflow.ADFLOW method)</a>
+</li>
+      <li><a href="API.html#adflow.pyADflow.ADFLOW.getAdjointResNorms">getAdjointResNorms() (adflow.pyADflow.ADFLOW method)</a>
+</li>
+      <li><a href="API.html#adflow.pyADflow.ADFLOW.getAdjointStateSize">getAdjointStateSize() (adflow.pyADflow.ADFLOW method)</a>
+</li>
+      <li><a href="API.html#adflow.pyADflow.ADFLOW.getConvergenceHistory">getConvergenceHistory() (adflow.pyADflow.ADFLOW method)</a>
+</li>
+      <li><a href="API.html#adflow.pyADflow.ADFLOW.getForces">getForces() (adflow.pyADflow.ADFLOW method)</a>
+</li>
+      <li><a href="API.html#adflow.pyADflow.ADFLOW.getHeatFluxes">getHeatFluxes() (adflow.pyADflow.ADFLOW method)</a>
+</li>
+      <li><a href="API.html#adflow.pyADflow.ADFLOW.getNCells">getNCells() (adflow.pyADflow.ADFLOW method)</a>
+</li>
+      <li><a href="API.html#adflow.pyADflow.ADFLOW.getPointSetName">getPointSetName() (adflow.pyADflow.ADFLOW method)</a>
+</li>
+      <li><a href="API.html#adflow.pyADflow.ADFLOW.getResidual">getResidual() (adflow.pyADflow.ADFLOW method)</a>
+</li>
+      <li><a href="API.html#adflow.pyADflow.ADFLOW.getResNorms">getResNorms() (adflow.pyADflow.ADFLOW method)</a>
+</li>
+      <li><a href="API.html#adflow.pyADflow.ADFLOW.getSolution">getSolution() (adflow.pyADflow.ADFLOW method)</a>
+</li>
+      <li><a href="API.html#adflow.pyADflow.ADFLOW.getSolverMeshIndices">getSolverMeshIndices() (adflow.pyADflow.ADFLOW method)</a>
+</li>
+      <li><a href="API.html#adflow.pyADflow.ADFLOW.getSpatialPerturbation">getSpatialPerturbation() (adflow.pyADflow.ADFLOW method)</a>
+</li>
+      <li><a href="API.html#adflow.pyADflow.ADFLOW.getSpatialSize">getSpatialSize() (adflow.pyADflow.ADFLOW method)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="API.html#adflow.pyADflow.ADFLOW.getStatePerturbation">getStatePerturbation() (adflow.pyADflow.ADFLOW method)</a>
+</li>
+      <li><a href="API.html#adflow.pyADflow.ADFLOW.getStates">getStates() (adflow.pyADflow.ADFLOW method)</a>
+</li>
+      <li><a href="API.html#adflow.pyADflow.ADFLOW.getStateSize">getStateSize() (adflow.pyADflow.ADFLOW method)</a>
+</li>
+      <li><a href="API.html#adflow.pyADflow.ADFLOW.getSurfaceConnectivity">getSurfaceConnectivity() (adflow.pyADflow.ADFLOW method)</a>
+</li>
+      <li><a href="API.html#adflow.pyADflow.ADFLOW.getSurfacePerturbation">getSurfacePerturbation() (adflow.pyADflow.ADFLOW method)</a>
+</li>
+      <li><a href="API.html#adflow.pyADflow.ADFLOW.getSurfacePoints">getSurfacePoints() (adflow.pyADflow.ADFLOW method)</a>
+</li>
+      <li><a href="API.html#adflow.pyADflow.ADFLOW.getUniqueSpatialPerturbationNorm">getUniqueSpatialPerturbationNorm() (adflow.pyADflow.ADFLOW method)</a>
+</li>
+      <li><a href="API.html#adflow.pyADflow.ADFLOW.globalAdjointPreCon">globalAdjointPreCon() (adflow.pyADflow.ADFLOW method)</a>
+</li>
+      <li><a href="API.html#adflow.pyADflow.ADFLOW.globalNKPreCon">globalNKPreCon() (adflow.pyADflow.ADFLOW method)</a>
+</li>
+      <li><a href="options.html#globalPreconditioner">globalPreconditioner (built-in variable)</a>
+</li>
+      <li><a href="options.html#GMRESOrthogonalizationType">GMRESOrthogonalizationType (built-in variable)</a>
+</li>
+      <li><a href="options.html#gridFile">gridFile (built-in variable)</a>
+</li>
+      <li><a href="options.html#gridPrecision">gridPrecision (built-in variable)</a>
+</li>
+      <li><a href="options.html#gridPrecisionSurface">gridPrecisionSurface (built-in variable)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="I">I</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="options.html#ILUFill">ILUFill (built-in variable)</a>
+</li>
+      <li><a href="options.html#ILUFillCoarse">ILUFillCoarse (built-in variable)</a>
+</li>
+      <li><a href="options.html#infChangeCorrection">infChangeCorrection (built-in variable)</a>
+</li>
+      <li><a href="options.html#infChangeCorrectionTol">infChangeCorrectionTol (built-in variable)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="options.html#infChangeCorrectionType">infChangeCorrectionType (built-in variable)</a>
+</li>
+      <li><a href="options.html#innerPreconIts">innerPreconIts (built-in variable)</a>
+</li>
+      <li><a href="options.html#innerPreconItsCoarse">innerPreconItsCoarse (built-in variable)</a>
+</li>
+      <li><a href="options.html#isosurface">isosurface (built-in variable)</a>
+</li>
+      <li><a href="options.html#isoVariables">isoVariables (built-in variable)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="L">L</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="options.html#L2Convergence">L2Convergence (built-in variable)</a>
+</li>
+      <li><a href="options.html#L2ConvergenceCoarse">L2ConvergenceCoarse (built-in variable)</a>
+</li>
+      <li><a href="options.html#L2ConvergenceRel">L2ConvergenceRel (built-in variable)</a>
+</li>
+      <li><a href="costFunctions.html#lift">lift (built-in variable)</a>
+</li>
+      <li><a href="options.html#liftIndex">liftIndex (built-in variable)</a>
+</li>
+      <li><a href="costFunctions.html#liftmomentum">liftmomentum (built-in variable)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="costFunctions.html#liftpressure">liftpressure (built-in variable)</a>
+</li>
+      <li><a href="costFunctions.html#liftviscous">liftviscous (built-in variable)</a>
+</li>
+      <li><a href="options.html#limiter">limiter (built-in variable)</a>
+</li>
+      <li><a href="options.html#loadBalanceIter">loadBalanceIter (built-in variable)</a>
+</li>
+      <li><a href="options.html#loadImbalance">loadImbalance (built-in variable)</a>
+</li>
+      <li><a href="options.html#localPreconditioner">localPreconditioner (built-in variable)</a>
+</li>
+      <li><a href="options.html#lowSpeedPreconditioner">lowSpeedPreconditioner (built-in variable)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="M">M</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="options.html#machMode">machMode (built-in variable)</a>
+</li>
+      <li><a href="API.html#adflow.pyADflow.ADFLOW.mapVector">mapVector() (adflow.pyADflow.ADFLOW method)</a>
+</li>
+      <li><a href="options.html#matrixOrdering">matrixOrdering (built-in variable)</a>
+</li>
+      <li><a href="costFunctions.html#mavgmn">mavgmn (built-in variable)</a>
+</li>
+      <li><a href="costFunctions.html#mavgps">mavgps (built-in variable)</a>
+</li>
+      <li><a href="costFunctions.html#mavgptot">mavgptot (built-in variable)</a>
+</li>
+      <li><a href="costFunctions.html#mavgttot">mavgttot (built-in variable)</a>
+</li>
+      <li><a href="costFunctions.html#mavgvi">mavgvi (built-in variable)</a>
+</li>
+      <li><a href="costFunctions.html#mavgvx">mavgvx (built-in variable)</a>
+</li>
+      <li><a href="costFunctions.html#mavgvy">mavgvy (built-in variable)</a>
+</li>
+      <li><a href="costFunctions.html#mavgvz">mavgvz (built-in variable)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="options.html#maxL2DeviationFactor">maxL2DeviationFactor (built-in variable)</a>
+</li>
+      <li><a href="costFunctions.html#mdot">mdot (built-in variable)</a>
+</li>
+      <li><a href="options.html#meshMaxSkewness">meshMaxSkewness (built-in variable)</a>
+</li>
+      <li><a href="options.html#meshSurfaceFamily">meshSurfaceFamily (built-in variable)</a>
+</li>
+      <li><a href="options.html#MFFDFunctionError">MFFDFunctionError (built-in variable)</a>
+</li>
+      <li><a href="options.html#MFFDType">MFFDType (built-in variable)</a>
+</li>
+      <li><a href="options.html#MGCycle">MGCycle (built-in variable)</a>
+</li>
+      <li><a href="options.html#MGStartLevel">MGStartLevel (built-in variable)</a>
+</li>
+      <li><a href="options.html#monitorVariables">monitorVariables (built-in variable)</a>
+</li>
+      <li><a href="costFunctions.html#mx">mx (built-in variable)</a>
+</li>
+      <li><a href="costFunctions.html#my">my (built-in variable)</a>
+</li>
+      <li><a href="costFunctions.html#mz">mz (built-in variable)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="N">N</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="options.html#nCycles">nCycles (built-in variable)</a>
+</li>
+      <li><a href="options.html#nCyclesCoarse">nCyclesCoarse (built-in variable)</a>
+</li>
+      <li><a href="options.html#nearWallDist">nearWallDist (built-in variable)</a>
+</li>
+      <li><a href="options.html#nFloodIter">nFloodIter (built-in variable)</a>
+</li>
+      <li><a href="options.html#NKADPC">NKADPC (built-in variable)</a>
+</li>
+      <li><a href="options.html#NKAMGLevels">NKAMGLevels (built-in variable)</a>
+</li>
+      <li><a href="options.html#NKAMGNSmooth">NKAMGNSmooth (built-in variable)</a>
+</li>
+      <li><a href="options.html#NKASMOverlap">NKASMOverlap (built-in variable)</a>
+</li>
+      <li><a href="options.html#NKASMOverlapCoarse">NKASMOverlapCoarse (built-in variable)</a>
+</li>
+      <li><a href="options.html#NKFixedStep">NKFixedStep (built-in variable)</a>
+</li>
+      <li><a href="options.html#NKGlobalPreconditioner">NKGlobalPreconditioner (built-in variable)</a>
+</li>
+      <li><a href="options.html#NKInnerPreconIts">NKInnerPreconIts (built-in variable)</a>
+</li>
+      <li><a href="options.html#NKInnerPreconItsCoarse">NKInnerPreconItsCoarse (built-in variable)</a>
+</li>
+      <li><a href="options.html#NKJacobianLag">NKJacobianLag (built-in variable)</a>
+</li>
+      <li><a href="options.html#NKLinearSolveTol">NKLinearSolveTol (built-in variable)</a>
+</li>
+      <li><a href="options.html#NKLS">NKLS (built-in variable)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="options.html#NKLSRelax">NKLSRelax (built-in variable)</a>
+</li>
+      <li><a href="options.html#NKOuterPreconIts">NKOuterPreconIts (built-in variable)</a>
+</li>
+      <li><a href="options.html#NKPCILUFill">NKPCILUFill (built-in variable)</a>
+</li>
+      <li><a href="options.html#NKPCILUFillCoarse">NKPCILUFillCoarse (built-in variable)</a>
+</li>
+      <li><a href="options.html#NKSubspaceSize">NKSubspaceSize (built-in variable)</a>
+</li>
+      <li><a href="options.html#NKSwitchTol">NKSwitchTol (built-in variable)</a>
+</li>
+      <li><a href="options.html#NKUseEW">NKUseEW (built-in variable)</a>
+</li>
+      <li><a href="options.html#NKViscPC">NKViscPC (built-in variable)</a>
+</li>
+      <li><a href="options.html#nRefine">nRefine (built-in variable)</a>
+</li>
+      <li><a href="options.html#nRKReset">nRKReset (built-in variable)</a>
+</li>
+      <li><a href="options.html#nSaveSurface">nSaveSurface (built-in variable)</a>
+</li>
+      <li><a href="options.html#nSaveVolume">nSaveVolume (built-in variable)</a>
+</li>
+      <li><a href="options.html#nSubiter">nSubiter (built-in variable)</a>
+</li>
+      <li><a href="options.html#nSubiterTurb">nSubiterTurb (built-in variable)</a>
+</li>
+      <li><a href="options.html#nTimeStepsCoarse">nTimeStepsCoarse (built-in variable)</a>
+</li>
+      <li><a href="options.html#nTimeStepsFine">nTimeStepsFine (built-in variable)</a>
+</li>
+      <li><a href="options.html#numberSolutions">numberSolutions (built-in variable)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="O">O</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="options.html#outerPreconIts">outerPreconIts (built-in variable)</a>
+</li>
+      <li><a href="options.html#outputDirectory">outputDirectory (built-in variable)</a>
+</li>
+      <li><a href="options.html#outputSurfaceFamily">outputSurfaceFamily (built-in variable)</a>
+</li>
+      <li><a href="options.html#overlapFactor">overlapFactor (built-in variable)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="options.html#oversetDebugPrint">oversetDebugPrint (built-in variable)</a>
+</li>
+      <li><a href="options.html#oversetLoadBalance">oversetLoadBalance (built-in variable)</a>
+</li>
+      <li><a href="options.html#oversetPriority">oversetPriority (built-in variable)</a>
+</li>
+      <li><a href="options.html#oversetProjTol">oversetProjTol (built-in variable)</a>
+</li>
+      <li><a href="options.html#oversetUpdateMode">oversetUpdateMode (built-in variable)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="P">P</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="options.html#partitionLikeNProc">partitionLikeNProc (built-in variable)</a>
+</li>
+      <li><a href="options.html#partitionOnly">partitionOnly (built-in variable)</a>
+</li>
+      <li><a href="options.html#pMode">pMode (built-in variable)</a>
+</li>
+      <li><a href="options.html#preconditionerSide">preconditionerSide (built-in variable)</a>
+</li>
+      <li><a href="options.html#printAllOptions">printAllOptions (built-in variable)</a>
+</li>
+      <li><a href="options.html#printBadlySkewedCells">printBadlySkewedCells (built-in variable)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="options.html#printIntro">printIntro (built-in variable)</a>
+</li>
+      <li><a href="options.html#printIterations">printIterations (built-in variable)</a>
+</li>
+      <li><a href="options.html#printNegativeVolumes">printNegativeVolumes (built-in variable)</a>
+</li>
+      <li><a href="options.html#printTiming">printTiming (built-in variable)</a>
+</li>
+      <li><a href="options.html#printWarnings">printWarnings (built-in variable)</a>
+</li>
+      <li><a href="API.html#adflow.pyADflow.ADFLOW.propagateUncertainty">propagateUncertainty() (adflow.pyADflow.ADFLOW method)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="Q">Q</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="options.html#qMode">qMode (built-in variable)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="R">R</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="options.html#recomputeOverlapMatrix">recomputeOverlapMatrix (built-in variable)</a>
+</li>
+      <li><a href="API.html#adflow.pyADflow.ADFLOW.releaseAdjointMemory">releaseAdjointMemory() (adflow.pyADflow.ADFLOW method)</a>
+</li>
+      <li><a href="options.html#resAveraging">resAveraging (built-in variable)</a>
+</li>
+      <li><a href="API.html#adflow.pyADflow.ADFLOW.resetAdjoint">resetAdjoint() (adflow.pyADflow.ADFLOW method)</a>
+</li>
+      <li><a href="API.html#adflow.pyADflow.ADFLOW.resetANKCFL">resetANKCFL() (adflow.pyADflow.ADFLOW method)</a>
+</li>
+      <li><a href="API.html#adflow.pyADflow.ADFLOW.resetFlow">resetFlow() (adflow.pyADflow.ADFLOW method)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="options.html#restartAdjoint">restartAdjoint (built-in variable)</a>
+</li>
+      <li><a href="options.html#restartFile">restartFile (built-in variable)</a>
+</li>
+      <li><a href="options.html#restrictionRelaxation">restrictionRelaxation (built-in variable)</a>
+</li>
+      <li><a href="options.html#RKReset">RKReset (built-in variable)</a>
+</li>
+      <li><a href="options.html#rMode">rMode (built-in variable)</a>
+</li>
+      <li><a href="API.html#adflow.pyADflow.ADFLOW.rootSetOption">rootSetOption() (adflow.pyADflow.ADFLOW method)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="S">S</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="options.html#SABCMChi1">SABCMChi1 (built-in variable)</a>
+</li>
+      <li><a href="options.html#SABCMChi2">SABCMChi2 (built-in variable)</a>
+</li>
+      <li><a href="options.html#SABCMRho">SABCMRho (built-in variable)</a>
+</li>
+      <li><a href="options.html#SABCMSmooth">SABCMSmooth (built-in variable)</a>
+</li>
+      <li><a href="options.html#SABCMTanhCenter">SABCMTanhCenter (built-in variable)</a>
+</li>
+      <li><a href="options.html#SABCMTanhWidth">SABCMTanhWidth (built-in variable)</a>
+</li>
+      <li><a href="options.html#SAcb1">SAcb1 (built-in variable)</a>
+</li>
+      <li><a href="options.html#SAcb2">SAcb2 (built-in variable)</a>
+</li>
+      <li><a href="options.html#SAcrot">SAcrot (built-in variable)</a>
+</li>
+      <li><a href="options.html#SAct1">SAct1 (built-in variable)</a>
+</li>
+      <li><a href="options.html#SAct2">SAct2 (built-in variable)</a>
+</li>
+      <li><a href="options.html#SAct3">SAct3 (built-in variable)</a>
+</li>
+      <li><a href="options.html#SAct4">SAct4 (built-in variable)</a>
+</li>
+      <li><a href="options.html#SAcv1">SAcv1 (built-in variable)</a>
+</li>
+      <li><a href="options.html#SAcw2">SAcw2 (built-in variable)</a>
+</li>
+      <li><a href="options.html#SAcw3">SAcw3 (built-in variable)</a>
+</li>
+      <li><a href="options.html#SAKappa">SAKappa (built-in variable)</a>
+</li>
+      <li><a href="options.html#SAsigma">SAsigma (built-in variable)</a>
+</li>
+      <li><a href="API.html#adflow.pyADflow.ADFLOW.saveAdjointMatrix">saveAdjointMatrix() (adflow.pyADflow.ADFLOW method)</a>
+</li>
+      <li><a href="options.html#selfZipCutoff">selfZipCutoff (built-in variable)</a>
+</li>
+      <li><a href="costFunctions.html#sepsensor">sepsensor (built-in variable)</a>
+</li>
+      <li><a href="costFunctions.html#sepsensoravgx">sepsensoravgx (built-in variable)</a>
+</li>
+      <li><a href="costFunctions.html#sepsensoravgy">sepsensoravgy (built-in variable)</a>
+</li>
+      <li><a href="costFunctions.html#sepsensoravgz">sepsensoravgz (built-in variable)</a>
+</li>
+      <li><a href="costFunctions.html#sepsensorks">sepsensorks (built-in variable)</a>
+</li>
+      <li><a href="costFunctions.html#sepsensorksarea">sepsensorksarea (built-in variable)</a>
+</li>
+      <li><a href="options.html#sepSensorKsOffset">sepSensorKsOffset (built-in variable)</a>
+</li>
+      <li><a href="options.html#sepSensorKsPhi">sepSensorKsPhi (built-in variable)</a>
+</li>
+      <li><a href="options.html#sepSensorKsRho">sepSensorKsRho (built-in variable)</a>
+</li>
+      <li><a href="options.html#sepSensorKsSharpness">sepSensorKsSharpness (built-in variable)</a>
+</li>
+      <li><a href="options.html#sepSensorOffset">sepSensorOffset (built-in variable)</a>
+</li>
+      <li><a href="options.html#sepSensorSharpness">sepSensorSharpness (built-in variable)</a>
+</li>
+      <li><a href="API.html#adflow.pyADflow.ADFLOW.setAdjoint">setAdjoint() (adflow.pyADflow.ADFLOW method)</a>
+</li>
+      <li><a href="API.html#adflow.pyADflow.ADFLOW.setAeroProblem">setAeroProblem() (adflow.pyADflow.ADFLOW method)</a>
+</li>
+      <li><a href="API.html#adflow.pyADflow.ADFLOW.setDisplacements">setDisplacements() (adflow.pyADflow.ADFLOW method)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="API.html#adflow.pyADflow.ADFLOW.setMesh">setMesh() (adflow.pyADflow.ADFLOW method)</a>
+</li>
+      <li><a href="options.html#setMonitor">setMonitor (built-in variable)</a>
+</li>
+      <li><a href="API.html#adflow.pyADflow.ADFLOW.setOption">setOption() (adflow.pyADflow.ADFLOW method)</a>
+</li>
+      <li><a href="API.html#adflow.pyADflow.ADFLOW.setResNorms">setResNorms() (adflow.pyADflow.ADFLOW method)</a>
+</li>
+      <li><a href="API.html#adflow.pyADflow.ADFLOW.setRotationRate">setRotationRate() (adflow.pyADflow.ADFLOW method)</a>
+</li>
+      <li><a href="API.html#adflow.pyADflow.ADFLOW.setStates">setStates() (adflow.pyADflow.ADFLOW method)</a>
+</li>
+      <li><a href="API.html#adflow.pyADflow.ADFLOW.setSurfaceCoordinates">setSurfaceCoordinates() (adflow.pyADflow.ADFLOW method)</a>
+</li>
+      <li><a href="API.html#adflow.pyADflow.ADFLOW.setTargetCp">setTargetCp() (adflow.pyADflow.ADFLOW method)</a>
+</li>
+      <li><a href="API.html#adflow.pyADflow.ADFLOW.setWallTemperature">setWallTemperature() (adflow.pyADflow.ADFLOW method)</a>
+</li>
+      <li><a href="options.html#sgammaArtVisc">sgammaArtVisc (built-in variable)</a>
+</li>
+      <li><a href="options.html#sgammaCoupleDestruction">sgammaCoupleDestruction (built-in variable)</a>
+</li>
+      <li><a href="options.html#sgammaFPGSmoothP">sgammaFPGSmoothP (built-in variable)</a>
+</li>
+      <li><a href="options.html#sgammaFturbLee">sgammaFturbLee (built-in variable)</a>
+</li>
+      <li><a href="options.html#sgammaOnsetSmoothP">sgammaOnsetSmoothP (built-in variable)</a>
+</li>
+      <li><a href="options.html#sgammaOnsetTanh">sgammaOnsetTanh (built-in variable)</a>
+</li>
+      <li><a href="options.html#sgammaTanhAmp">sgammaTanhAmp (built-in variable)</a>
+</li>
+      <li><a href="options.html#sgammaTanhK">sgammaTanhK (built-in variable)</a>
+</li>
+      <li><a href="options.html#sgammaTanhRT">sgammaTanhRT (built-in variable)</a>
+</li>
+      <li><a href="options.html#sgammaTanhS">sgammaTanhS (built-in variable)</a>
+</li>
+      <li><a href="options.html#skipAfterFailedAdjoint">skipAfterFailedAdjoint (built-in variable)</a>
+</li>
+      <li><a href="options.html#smoother">smoother (built-in variable)</a>
+</li>
+      <li><a href="options.html#smoothParameter">smoothParameter (built-in variable)</a>
+</li>
+      <li><a href="options.html#solutionPrecision">solutionPrecision (built-in variable)</a>
+</li>
+      <li><a href="options.html#solutionPrecisionSurface">solutionPrecisionSurface (built-in variable)</a>
+</li>
+      <li><a href="API.html#adflow.pyADflow.ADFLOW.solveAdjointForRHS">solveAdjointForRHS() (adflow.pyADflow.ADFLOW method)</a>
+</li>
+      <li><a href="API.html#adflow.pyADflow.ADFLOW.solveCL">solveCL() (adflow.pyADflow.ADFLOW method)</a>
+</li>
+      <li><a href="API.html#adflow.pyADflow.ADFLOW.solveDirectForRHS">solveDirectForRHS() (adflow.pyADflow.ADFLOW method)</a>
+</li>
+      <li><a href="API.html#adflow.pyADflow.ADFLOW.solveErrorEstimate">solveErrorEstimate() (adflow.pyADflow.ADFLOW method)</a>
+</li>
+      <li><a href="API.html#adflow.pyADflow.ADFLOW.solveSep">solveSep() (adflow.pyADflow.ADFLOW method)</a>
+</li>
+      <li><a href="API.html#adflow.pyADflow.ADFLOW.solveTargetFuncs">solveTargetFuncs() (adflow.pyADflow.ADFLOW method)</a>
+</li>
+      <li><a href="API.html#adflow.pyADflow.ADFLOW.solveTimeStep">solveTimeStep() (adflow.pyADflow.ADFLOW method)</a>
+</li>
+      <li><a href="API.html#adflow.pyADflow.ADFLOW.solveTrimCL">solveTrimCL() (adflow.pyADflow.ADFLOW method)</a>
+</li>
+      <li><a href="options.html#srcDtDeactivateIters">srcDtDeactivateIters (built-in variable)</a>
+</li>
+      <li><a href="options.html#storeConvHist">storeConvHist (built-in variable)</a>
+</li>
+      <li><a href="options.html#storeRindLayer">storeRindLayer (built-in variable)</a>
+</li>
+      <li><a href="options.html#surfaceVariables">surfaceVariables (built-in variable)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="T">T</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="options.html#timeAccuracy">timeAccuracy (built-in variable)</a>
+</li>
+      <li><a href="options.html#timeIntegrationScheme">timeIntegrationScheme (built-in variable)</a>
+</li>
+      <li><a href="options.html#timeIntervals">timeIntervals (built-in variable)</a>
+</li>
+      <li><a href="options.html#timeLimit">timeLimit (built-in variable)</a>
+</li>
+      <li><a href="options.html#transitionArtVisc">transitionArtVisc (built-in variable)</a>
+</li>
+      <li><a href="options.html#transitionCrossflow">transitionCrossflow (built-in variable)</a>
+</li>
+      <li><a href="options.html#transitionDampMaxIter">transitionDampMaxIter (built-in variable)</a>
+</li>
+      <li><a href="options.html#transitionDampTheta">transitionDampTheta (built-in variable)</a>
+</li>
+      <li><a href="options.html#transitionFirstOrderUpwind">transitionFirstOrderUpwind (built-in variable)</a>
+</li>
+      <li><a href="options.html#transitionGammaFloor">transitionGammaFloor (built-in variable)</a>
+</li>
+      <li><a href="options.html#transitionNK">transitionNK (built-in variable)</a>
+</li>
+      <li><a href="options.html#transitionRefLength">transitionRefLength (built-in variable)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="options.html#transitionRoughnessHeight">transitionRoughnessHeight (built-in variable)</a>
+</li>
+      <li><a href="options.html#transitionSrcDtLimit">transitionSrcDtLimit (built-in variable)</a>
+</li>
+      <li><a href="options.html#transitionSrcDtRestrict">transitionSrcDtRestrict (built-in variable)</a>
+</li>
+      <li><a href="options.html#transitionUseApproxSA">transitionUseApproxSA (built-in variable)</a>
+</li>
+      <li><a href="options.html#TSStability">TSStability (built-in variable)</a>
+</li>
+      <li><a href="options.html#TurbDADICoupled">TurbDADICoupled (built-in variable)</a>
+</li>
+      <li><a href="options.html#turbIntensityInf">turbIntensityInf (built-in variable)</a>
+</li>
+      <li><a href="options.html#turbL2Convergence">turbL2Convergence (built-in variable)</a>
+</li>
+      <li><a href="options.html#turbResScale">turbResScale (built-in variable)</a>
+</li>
+      <li><a href="options.html#turbulenceModel">turbulenceModel (built-in variable)</a>
+</li>
+      <li><a href="options.html#turbulenceOrder">turbulenceOrder (built-in variable)</a>
+</li>
+      <li><a href="options.html#turbulenceProduction">turbulenceProduction (built-in variable)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="U">U</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="API.html#adflow.pyADflow.ADFLOW.updateGeometryInfo">updateGeometryInfo() (adflow.pyADflow.ADFLOW method)</a>
+</li>
+      <li><a href="options.html#updateWallAssociations">updateWallAssociations (built-in variable)</a>
+</li>
+      <li><a href="options.html#useALE">useALE (built-in variable)</a>
+</li>
+      <li><a href="options.html#useANKSolver">useANKSolver (built-in variable)</a>
+</li>
+      <li><a href="options.html#useApproxWallDistance">useApproxWallDistance (built-in variable)</a>
+</li>
+      <li><a href="options.html#useBlockettes">useBlockettes (built-in variable)</a>
+</li>
+      <li><a href="options.html#useDiagTSPC">useDiagTSPC (built-in variable)</a>
+</li>
+      <li><a href="options.html#useDissContinuation">useDissContinuation (built-in variable)</a>
+</li>
+      <li><a href="options.html#useExternalDynamicMesh">useExternalDynamicMesh (built-in variable)</a>
+</li>
+      <li><a href="options.html#useft2SA">useft2SA (built-in variable)</a>
+</li>
+      <li><a href="options.html#useGridMotion">useGridMotion (built-in variable)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="options.html#useLinResMonitor">useLinResMonitor (built-in variable)</a>
+</li>
+      <li><a href="options.html#useMatrixFreedrdw">useMatrixFreedrdw (built-in variable)</a>
+</li>
+      <li><a href="options.html#useNKSolver">useNKSolver (built-in variable)</a>
+</li>
+      <li><a href="options.html#useOversetWallScaling">useOversetWallScaling (built-in variable)</a>
+</li>
+      <li><a href="options.html#useQCR">useQCR (built-in variable)</a>
+</li>
+      <li><a href="options.html#useRotationSA">useRotationSA (built-in variable)</a>
+</li>
+      <li><a href="options.html#useSABCM">useSABCM (built-in variable)</a>
+</li>
+      <li><a href="options.html#useSkewnessCheck">useSkewnessCheck (built-in variable)</a>
+</li>
+      <li><a href="options.html#useTSInterpolatedGridVelocity">useTSInterpolatedGridVelocity (built-in variable)</a>
+</li>
+      <li><a href="options.html#useWallFunctions">useWallFunctions (built-in variable)</a>
+</li>
+      <li><a href="options.html#useZipperMesh">useZipperMesh (built-in variable)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="V">V</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="options.html#verifyExtra">verifyExtra (built-in variable)</a>
+</li>
+      <li><a href="options.html#verifySpatial">verifySpatial (built-in variable)</a>
+</li>
+      <li><a href="options.html#verifyState">verifyState (built-in variable)</a>
+</li>
+      <li><a href="options.html#vis2">vis2 (built-in variable)</a>
+</li>
+      <li><a href="options.html#vis2Coarse">vis2Coarse (built-in variable)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="options.html#vis4">vis4 (built-in variable)</a>
+</li>
+      <li><a href="options.html#viscousSurfaceVelocities">viscousSurfaceVelocities (built-in variable)</a>
+</li>
+      <li><a href="options.html#viscPC">viscPC (built-in variable)</a>
+</li>
+      <li><a href="options.html#viscWallTreatment">viscWallTreatment (built-in variable)</a>
+</li>
+      <li><a href="options.html#volumeVariables">volumeVariables (built-in variable)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="W">W</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="options.html#wallDistCutoff">wallDistCutoff (built-in variable)</a>
+</li>
+      <li><a href="options.html#windAxis">windAxis (built-in variable)</a>
+</li>
+      <li><a href="API.html#adflow.pyADflow.ADFLOW.writeActuatorRegions">writeActuatorRegions() (adflow.pyADflow.ADFLOW method)</a>
+</li>
+      <li><a href="API.html#adflow.pyADflow.ADFLOW.writeForceFile">writeForceFile() (adflow.pyADflow.ADFLOW method)</a>
+</li>
+      <li><a href="API.html#adflow.pyADflow.ADFLOW.writeLiftDistributionFile">writeLiftDistributionFile() (adflow.pyADflow.ADFLOW method)</a>
+</li>
+      <li><a href="API.html#adflow.pyADflow.ADFLOW.writeMeshFile">writeMeshFile() (adflow.pyADflow.ADFLOW method)</a>
+</li>
+      <li><a href="API.html#adflow.pyADflow.ADFLOW.writeSlicesFile">writeSlicesFile() (adflow.pyADflow.ADFLOW method)</a>
+</li>
+      <li><a href="API.html#adflow.pyADflow.ADFLOW.writeSolution">writeSolution() (adflow.pyADflow.ADFLOW method)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="options.html#writeSolutionDigits">writeSolutionDigits (built-in variable)</a>
+</li>
+      <li><a href="options.html#writeSolutionEachIter">writeSolutionEachIter (built-in variable)</a>
+</li>
+      <li><a href="API.html#adflow.pyADflow.ADFLOW.writeSurfaceSensitivity">writeSurfaceSensitivity() (adflow.pyADflow.ADFLOW method)</a>
+</li>
+      <li><a href="options.html#writeSurfaceSolution">writeSurfaceSolution (built-in variable)</a>
+</li>
+      <li><a href="API.html#adflow.pyADflow.ADFLOW.writeSurfaceSolutionFile">writeSurfaceSolutionFile() (adflow.pyADflow.ADFLOW method)</a>
+</li>
+      <li><a href="API.html#adflow.pyADflow.ADFLOW.writeSurfaceSolutionFileTecplot">writeSurfaceSolutionFileTecplot() (adflow.pyADflow.ADFLOW method)</a>
+</li>
+      <li><a href="options.html#writeTecplotSurfaceSolution">writeTecplotSurfaceSolution (built-in variable)</a>
+</li>
+      <li><a href="options.html#writeVolumeSolution">writeVolumeSolution (built-in variable)</a>
+</li>
+      <li><a href="API.html#adflow.pyADflow.ADFLOW.writeVolumeSolutionFile">writeVolumeSolutionFile() (adflow.pyADflow.ADFLOW method)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="Z">Z</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="options.html#zipperSurfaceFamily">zipperSurfaceFamily (built-in variable)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2022, MDO Lab.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

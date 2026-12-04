@@ -1,0 +1,744 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Transition models &mdash; ADflow  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../_static/theme_overrides.css?v=f018f831" />
+      <link rel="stylesheet" type="text/css" href="../_static/transition_tables.css?v=3d67bfd3" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Validated solver recipes" href="recipes.html" />
+    <link rel="prev" title="Does the model give the right answer?" href="validation_overview.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            ADflow
+              <img src="../_static/MDO_Lab_logo_RTD.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../introduction.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../install.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tutorial.html">Tutorial</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../options.html">Options</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../costFunctions.html">Cost Functions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../costFunctions.html#references">References</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../API.html">pyADflow API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../solvers.html">Solvers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../performance.html">Performance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../devguide.html">Developers Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../verification.html">Verification and Validation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../citation.html">Citation</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Transition models: getting started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="index.html">ADflow with laminar–turbulent transition models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="start_here.html">Start here</a></li>
+<li class="toctree-l1"><a class="reference internal" href="solver_and_options.html">Solver and options</a></li>
+<li class="toctree-l1"><a class="reference internal" href="troubleshooting.html">Troubleshooting: why is my run not converging?</a></li>
+<li class="toctree-l1"><a class="reference internal" href="low_mach.html">Results: low Mach number and laminar bubbles</a></li>
+<li class="toctree-l1"><a class="reference internal" href="validation_overview.html">Does the model give the right answer?</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Transition models: reference</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Transition models</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#gr-turbulencemodel-sa-noft2-gamma-retheta">1. GR: <code class="docutils literal notranslate"><span class="pre">turbulenceModel=&quot;SA-noft2-Gamma-Retheta&quot;</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#equations-implemented">Equations implemented</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#constants-src-modules-paramturb-f90">Constants (<code class="docutils literal notranslate"><span class="pre">src/modules/paramTurb.F90</span></code>)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#safeguards-that-are-not-written-in-the-paper">Safeguards that are not written in the paper</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#boundary-free-stream-and-initial-conditions">Boundary, free-stream and initial conditions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#free-stream-values-that-were-validated">Free-stream values that were validated</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#model-options">Model options</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#known-limitations">Known limitations</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#sa-turbulencemodel-sa-noft2-gamma">2. SA-γ: <code class="docutils literal notranslate"><span class="pre">turbulenceModel=&quot;SA-noft2-Gamma&quot;</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id1">Equations implemented</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id2">Model options</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#free-stream-values-used">Free-stream values used</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id3">Known limitations</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#sa-bcm-usesabcm-true">3. SA-BCM: <code class="docutils literal notranslate"><span class="pre">useSABCM=True</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id4">Equations implemented</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#constants-all-are-options">Constants (all are options)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id5">Free-stream values used</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#requirements-and-limitations">Requirements and limitations</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="recipes.html">Validated solver recipes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="solver_tuning.html">Solver evidence: why the option set is what it is</a></li>
+<li class="toctree-l1"><a class="reference internal" href="options.html">Options added by this fork</a></li>
+<li class="toctree-l1"><a class="reference internal" href="validation.html">Validation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="verification.html">Verification</a></li>
+<li class="toctree-l1"><a class="reference internal" href="developer.html">Developer notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tried_and_rejected.html">Tried and rejected</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">ADflow</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Transition models</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/transition/models.md.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="transition-models">
+<h1>Transition models<a class="headerlink" href="#transition-models" title="Link to this heading"></a></h1>
+<p>What each model computes as implemented, with the equation numbers of the source papers. The code is the
+reference: if this page and the code disagree, the code is right and this page needs fixing.
+All quantities are in ADflow’s pressure–density non-dimensionalisation (see <a class="reference internal" href="developer.html"><span class="std std-doc">developer.md</span></a>);
+the papers’ explicit Reynolds-number factors do not appear in the code.</p>
+<p>Notation: ν̃ SA working variable, γ intermittency, R̅eθt transported transition-onset momentum-thickness
+Reynolds number, d wall distance, S strain-rate magnitude, Ω vorticity magnitude, U velocity magnitude,
+R_T = ν_t/ν with ν_t = ν̃·f_v1, Tu free-stream turbulence intensity.</p>
+<section id="gr-turbulencemodel-sa-noft2-gamma-retheta">
+<h2>1. GR: <code class="docutils literal notranslate"><span class="pre">turbulenceModel=&quot;SA-noft2-Gamma-Retheta&quot;</span></code><a class="headerlink" href="#gr-turbulencemodel-sa-noft2-gamma-retheta" title="Link to this heading"></a></h2>
+<p>The smooth γ–R̅eθt model coupled to SA without the ft2 term, called SA-sLM2015 in
+Piotrowski and Zingg, “Smooth Local Correlation-Based Transition Model for the Spalart–Allmaras Turbulence
+Model”, AIAA Journal, 2020, doi:10.2514/1.J059784 (“P&amp;Z” below). Code: <code class="docutils literal notranslate"><span class="pre">src/turbulence/saGammaRetheta.F90</span></code>.</p>
+<section id="equations-implemented">
+<h3>Equations implemented<a class="headerlink" href="#equations-implemented" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Piece</p></th>
+<th class="head"><p>As implemented</p></th>
+<th class="head"><p>P&amp;Z equation</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Coupling to SA</p></td>
+<td><p>SA production multiplied by γ (clipped to [1e-10, 1]); SA destruction and diffusion unchanged; ft2 off</p></td>
+<td><p>41</p></td>
+</tr>
+<tr class="row-odd"><td><p>γ production</p></td>
+<td><p>P_γ = c_a1·F_length·F_onset·Ω_lim·√γ·(1 − c_e1·γ)</p></td>
+<td><p>—</p></td>
+</tr>
+<tr class="row-even"><td><p>γ destruction</p></td>
+<td><p>E_γ = c_a2·F_turb·Ω_lim·γ·(c_e2·γ − 1)</p></td>
+<td><p>—</p></td>
+</tr>
+<tr class="row-odd"><td><p>Onset</p></td>
+<td><p>F_onset1 = √[(Re_S/(2.6·Re_θc))² + R_T²], Re_S = ρ·d²·S/μ; F_onset = ½·[tanh(6·(F_onset1 − 1.35)) + 1]</p></td>
+<td><p>5 (Re_S)</p></td>
+</tr>
+<tr class="row-even"><td><p>Relaminarisation switch</p></td>
+<td><p>F_turb = (1 − F_onset)·exp(−R_T)</p></td>
+<td><p>—</p></td>
+</tr>
+<tr class="row-odd"><td><p>F_length(R̅eθt)</p></td>
+<td><p>smooth correlation, routine <code class="docutils literal notranslate"><span class="pre">flengthCorrelation</span></code></p></td>
+<td><p>49–50</p></td>
+</tr>
+<tr class="row-even"><td><p>Re_θc(R̅eθt)</p></td>
+<td><p>smooth correlation, routine <code class="docutils literal notranslate"><span class="pre">rethetacCorrelation</span></code></p></td>
+<td><p>51</p></td>
+</tr>
+<tr class="row-odd"><td><p>Vorticity limiter</p></td>
+<td><p>Ω_lim = smooth min(Ω, Ω_cap); Ω_cap = U_∞·√(U_∞/(ν_∞·l))/20, i.e. the paper’s M·√(M·Re)/20 with the reference length l explicit</p></td>
+<td><p>52–53</p></td>
+</tr>
+<tr class="row-even"><td><p>R̅eθt source</p></td>
+<td><p>P_θt = (c_θt/t)·(Re_θt − R̅eθt)·(1 − F_θt), time scale t = 500·ν/U²</p></td>
+<td><p>7</p></td>
+</tr>
+<tr class="row-odd"><td><p>Re_θt(Tu, λ_θ)</p></td>
+<td><p>Langtry–Menter correlation with the smooth pressure-gradient function F(λ_θ), routine <code class="docutils literal notranslate"><span class="pre">reThetaTCorrelation</span></code>; λ_θ = (θ²/ν)·dU/ds, θ = R̅eθt·ν/U</p></td>
+<td><p>4, 10–11, 54–57</p></td>
+</tr>
+<tr class="row-even"><td><p>Shielding F_θt</p></td>
+<td><p>F_θt = F_wake·exp(−(d/δ)⁴), δ = 50·d·Ω·δ_BL/U, δ_BL = 7.5·θ, F_wake = exp(−Re_S/1e6)</p></td>
+<td><p>4</p></td>
+</tr>
+<tr class="row-odd"><td><p>Crossflow (optional)</p></td>
+<td><p>D_scf = (c_θt/t)·c_cf·min(Re_scf − R̅eθt, 0)·F_θt added to the R̅eθt source</p></td>
+<td><p>15</p></td>
+</tr>
+<tr class="row-even"><td><p>Crossflow Reynolds number</p></td>
+<td><p>Re_scf = −35.088·ln(h/θ) + 319.51 + 6200·ΔH⁺ + 50000·(ΔH⁺)² − 75·tanh(ΔH⁻/0.0125); ΔH± = max(±(0.1066 − H_cf·(1 + min(R_T, 0.4))), 0)</p></td>
+<td><p>17</p></td>
+</tr>
+<tr class="row-odd"><td><p>Helicity parameter</p></td>
+<td><p>H_cf = d·abs(Û·ω)/U, with the unit velocity vector Û and the vorticity vector ω</p></td>
+<td><p>24–26</p></td>
+</tr>
+<tr class="row-even"><td><p>Smooth min / max</p></td>
+<td><p>φ_p(a, b) with p = ±300 and a proximity switch, routine <code class="docutils literal notranslate"><span class="pre">smoothMinMax</span></code>; replaces every min/max of the original model</p></td>
+<td><p>43–45</p></td>
+</tr>
+<tr class="row-odd"><td><p>Convection of γ and R̅eθt</p></td>
+<td><p>first-order upwind (<code class="docutils literal notranslate"><span class="pre">transitionFirstOrderUpwind</span></code>)</p></td>
+<td><p>Sec. IV.A</p></td>
+</tr>
+<tr class="row-even"><td><p>Diffusion</p></td>
+<td><p>σ_f = 1.0 (γ), σ_θt = 2.0 (R̅eθt); routine <code class="docutils literal notranslate"><span class="pre">Viscous</span></code></p></td>
+<td><p>—</p></td>
+</tr>
+</tbody>
+</table>
+<p>A dash in the last column means that the code carries no equation number for that piece; none is asserted here.</p>
+</section>
+<section id="constants-src-modules-paramturb-f90">
+<h3>Constants (<code class="docutils literal notranslate"><span class="pre">src/modules/paramTurb.F90</span></code>)<a class="headerlink" href="#constants-src-modules-paramturb-f90" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Constant</p></th>
+<th class="head"><p>Value</p></th>
+<th class="head"><p>Constant</p></th>
+<th class="head"><p>Value</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>c_a1</p></td>
+<td><p>2.0</p></td>
+<td><p>c_θt</p></td>
+<td><p>0.03</p></td>
+</tr>
+<tr class="row-odd"><td><p>c_a2</p></td>
+<td><p>0.06</p></td>
+<td><p>c_cf (crossflow)</p></td>
+<td><p>0.6</p></td>
+</tr>
+<tr class="row-even"><td><p>c_e1</p></td>
+<td><p>1.0</p></td>
+<td><p>H_cf reference</p></td>
+<td><p>0.1066</p></td>
+</tr>
+<tr class="row-odd"><td><p>c_e2</p></td>
+<td><p>50</p></td>
+<td><p>R_T cap in the crossflow term</p></td>
+<td><p>0.4</p></td>
+</tr>
+<tr class="row-even"><td><p>σ_f</p></td>
+<td><p>1.0</p></td>
+<td><p>vorticity-limiter divisor</p></td>
+<td><p>20</p></td>
+</tr>
+<tr class="row-odd"><td><p>σ_θt</p></td>
+<td><p>2.0</p></td>
+<td><p>smooth min/max exponent p</p></td>
+<td><p>±300</p></td>
+</tr>
+<tr class="row-even"><td><p>onset: 2.6, k = 6, s = 1.35</p></td>
+<td><p>fixed</p></td>
+<td><p>γ bounds / R̅eθt lower bound</p></td>
+<td><p>[1e-10, 2] / 20</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="safeguards-that-are-not-written-in-the-paper">
+<h3>Safeguards that are not written in the paper<a class="headerlink" href="#safeguards-that-are-not-written-in-the-paper" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Safeguard</p></th>
+<th class="head"><p>Value</p></th>
+<th class="head"><p>Why it is there</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>λ_θ limited (smoothly) to [−0.1, 0.1]</p></td>
+<td><p>compile-time switch</p></td>
+<td><p>Validity range of the Langtry–Menter correlation. Without it S809 stalls near a residual of 1e-4 and cd moves away from the paper (campaign <code class="docutils literal notranslate"><span class="pre">12_paper_conditions</span></code>).</p></td>
+</tr>
+<tr class="row-odd"><td><p>Tu floor in the Re_θt correlation</p></td>
+<td><p>0.027 %</p></td>
+<td><p>Langtry–Menter lower bound; keeps the correlation finite for very low Tu.</p></td>
+</tr>
+<tr class="row-even"><td><p>γ seen by SA production clipped to [1e-10, 1 + 1e-10]</p></td>
+<td><p>—</p></td>
+<td><p>Divergence guard. The upper bound is padded so that γ = 1 exactly is not a branch point (forward AD and complex step disagreed there).</p></td>
+</tr>
+<tr class="row-odd"><td><p>Non-negative diagonal of the implicit source Jacobian</p></td>
+<td><p>—</p></td>
+<td><p>Left-hand side only (not differentiated); the converged solution is unaffected.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="boundary-free-stream-and-initial-conditions">
+<h3>Boundary, free-stream and initial conditions<a class="headerlink" href="#boundary-free-stream-and-initial-conditions" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Location</p></th>
+<th class="head"><p>ν̃</p></th>
+<th class="head"><p>γ</p></th>
+<th class="head"><p>R̅eθt</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Free stream / far field</p></td>
+<td><p>from <code class="docutils literal notranslate"><span class="pre">eddyVisInfRatio</span></code></p></td>
+<td><p>1</p></td>
+<td><p>Re_θt(Tu_∞, λ_θ = 0) from the correlation</p></td>
+</tr>
+<tr class="row-odd"><td><p>Wall</p></td>
+<td><p>0</p></td>
+<td><p>zero normal gradient</p></td>
+<td><p>zero normal gradient</p></td>
+</tr>
+<tr class="row-even"><td><p>Initial field (cold start)</p></td>
+<td><p>free-stream value</p></td>
+<td><p>0.02 everywhere</p></td>
+<td><p>free-stream value</p></td>
+</tr>
+</tbody>
+</table>
+<p>The interior γ = 0.02 keeps SA production off until the onset function activates it. The value has not
+been tuned.</p>
+</section>
+<section id="free-stream-values-that-were-validated">
+<h3>Free-stream values that were validated<a class="headerlink" href="#free-stream-values-that-were-validated" title="Link to this heading"></a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">turbIntensityInf</span></code> is a fraction (0.0015 = 0.15 %). <code class="docutils literal notranslate"><span class="pre">eddyVisInfRatio</span></code> is a boundary condition of the model,
+not a solver setting: all three models sit on a plateau below about 1e-6 and lose the laminar region at the
+ADflow default 0.009 (NLF(1)-0416, α 4°: GR 65.58 → 75.51 counts; campaign <code class="docutils literal notranslate"><span class="pre">24_minmodel_2d</span></code>, sweep 24-D).</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Case</p></th>
+<th class="head"><p><code class="docutils literal notranslate"><span class="pre">turbIntensityInf</span></code></p></th>
+<th class="head"><p><code class="docutils literal notranslate"><span class="pre">eddyVisInfRatio</span></code> (GR)</p></th>
+<th class="head"><p>Note</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>NLF(1)-0416, Re 4e6</p></td>
+<td><p>0.0015</p></td>
+<td><p>2.79e-7 (scalar and matrix)</p></td>
+<td><p>2.79e-7 corresponds to χ_∞ = 0.1 of the paper. A matrix series at 5e-7 also agrees with the paper.</p></td>
+</tr>
+<tr class="row-odd"><td><p>S809, Re 2e6</p></td>
+<td><p>0.0007</p></td>
+<td><p>2.79e-7</p></td>
+<td><p>At 1e-7, α 2° falls into a laminar-bubble limit cycle (cd oscillating 58–70 counts).</p></td>
+</tr>
+<tr class="row-even"><td><p>NACA 0012, Re 2.92e6</p></td>
+<td><p>0.005 and 0.003</p></td>
+<td><p>2.79e-7</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>NLF(2)-0415 swept, crossflow</p></td>
+<td><p>0.002</p></td>
+<td><p>2.79e-7</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>Sickle wing, crossflow</p></td>
+<td><p>0.0017</p></td>
+<td><p>5e-7</p></td>
+<td><p>Difference from 2.79e-7 not reconciled.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Flat plate, Re 2.5e6</p></td>
+<td><p>0.0010</p></td>
+<td><p>5e-7</p></td>
+<td><p></p></td>
+</tr>
+</tbody>
+</table>
+<p>A steady GR solution does not always exist: on a strongly laminar optimised airfoil the solver reached
+8 orders at Tu ≥ 0.25 % and stalled at 2.8e-6 … 7e-6 for Tu 0.10–0.20 % (campaign <code class="docutils literal notranslate"><span class="pre">24_minmodel_2d</span></code>, 24-H).</p>
+</section>
+<section id="model-options">
+<h3>Model options<a class="headerlink" href="#model-options" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Option</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Effect</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">transitionCrossflow</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">False</span></code></p></td>
+<td><p>Adds D_scf. Zero in 2D. Off by default because the term is only validated with matrix dissipation (with scalar dissipation the swept wing shows no crossflow front).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">transitionRoughnessHeight</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">3.3e-6</span></code></p></td>
+<td><p>Roughness h in Re_scf, in mesh length units. Rescale it if the mesh chord is not the physical chord (sickle wing at chord 1.0 m: 1.2225e-5).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">transitionRefLength</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">-1</span></code></p></td>
+<td><p>Length l in Ω_cap. Default: the AeroProblem <code class="docutils literal notranslate"><span class="pre">chordRef</span></code>. The cap scales as 1/√l; it is a physical calibration length (root chord in the paper), not a unit conversion.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">transitionFirstOrderUpwind</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">True</span></code></p></td>
+<td><p>First-order convection of γ and R̅eθt. Leave on.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">transitionUseApproxSA</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">True</span></code></p></td>
+<td><p>Approximate-SA simplification of the ν̃ production in the first-order ANK stage. Solver aid; the converged residual is the full one.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">transitionArtVisc</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0</span></code></p></td>
+<td><p>Artificial viscosity on γ. Changes the solution; no validated case. Leave at 0.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="known-limitations">
+<h3>Known limitations<a class="headerlink" href="#known-limitations" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Limitation</p></th>
+<th class="head"><p>Detail</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>No multigrid, no wall functions</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">MGCycle=&quot;sg&quot;</span></code> is required in practice; <code class="docutils literal notranslate"><span class="pre">useWallFunctions=True</span></code> is an error.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Block residual path only</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">useBlockettes</span></code> is forced off (performance cost, not a correctness issue).</p></td>
+</tr>
+<tr class="row-even"><td><p>Crossflow needs matrix dissipation</p></td>
+<td><p>Scalar dissipation under-predicts the helicity; see <a class="reference internal" href="validation.html"><span class="std std-doc">validation.md</span></a>.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Chordwise mesh resolution</p></td>
+<td><p>On a 3D wing the transition front converged only from about 400 points around the section; 181 points put it at about half its converged chord position.</p></td>
+</tr>
+<tr class="row-even"><td><p>Sensitivity to dissipation and to ν̃_∞</p></td>
+<td><p>Scalar and matrix dissipation give different drag on the same mesh (S809 α 4°: 66.42 against 63.86 counts on the 193 224-cell mesh).</p></td>
+</tr>
+<tr class="row-odd"><td><p>Deep Newton convergence</p></td>
+<td><p>Below a relative residual of about 5e-9 the NK linear solve saturates on 3D wings; the limit is the preconditioner.</p></td>
+</tr>
+<tr class="row-even"><td><p>Rotating frames</p></td>
+<td><p>The source terms are written in the relative frame, but no rotating case has been run (<a class="reference internal" href="developer.html"><span class="std std-doc">developer.md</span></a>).</p></td>
+</tr>
+<tr class="row-odd"><td><p>F_wake and F_θt</p></td>
+<td><p>Implemented as in the table above. They were not re-checked term by term against the paper for this page.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="sa-turbulencemodel-sa-noft2-gamma">
+<h2>2. SA-γ: <code class="docutils literal notranslate"><span class="pre">turbulenceModel=&quot;SA-noft2-Gamma&quot;</span></code><a class="headerlink" href="#sa-turbulencemodel-sa-noft2-gamma" title="Link to this heading"></a></h2>
+<p>One transport equation for γ on top of SA, no R̅eθt equation. Code: <code class="docutils literal notranslate"><span class="pre">src/turbulence/saGamma.F90</span></code>; the header
+of that file numbers the equations 1–10 and that numbering is used below.</p>
+<p>Sources: Menter, Smirnov, Liu and Avancha, “A One-Equation Local Correlation-Based Transition Model”,
+Flow, Turbulence and Combustion, 2015 (γ equation); Nichols 2019 and Lee, PhD dissertation, University of
+Maryland, 2021 (coupling to SA); Lee and Baeder 2021 (constant free-stream Tu); Colonia et al. 2016, via
+Jung et al. 2022 (Re_θc constants); P&amp;Z 2020 (smooth min/max). <strong>Status: final form</strong> =
+the first onset form (smooth min/max, P&amp;Z F_turb) with artificial viscosity on γ (<code class="docutils literal notranslate"><span class="pre">sgammaArtVisc</span></code>); the tanh onset and the Lee F_turb stay available as options.</p>
+<section id="id1">
+<h3>Equations implemented<a class="headerlink" href="#id1" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>No.</p></th>
+<th class="head"><p>As implemented</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>1</p></td>
+<td><p>Dγ/Dt = P_γ − E_γ + ∇·[(ν + ν_t/σ_γ)∇γ], σ_γ = 1</p></td>
+</tr>
+<tr class="row-odd"><td><p>2</p></td>
+<td><p>P_γ = F_length·S·γ·(1 − γ)·F_onset, F_length = 100</p></td>
+</tr>
+<tr class="row-even"><td><p>3</p></td>
+<td><p>E_γ = c_a2·Ω·γ·F_turb·(c_e2·γ − 1), c_a2 = 0.06, c_e2 = 50</p></td>
+</tr>
+<tr class="row-odd"><td><p>4</p></td>
+<td><p>F_onset1 = Re_v/(2.2·Re_θc), Re_v = ρ·d²·S/μ; F_onset = φ⁺(φ⁻(F_onset1, 2) − φ⁺(1 − (R_T/3.5)³, 0), 0). Alternative: tanh form (<code class="docutils literal notranslate"><span class="pre">sgammaOnsetTanh</span></code>)</p></td>
+</tr>
+<tr class="row-even"><td><p>5</p></td>
+<td><p>F_turb = (1 − F_onset,normalised)·exp(−R_T). Alternative: exp(−(R_T/2)⁴) (<code class="docutils literal notranslate"><span class="pre">sgammaFturbLee</span></code>)</p></td>
+</tr>
+<tr class="row-odd"><td><p>7</p></td>
+<td><p>Re_θc = 163 + 1002.25·exp(−Tu·F_PG), Tu in percent; F_PG = 1 + φ⁻(14.68·φ⁺(λ, 0), 0.5) + φ⁻(−7.34·φ⁻(λ, 0), 2.0)</p></td>
+</tr>
+<tr class="row-even"><td><p>8</p></td>
+<td><p>λ = 7.57e-3·(d²/ν)·dU/ds + 0.0128, limited smoothly to [−1, 1]</p></td>
+</tr>
+<tr class="row-odd"><td><p>9</p></td>
+<td><p>Tu = <code class="docutils literal notranslate"><span class="pre">turbIntensityInf</span></code>, constant in the field</p></td>
+</tr>
+<tr class="row-even"><td><p>10</p></td>
+<td><p>γ_s = φ⁺((φ⁻(γ, 1) − 1/c_e2)/(1 − 1/c_e2), 0); SA production × γ_s; SA destruction × φ⁺(γ_s, 0.1) (<code class="docutils literal notranslate"><span class="pre">sgammaCoupleDestruction</span></code>)</p></td>
+</tr>
+</tbody>
+</table>
+<p>φ⁺ / φ⁻ are the smooth max / min of P&amp;Z with exponent 300 (<code class="docutils literal notranslate"><span class="pre">sgammaFPGSmoothP</span></code>, <code class="docutils literal notranslate"><span class="pre">sgammaOnsetSmoothP</span></code>).
+Convection of γ is first-order upwind; wall, free-stream and initial conditions for ν̃ and γ are those of GR.</p>
+</section>
+<section id="id2">
+<h3>Model options<a class="headerlink" href="#id2" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Option</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Effect</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">sgammaCoupleDestruction</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">True</span></code></p></td>
+<td><p>Eq. 10 on destruction as well. Used in every reported run.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">sgammaOnsetTanh</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">False</span></code></p></td>
+<td><p>F_onset = A·½·[tanh(k·(F₁ − s)) + 1] with F₁ = √[(Re_v/(2.2·Re_θc))² + (R_T/c)²].</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">sgammaTanhK</span></code>, <code class="docutils literal notranslate"><span class="pre">sgammaTanhS</span></code>, <code class="docutils literal notranslate"><span class="pre">sgammaTanhAmp</span></code>, <code class="docutils literal notranslate"><span class="pre">sgammaTanhRT</span></code></p></td>
+<td><p>6, 1.35, 1, 1</p></td>
+<td><p>k, s, A, c of the tanh onset (defaults are the P&amp;Z values). The smoothed variant tested was A 2.5, k 6, s 1.45, c 4 together with <code class="docutils literal notranslate"><span class="pre">sgammaFturbLee</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">sgammaFturbLee</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">False</span></code></p></td>
+<td><p>Alternative F_turb.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">sgammaFPGSmoothP</span></code>, <code class="docutils literal notranslate"><span class="pre">sgammaOnsetSmoothP</span></code></p></td>
+<td><p>300, 300</p></td>
+<td><p>Sharpness of the smooth min/max in F_PG and in the default onset.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">sgammaArtVisc</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0</span></code></p></td>
+<td><p>Artificial viscosity on γ (form after Ricci et al. 2026, modified). c = 10 closes 3 of 4 limit-cycle cases and lowers cd by 1.4–3.7 %; c = 100 raises cd by 3.5–4.5 %. Not part of the baseline model.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="free-stream-values-used">
+<h3>Free-stream values used<a class="headerlink" href="#free-stream-values-used" title="Link to this heading"></a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">eddyVisInfRatio</span></code> 1e-7 (NACA 0012 runs) and 2.79e-7 (NLF(1)-0416 and S809 polars); <code class="docutils literal notranslate"><span class="pre">turbIntensityInf</span></code> as for GR.</p>
+</section>
+<section id="id3">
+<h3>Known limitations<a class="headerlink" href="#id3" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Limitation</p></th>
+<th class="head"><p>Detail</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Calibration not final</p></td>
+<td><p>Drag is 4–8 % above GR at low α on the validation airfoils (NLF(1)-0416 α 4°: 69.28 against 65.58 counts).</p></td>
+</tr>
+<tr class="row-odd"><td><p>Convergence</p></td>
+<td><p>7 of 23 scalar polar points stop at 3.2–6.0 orders; with matrix dissipation S809 α 8° stays at 1.3e-5.</p></td>
+</tr>
+<tr class="row-even"><td><p>No R̅eθt history</p></td>
+<td><p>Onset is local. Shapes optimised with SA-γ lose much of their gain when re-analysed with GR (<a class="reference internal" href="validation.html"><span class="std std-doc">validation.md</span></a>).</p></td>
+</tr>
+<tr class="row-odd"><td><p>No crossflow term</p></td>
+<td><p>—</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="sa-bcm-usesabcm-true">
+<h2>3. SA-BCM: <code class="docutils literal notranslate"><span class="pre">useSABCM=True</span></code><a class="headerlink" href="#sa-bcm-usesabcm-true" title="Link to this heading"></a></h2>
+<p>Algebraic intermittency that multiplies the SA production term; no extra equation. Reference: Mura and
+Cakmakcioglu, “A Revised One-Equation Transitional Model for External Aerodynamics — Part I: Theory,
+Validation and Base Cases”, AIAA Paper 2020-2714 (Appendix formulation). Code: <code class="docutils literal notranslate"><span class="pre">saSource</span></code> in
+<code class="docutils literal notranslate"><span class="pre">src/turbulence/sa.F90</span></code>; with <code class="docutils literal notranslate"><span class="pre">useSABCM=False</span></code> the routine is upstream SA.</p>
+<section id="id4">
+<h3>Equations implemented<a class="headerlink" href="#id4" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Piece</p></th>
+<th class="head"><p>As implemented</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Critical Reynolds number</p></td>
+<td><p>Re_θc = 803.73·(Tu + 0.6067)^(−1.027), Tu in percent (= 100·<code class="docutils literal notranslate"><span class="pre">turbIntensityInf</span></code>)</p></td>
+</tr>
+<tr class="row-odd"><td><p>Local Reynolds number</p></td>
+<td><p>Re_θ = Re_v/2.193, Re_v = ρ·Ω·d²/μ</p></td>
+</tr>
+<tr class="row-even"><td><p>Term1</p></td>
+<td><p>(Re_θ − Re_θc)/(χ₁·Re_θc)</p></td>
+</tr>
+<tr class="row-odd"><td><p>Term2</p></td>
+<td><p>f_v1·χ/χ₂ = (ν_t/ν)/χ₂</p></td>
+</tr>
+<tr class="row-even"><td><p>Original form (<code class="docutils literal notranslate"><span class="pre">SABCMSmooth=False</span></code>)</p></td>
+<td><p>γ = 1 − exp(−(√max(Term1, 0) + √Term2))</p></td>
+</tr>
+<tr class="row-odd"><td><p>Smooth form (<code class="docutils literal notranslate"><span class="pre">SABCMSmooth=True</span></code>)</p></td>
+<td><p>Term1 → KS-smoothed max(Term1, 0) with parameter ρ_KS; γ = ½·[1 + tanh((Term1 + Term2 − s₀)/w)]</p></td>
+</tr>
+<tr class="row-even"><td><p>Coupling</p></td>
+<td><p>γ multiplies the SA production terms; ft2 = 0; destruction unchanged</p></td>
+</tr>
+</tbody>
+</table>
+<p>The vorticity is in ADflow units and ν̃/ν is a ratio, so no Reynolds-number factor appears.
+γ is not stored during the solve; the <code class="docutils literal notranslate"><span class="pre">intermittency</span></code> output variable recomputes it from the state.</p>
+</section>
+<section id="constants-all-are-options">
+<h3>Constants (all are options)<a class="headerlink" href="#constants-all-are-options" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Option</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Symbol</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">SABCMChi1</span></code></p></td>
+<td><p>0.002</p></td>
+<td><p>χ₁</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">SABCMChi2</span></code></p></td>
+<td><p>0.02</p></td>
+<td><p>χ₂</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">SABCMRho</span></code></p></td>
+<td><p>50</p></td>
+<td><p>ρ_KS (smooth)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">SABCMTanhCenter</span></code></p></td>
+<td><p>0.5</p></td>
+<td><p>s₀ (smooth)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">SABCMTanhWidth</span></code></p></td>
+<td><p>0.08</p></td>
+<td><p>w (smooth)</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id5">
+<h3>Free-stream values used<a class="headerlink" href="#id5" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Campaign</p></th>
+<th class="head"><p><code class="docutils literal notranslate"><span class="pre">eddyVisInfRatio</span></code></p></th>
+<th class="head"><p>Note</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">24_minmodel_2d</span></code> (polars, optimisations)</p></td>
+<td><p>1e-9</p></td>
+<td><p>cd keeps decreasing slowly as ν̃_∞ is lowered (NLF(1)-0416 α 4°: 65.90 → 65.68 → 64.87 counts, the last at 1e-9).</p></td>
+</tr>
+<tr class="row-odd"><td><p>SA-BCM article, <code class="docutils literal notranslate"><span class="pre">15_sabcm_polars</span></code></p></td>
+<td><p>1e-7</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>ADflow default 0.009, or 0.21</p></td>
+<td><p>—</p></td>
+<td><p>Fully turbulent: no transition (NLF(1)-0416 α 4°: 112.7 counts).</p></td>
+</tr>
+</tbody>
+</table>
+<p><code class="docutils literal notranslate"><span class="pre">doc/options.yaml</span></code> recommends 1.4e-10 to 1.1e-9.</p>
+</section>
+<section id="requirements-and-limitations">
+<h3>Requirements and limitations<a class="headerlink" href="#requirements-and-limitations" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Item</p></th>
+<th class="head"><p>Detail</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Requirements</p></td>
+<td><p>RANS, <code class="docutils literal notranslate"><span class="pre">turbulenceModel=&quot;SA&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">useApproxWallDistance=True</span></code> (otherwise the run stops); <code class="docutils literal notranslate"><span class="pre">useft2SA</span></code> is ignored.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Local, algebraic onset</p></td>
+<td><p>No transport of onset information. Optimised shapes can exploit this: the gain predicted by SA-BCM is often not confirmed by GR.</p></td>
+</tr>
+<tr class="row-even"><td><p>Newton–Krylov</p></td>
+<td><p>In 2D, NK with a fixed step converged to a different state (cd 86 instead of 65.8 counts); the validated recipes use ANK only.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Dissipation sensitivity</p></td>
+<td><p>One optimised airfoil gave 46.13 counts with <code class="docutils literal notranslate"><span class="pre">vis4</span></code> 0.0156 and 84.64 with 0.01.</p></td>
+</tr>
+<tr class="row-even"><td><p>Smooth against original</p></td>
+<td><p>The smooth form is not established as more accurate or better differentiable than the original; see the retraction in <a class="reference internal" href="validation.html"><span class="std std-doc">validation.md</span></a>.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Matrix dissipation with <code class="docutils literal notranslate"><span class="pre">epsShear</span></code> 0.025</p></td>
+<td><p>cd about twice the transitional level (older SA-BCM code, campaign <code class="docutils literal notranslate"><span class="pre">15_sabcm_polars</span></code>); use <code class="docutils literal notranslate"><span class="pre">epsShear=0</span></code>.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="validation_overview.html" class="btn btn-neutral float-left" title="Does the model give the right answer?" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="recipes.html" class="btn btn-neutral float-right" title="Validated solver recipes" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2022, MDO Lab.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

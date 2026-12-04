@@ -1,0 +1,371 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tutorial &mdash; ADflow  documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="_static/theme_overrides.css?v=f018f831" />
+      <link rel="stylesheet" type="text/css" href="_static/transition_tables.css?v=3d67bfd3" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="_static/doctools.js?v=9bcbadda"></script>
+      <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="_static/copybutton.js?v=f281be69"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Options" href="options.html" />
+    <link rel="prev" title="Installation" href="install.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            ADflow
+              <img src="_static/MDO_Lab_logo_RTD.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="introduction.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="install.html">Installation</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Tutorial</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#meshing">Meshing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#basic-run-script">Basic Run Script</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#specifics">Specifics</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#rigid-rotation-for-time-accurate-solution">Rigid rotation for time-accurate solution</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#kill-signals">Kill Signals</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="options.html">Options</a></li>
+<li class="toctree-l1"><a class="reference internal" href="costFunctions.html">Cost Functions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="costFunctions.html#references">References</a></li>
+<li class="toctree-l1"><a class="reference internal" href="API.html">pyADflow API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="solvers.html">Solvers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="performance.html">Performance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="devguide.html">Developers Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="verification.html">Verification and Validation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="citation.html">Citation</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Transition models: getting started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="transition/index.html">ADflow with laminar–turbulent transition models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transition/start_here.html">Start here</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transition/solver_and_options.html">Solver and options</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transition/troubleshooting.html">Troubleshooting: why is my run not converging?</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transition/low_mach.html">Results: low Mach number and laminar bubbles</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transition/validation_overview.html">Does the model give the right answer?</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Transition models: reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="transition/models.html">Transition models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transition/recipes.html">Validated solver recipes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transition/solver_tuning.html">Solver evidence: why the option set is what it is</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transition/options.html">Options added by this fork</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transition/validation.html">Validation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transition/verification.html">Verification</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transition/developer.html">Developer notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transition/tried_and_rejected.html">Tried and rejected</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">ADflow</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Tutorial</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/tutorial.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="tutorial">
+<span id="adflow-tutorial"></span><h1>Tutorial<a class="headerlink" href="#tutorial" title="Link to this heading"></a></h1>
+<section id="meshing">
+<h2>Meshing<a class="headerlink" href="#meshing" title="Link to this heading"></a></h2>
+<p>Before running ADflow we need a CGNS mesh.
+The mesh must be in meters.
+For a complete tutorial on using MACH, including meshing, please refer to the <a class="reference external" href="https://mdolab-mach-aero.readthedocs-hosted.com/en/latest/machAeroTutorials/intro.html#mach-aero-tutorial-intro" title="(in MACH-Aero Documentation)"><span class="xref std std-ref">MACH-Aero tutorial</span></a>.</p>
+</section>
+<section id="basic-run-script">
+<h2>Basic Run Script<a class="headerlink" href="#basic-run-script" title="Link to this heading"></a></h2>
+<p>The following shows how to get started with ADflow by running the mdo_tutorial
+wing problem. First, we show the complete program listing and then go through
+each statement line by line:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1"># This is a template that should be used for setting up</span>
+<span class="c1"># RANS analysis scripts</span>
+
+<span class="c1"># ======================================================================</span>
+<span class="c1">#         Import modules</span>
+<span class="c1"># ======================================================================</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">mpi4py</span><span class="w"> </span><span class="kn">import</span> <span class="n">MPI</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">baseclasses</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">adflow</span><span class="w"> </span><span class="kn">import</span> <span class="n">ADFLOW</span>
+
+<span class="c1"># ======================================================================</span>
+<span class="c1">#         Input Information -- Modify accordingly!</span>
+<span class="c1"># ======================================================================</span>
+<span class="n">outputDirectory</span> <span class="o">=</span> <span class="s1">&#39;./&#39;</span>
+<span class="n">gridFile</span> <span class="o">=</span> <span class="s1">&#39;../INPUT/rans_grid.cgns&#39;</span>
+<span class="n">alpha</span> <span class="o">=</span> <span class="mf">2.0</span>
+<span class="n">mach</span> <span class="o">=</span> <span class="mf">0.78</span>
+<span class="n">areaRef</span> <span class="o">=</span> <span class="mf">45.5</span>
+<span class="n">chordRef</span> <span class="o">=</span> <span class="mf">3.25</span>
+<span class="n">MGCycle</span> <span class="o">=</span> <span class="s1">&#39;3w&#39;</span>
+<span class="n">altitude</span> <span class="o">=</span> <span class="mi">10000</span>
+<span class="n">name</span> <span class="o">=</span> <span class="s1">&#39;fc&#39;</span>
+
+<span class="n">aeroOptions</span> <span class="o">=</span> <span class="p">{</span>
+<span class="c1"># Common Parameters</span>
+<span class="s1">&#39;gridFile&#39;</span><span class="p">:</span><span class="n">gridFile</span><span class="p">,</span>
+<span class="s1">&#39;outputDirectory&#39;</span><span class="p">:</span><span class="n">outputDirectory</span><span class="p">,</span>
+
+<span class="c1"># Physics Parameters</span>
+<span class="s1">&#39;equationType&#39;</span><span class="p">:</span><span class="s1">&#39;RANS&#39;</span><span class="p">,</span>
+
+<span class="c1"># Common Parameters</span>
+<span class="s1">&#39;CFL&#39;</span><span class="p">:</span><span class="mf">1.5</span><span class="p">,</span>
+<span class="s1">&#39;CFLCoarse&#39;</span><span class="p">:</span><span class="mf">1.25</span><span class="p">,</span>
+<span class="s1">&#39;MGCycle&#39;</span><span class="p">:</span><span class="n">MGCycle</span><span class="p">,</span>
+<span class="s1">&#39;MGStartLevel&#39;</span><span class="p">:</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span>
+<span class="s1">&#39;nCyclesCoarse&#39;</span><span class="p">:</span><span class="mi">250</span><span class="p">,</span>
+<span class="s1">&#39;nCycles&#39;</span><span class="p">:</span><span class="mi">1000</span><span class="p">,</span>
+<span class="s1">&#39;monitorvariables&#39;</span><span class="p">:[</span><span class="s1">&#39;resrho&#39;</span><span class="p">,</span><span class="s1">&#39;cl&#39;</span><span class="p">,</span><span class="s1">&#39;cd&#39;</span><span class="p">],</span>
+<span class="s1">&#39;useNKSolver&#39;</span><span class="p">:</span><span class="kc">False</span><span class="p">,</span>
+
+<span class="c1"># Convergence Parameters</span>
+<span class="s1">&#39;L2Convergence&#39;</span><span class="p">:</span><span class="mf">1e-6</span><span class="p">,</span>
+<span class="s1">&#39;L2ConvergenceCoarse&#39;</span><span class="p">:</span><span class="mf">1e-2</span><span class="p">,</span>
+<span class="p">}</span>
+
+
+<span class="c1"># Aerodynamic problem description</span>
+<span class="n">ap</span> <span class="o">=</span> <span class="n">AeroProblem</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="n">name</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="n">alpha</span><span class="p">,</span> <span class="n">mach</span><span class="o">=</span><span class="n">mach</span><span class="p">,</span> <span class="n">altitude</span><span class="o">=</span><span class="n">altitude</span><span class="p">,</span>
+<span class="n">areaRef</span><span class="o">=</span><span class="n">areaRef</span><span class="p">,</span> <span class="n">chordRef</span><span class="o">=</span><span class="n">chordRef</span><span class="p">,</span>
+<span class="n">evalFuncs</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;cl&#39;</span><span class="p">,</span><span class="s1">&#39;cd&#39;</span><span class="p">])</span>
+<span class="c1"># Create solver</span>
+<span class="n">CFDSolver</span> <span class="o">=</span> <span class="n">ADFLOW</span><span class="p">(</span><span class="n">options</span><span class="o">=</span><span class="n">aeroOptions</span><span class="p">)</span>
+
+<span class="c1"># Solve and evaluate functions</span>
+<span class="n">funcs</span> <span class="o">=</span> <span class="p">{}</span>
+<span class="n">CFDSolver</span><span class="p">(</span><span class="n">ap</span><span class="p">)</span>
+<span class="n">CFDSolver</span><span class="o">.</span><span class="n">evalFunctions</span><span class="p">(</span><span class="n">ap</span><span class="p">,</span> <span class="n">funcs</span><span class="p">)</span>
+
+<span class="c1"># Print the evaluatd functions</span>
+<span class="k">if</span> <span class="n">MPI</span><span class="o">.</span><span class="n">COMM_WORLD</span><span class="o">.</span><span class="n">rank</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+    <span class="nb">print</span> <span class="n">funcs</span>
+</pre></div>
+</div>
+<p>Start by importing the <code class="docutils literal notranslate"><span class="pre">adflow</span></code>, <code class="docutils literal notranslate"><span class="pre">baseclasses</span></code>, and <code class="docutils literal notranslate"><span class="pre">mpi4py</span></code>.:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1"># ======================================================================</span>
+<span class="c1">#         Import modules</span>
+<span class="c1"># ======================================================================</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">mpi4py</span><span class="w"> </span><span class="kn">import</span> <span class="n">MPI</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">baseclasses</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">adflow</span><span class="w"> </span><span class="kn">import</span> <span class="n">ADFLOW</span>
+</pre></div>
+</div>
+<p>Then, we define inputs as well as options for ADflow. The grid files is in
+CGNS format. We usually use ICEM CFD to generate grids. Here, we also define
+a few flow conditions and reference values to be put into <code class="docutils literal notranslate"><span class="pre">AeroProblem</span></code> later.:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1"># ======================================================================</span>
+<span class="c1">#         Input Information -- Modify accordingly!</span>
+<span class="c1"># ======================================================================</span>
+<span class="n">outputDirectory</span> <span class="o">=</span> <span class="s1">&#39;./&#39;</span>
+<span class="n">gridFile</span> <span class="o">=</span> <span class="s1">&#39;../INPUT/rans_grid.cgns&#39;</span>
+<span class="n">alpha</span> <span class="o">=</span> <span class="mf">2.0</span>
+<span class="n">mach</span> <span class="o">=</span> <span class="mf">0.78</span>
+<span class="n">areaRef</span> <span class="o">=</span> <span class="mf">45.5</span>
+<span class="n">chordRef</span> <span class="o">=</span> <span class="mf">3.25</span>
+<span class="n">MGCycle</span> <span class="o">=</span> <span class="s1">&#39;3w&#39;</span>
+<span class="n">altitude</span> <span class="o">=</span> <span class="mi">10000</span>
+<span class="n">name</span> <span class="o">=</span> <span class="s1">&#39;fc&#39;</span>
+
+<span class="n">aeroOptions</span> <span class="o">=</span> <span class="p">{</span>
+<span class="c1"># Common Parameters</span>
+<span class="s1">&#39;gridFile&#39;</span><span class="p">:</span><span class="n">gridFile</span><span class="p">,</span>
+<span class="s1">&#39;outputDirectory&#39;</span><span class="p">:</span><span class="n">outputDirectory</span><span class="p">,</span>
+
+<span class="c1"># Physics Parameters</span>
+<span class="s1">&#39;equationType&#39;</span><span class="p">:</span><span class="s1">&#39;RANS&#39;</span><span class="p">,</span>
+
+<span class="c1"># Common Parameters</span>
+<span class="s1">&#39;CFL&#39;</span><span class="p">:</span><span class="mf">1.5</span><span class="p">,</span>
+<span class="s1">&#39;CFLCoarse&#39;</span><span class="p">:</span><span class="mf">1.25</span><span class="p">,</span>
+<span class="s1">&#39;MGCycle&#39;</span><span class="p">:</span><span class="n">MGCycle</span><span class="p">,</span>
+<span class="s1">&#39;MGStartLevel&#39;</span><span class="p">:</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span>
+<span class="s1">&#39;nCyclesCoarse&#39;</span><span class="p">:</span><span class="mi">250</span><span class="p">,</span>
+<span class="s1">&#39;nCycles&#39;</span><span class="p">:</span><span class="mi">1000</span><span class="p">,</span>
+<span class="s1">&#39;monitorvariables&#39;</span><span class="p">:[</span><span class="s1">&#39;resrho&#39;</span><span class="p">,</span><span class="s1">&#39;cl&#39;</span><span class="p">,</span><span class="s1">&#39;cd&#39;</span><span class="p">],</span>
+<span class="s1">&#39;useNKSolver&#39;</span><span class="p">:</span><span class="kc">False</span><span class="p">,</span>
+
+<span class="c1"># Convergence Parameters</span>
+<span class="s1">&#39;L2Convergence&#39;</span><span class="p">:</span><span class="mf">1e-6</span><span class="p">,</span>
+<span class="s1">&#39;L2ConvergenceCoarse&#39;</span><span class="p">:</span><span class="mf">1e-2</span><span class="p">,</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>Now, this is the actually solution part. We start by defining the <code class="docutils literal notranslate"><span class="pre">AeroProblem</span></code>,
+which is import from <code class="docutils literal notranslate"><span class="pre">baseclasses</span></code>. We specify flow conditions and reference values
+into the <code class="docutils literal notranslate"><span class="pre">aeroProblem</span></code>. We also tell the solver which solution values that
+we are interested in. In this case, we use the keyword <code class="docutils literal notranslate"><span class="pre">evalFuncs</span></code>.</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1"># Aerodynamic problem description</span>
+<span class="n">ap</span> <span class="o">=</span> <span class="n">AeroProblem</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="n">name</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="n">alpha</span><span class="p">,</span> <span class="n">mach</span><span class="o">=</span><span class="n">mach</span><span class="p">,</span> <span class="n">altitude</span><span class="o">=</span><span class="n">altitude</span><span class="p">,</span>
+<span class="n">areaRef</span><span class="o">=</span><span class="n">areaRef</span><span class="p">,</span> <span class="n">chordRef</span><span class="o">=</span><span class="n">chordRef</span><span class="p">,</span>
+<span class="n">evalFuncs</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;cl&#39;</span><span class="p">,</span><span class="s1">&#39;cd&#39;</span><span class="p">])</span>
+</pre></div>
+</div>
+<p>Then, we create the ADflow instant. We also provide ADflow all the options that we
+just specified above.</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1"># Create solver</span>
+<span class="n">CFDSolver</span> <span class="o">=</span> <span class="n">ADFLOW</span><span class="p">(</span><span class="n">options</span><span class="o">=</span><span class="n">aeroOptions</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Now, we solve the CFD problem. <code class="docutils literal notranslate"><span class="pre">CFDSolver(ap)</span></code> is the command that actually
+solve the CFD. You can see print out from ADflow of each iteration here. This
+example will take just a couple minutes. <code class="docutils literal notranslate"><span class="pre">CFDSolver.evalFunctions()</span></code> return
+the function of interests we specified in <code class="docutils literal notranslate"><span class="pre">AeroProblem</span></code>.:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1"># Solve and evaluate functions</span>
+<span class="n">funcs</span> <span class="o">=</span> <span class="p">{}</span>
+<span class="n">CFDSolver</span><span class="p">(</span><span class="n">ap</span><span class="p">)</span>
+<span class="n">CFDSolver</span><span class="o">.</span><span class="n">evalFunctions</span><span class="p">(</span><span class="n">ap</span><span class="p">,</span> <span class="n">funcs</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Finally, we print out the value of <cite>cd</cite> and <cite>cl</cite>. We only print on the
+root processor.</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1"># Print the evaluated functions</span>
+<span class="k">if</span> <span class="n">MPI</span><span class="o">.</span><span class="n">COMM_WORLD</span><span class="o">.</span><span class="n">rank</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+<span class="nb">print</span> <span class="n">funcs</span>
+</pre></div>
+</div>
+</section>
+<section id="specifics">
+<h2>Specifics<a class="headerlink" href="#specifics" title="Link to this heading"></a></h2>
+<p>Here some notes on how to set up various functionality in ADflow is listed.</p>
+<section id="rigid-rotation-for-time-accurate-solution">
+<h3>Rigid rotation for time-accurate solution<a class="headerlink" href="#rigid-rotation-for-time-accurate-solution" title="Link to this heading"></a></h3>
+<p>This is a small tutorial how to set the appropriate flags to do a rigid rotation. The following ADflow options flags need to be set:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">useGridMotion</span> <span class="o">=</span> <span class="kc">True</span>
+<span class="n">alphaFollowing</span> <span class="o">=</span> <span class="kc">False</span>
+</pre></div>
+</div>
+<p>There are three boolean flags that control the rigid rotation axis
+pmode - rotation about x axis
+rmode - rotation about y axis
+qmode - rotation about z axis</p>
+<p>Usually there is only one mode set at a time. When doing a rigid rotation beware that the sign on deltaAlpha needs to be set appropriately depending on what axis the wing is rotating about!</p>
+<p>There are two common cases. The span of the wing is in, y direction (rotation about y-axis) or z direction (rotation about y-axis):</p>
+<ol class="arabic simple">
+<li><p>Span is in y direction / rotation is about the y-axis. (rmode needs to be set to true)</p></li>
+</ol>
+<blockquote>
+<div><ul class="simple">
+<li><p>positive rotation (+deltaAlpha) will pitch the wing upwards</p></li>
+<li><p>negative rotation (-deltaAlpha) will pitch the wing downwards</p></li>
+</ul>
+</div></blockquote>
+<ol class="arabic simple" start="2">
+<li><p>Span is in z direction / rotation is about the z-axis (qmode needs to be set to true)</p></li>
+</ol>
+<blockquote>
+<div><ul class="simple">
+<li><p>negative rotation (-deltaAlpha) will pitch the wing upwards</p></li>
+<li><p>positive rotation (+deltaAlpha) will pitch the wing downwards</p></li>
+</ul>
+</div></blockquote>
+</section>
+</section>
+<section id="kill-signals">
+<h2>Kill Signals<a class="headerlink" href="#kill-signals" title="Link to this heading"></a></h2>
+<p>ADflow has two defined kill signals that can stop or kill ADflow gracefully without the loss of data. The two signals defined are</p>
+<blockquote>
+<div><ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">-USR1</span></code> - instructs ADflow to write a solution file after the current iteration</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">-USR2</span></code> - instructs ADflow to write a solution file and the computation will be stopped.</p></li>
+</ul>
+</div></blockquote>
+<p>The definition of an iteration is different for steady and unsteady.
+For steady it means after the current iteration, for unsteady after the current time step.</p>
+<p>The signals are enabled by default but can be switched off or disabled at compile time using the compiler flag <code class="docutils literal notranslate"><span class="pre">-DUSE_NO_SIGNALS</span></code>.</p>
+<p>To use the signals from the command line run:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">kill</span> <span class="o">-</span><span class="n">USR1</span> <span class="o">&lt;</span><span class="n">PID</span><span class="o">&gt;</span>
+</pre></div>
+</div>
+<p>where <code class="docutils literal notranslate"><span class="pre">&lt;PID&gt;</span></code> is the process id of the mpi process.
+These signals are often used when debugging. For instance, the <code class="docutils literal notranslate"><span class="pre">-USR1</span></code> signal can be useful to write out a semi-converged solution for further investigation, and the <code class="docutils literal notranslate"><span class="pre">-USR2</span></code> can be used to stop a stalled solution without loss of data.
+Other use-cases are also possible.
+To obtain the <code class="docutils literal notranslate"><span class="pre">&lt;PID&gt;</span></code>, one can for example use <code class="docutils literal notranslate"><span class="pre">top</span></code> or <code class="docutils literal notranslate"><span class="pre">ps</span> <span class="pre">-ef</span></code>.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="install.html" class="btn btn-neutral float-left" title="Installation" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="options.html" class="btn btn-neutral float-right" title="Options" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2022, MDO Lab.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

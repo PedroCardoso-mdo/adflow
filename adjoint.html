@@ -1,0 +1,240 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Adjoint overview &mdash; ADflow  documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="_static/theme_overrides.css?v=f018f831" />
+      <link rel="stylesheet" type="text/css" href="_static/transition_tables.css?v=3d67bfd3" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="_static/doctools.js?v=9bcbadda"></script>
+      <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="_static/copybutton.js?v=f281be69"></script>
+      <script async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Differentiation overview" href="autodiff.html" />
+    <link rel="prev" title="Developers Guide" href="devguide.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            ADflow
+              <img src="_static/MDO_Lab_logo_RTD.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="introduction.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="install.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tutorial.html">Tutorial</a></li>
+<li class="toctree-l1"><a class="reference internal" href="options.html">Options</a></li>
+<li class="toctree-l1"><a class="reference internal" href="costFunctions.html">Cost Functions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="costFunctions.html#references">References</a></li>
+<li class="toctree-l1"><a class="reference internal" href="API.html">pyADflow API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="solvers.html">Solvers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="performance.html">Performance</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="devguide.html">Developers Guide</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="devguide.html#adjoint">Adjoint</a><ul class="current">
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Adjoint overview</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#derivative-seed-manipulation">Derivative seed manipulation</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#python-interface-for-derivatives">Python interface for derivatives</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="devguide.html#differentiation">Differentiation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="devguide.html#extra-stuff">Extra Stuff</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="verification.html">Verification and Validation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="citation.html">Citation</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Transition models: getting started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="transition/index.html">ADflow with laminar–turbulent transition models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transition/start_here.html">Start here</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transition/solver_and_options.html">Solver and options</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transition/troubleshooting.html">Troubleshooting: why is my run not converging?</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transition/low_mach.html">Results: low Mach number and laminar bubbles</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transition/validation_overview.html">Does the model give the right answer?</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Transition models: reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="transition/models.html">Transition models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transition/recipes.html">Validated solver recipes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transition/solver_tuning.html">Solver evidence: why the option set is what it is</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transition/options.html">Options added by this fork</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transition/validation.html">Validation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transition/verification.html">Verification</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transition/developer.html">Developer notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transition/tried_and_rejected.html">Tried and rejected</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">ADflow</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="devguide.html">Developers Guide</a></li>
+      <li class="breadcrumb-item active">Adjoint overview</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/adjoint.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="adjoint-overview">
+<span id="adflow-adjoint"></span><h1>Adjoint overview<a class="headerlink" href="#adjoint-overview" title="Link to this heading"></a></h1>
+<p>This section is based on a session given by Gaetan Kenway and Charles Mader on 03-22-2017.</p>
+<section id="derivative-seed-manipulation">
+<h2>Derivative seed manipulation<a class="headerlink" href="#derivative-seed-manipulation" title="Link to this heading"></a></h2>
+<p>The workhorse routines for derivative seed manipulation are the master routines defined in <code class="docutils literal notranslate"><span class="pre">src/adjoint/masterRoutines.F90</span></code>. These subroutines are <code class="docutils literal notranslate"><span class="pre">master</span></code>, <code class="docutils literal notranslate"><span class="pre">master_d</span></code>, and <code class="docutils literal notranslate"><span class="pre">master_b</span></code>.</p>
+<section id="master-subroutine">
+<h3>MASTER subroutine<a class="headerlink" href="#master-subroutine" title="Link to this heading"></a></h3>
+<p>Simple diagram of showing input and outputs to the master routine. Note that these inputs are implicit to the master routine:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>            <span class="o">+--------------------+</span>
+      <span class="n">w</span> <span class="o">---&gt;|</span>                    <span class="o">|---&gt;</span> <span class="n">R</span> <span class="p">(</span><span class="n">dw</span><span class="p">)</span>
+            <span class="o">|</span>                    <span class="o">|</span>
+      <span class="n">x</span> <span class="o">---&gt;|</span>                    <span class="o">|---&gt;</span> <span class="n">forces</span> <span class="p">(</span><span class="ow">or</span> <span class="n">tractions</span><span class="p">)</span>
+            <span class="o">|</span>       <span class="n">MASTER</span>       <span class="o">|</span>
+   <span class="n">x_bc</span> <span class="o">---&gt;|</span>                    <span class="o">|---&gt;</span> <span class="n">funcs</span>
+            <span class="o">|</span>                    <span class="o">|</span>
+<span class="n">x_extra</span> <span class="o">---&gt;|</span>                    <span class="o">|</span>
+            <span class="o">+--------------------+</span>
+                <span class="o">^</span>
+                <span class="o">|</span>
+             <span class="n">fam_list</span>
+</pre></div>
+</div>
+<p>The inputs to the master subroutine are all variables that matter for the flow solution. They are:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">w</span></code>: the flow states</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">x</span></code>: the volume node coordinates</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">x_bc</span></code> : the coordinates of nodes in boundary conditions such as pressure and temperature faces;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">x_extra</span></code> : aeroProblem variables such as alpha, Mach, reference point coordinates, and free-stream pressure, temperature, and density;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">fam_list</span></code> : list of families to subdivide the surface integration of output quantities.</p></li>
+</ul>
+<p>All these input variable, with the exception of fam_list, are active variables in the sense that they should be differentiated.  Every function get a familyList associated with it. The default one is used except this is defined specifically.</p>
+<p>The outputs of the master function are the expected results from a flow solver. They are:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">R</span></code> (dw in Fortran) : Flow solution residuals in every cell;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">forces</span></code> : Nodal forces or tractions (forces/area), depending on the <code class="docutils literal notranslate"><span class="pre">forcesAsTractions</span></code> flag. This includes the zipper mesh nodes.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">funcs</span></code> : ADflow functions requested by the user. They can be integrated quantities such as ‘lift’, ‘cd’, and ‘mass flow’, and the can be defined in arbitrary integration planes. User-defined functions are not included here since they are handled in the Python side.</p></li>
+</ul>
+<p>The master function should perform all relevant operation to receive the solver inputs and compute the corresponding outputs. In other words, it is a collection of functions that will “reproduce” the solver residual and function calculation. Note the call order can be different than in analysis code. There are other calls as well that can be considered as preprocessing calls.
+This code is not used during the actual flow solution, but it serves as a reference to develop the differentiated code, which should be done by hand.</p>
+<p>In order to perform this task, the master routine should practically touch all ADflow modules. This is why it has such an extensive “use” list. If someone implements new modules to ADflow that changes the residual computation, they <strong>should</strong> also be added to this master subroutine, and its differentiated versions.</p>
+<p>Preprocessing routines (such as ones that compute face areas and cell volumes) are included in the master routine since they will affect the linearization.</p>
+</section>
+<section id="master-b-subroutine">
+<h3>MASTER_B subroutine<a class="headerlink" href="#master-b-subroutine" title="Link to this heading"></a></h3>
+<p>This is the reverse AD version of the master routine. Note that these differentiated versions are done manually for two main reasons:</p>
+<ul class="simple">
+<li><p>Tapenade cannot handle pointers such as the ones in <code class="docutils literal notranslate"><span class="pre">setPointers</span></code> and communication calls (MPI and PETSc).</p></li>
+<li><p>We can get a more efficient code by avoiding local calls to the non-linear code to push/pop values during the reverse AD run, since we already stored most of the necessary information during the forward pass.</p></li>
+</ul>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p>The linearization of the low speed preconditioner is not implemented because it needs the residuals before the preconditioner update. However, we do not store this during the forward pass. All other residual operations are incremental (they just add a value to the residual), thus the reverse code does not need any intermediate residual values to accumulate seeds.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><code class="docutils literal notranslate"><span class="pre">master_b</span></code> is highly optimized to call only the necessary functions to get only the requested derivatives.</p>
+</div>
+</section>
+<section id="master-state-b-subroutine">
+<h3>MASTER_STATE_B subroutine<a class="headerlink" href="#master-state-b-subroutine" title="Link to this heading"></a></h3>
+<p>An automatically differentiated code in reverse mode  (e.g. using Tapenade) can be up to 4x-6x slower than the original code due to the additional amount of data, the push/pop calls, and also the local forward pass calls to recompute intermediate states. The adjoint solution subroutine calls the reverse code several times (to compute dRdw vector product), therefore it needs to be as fast as possible.</p>
+<p>This subroutine is an optimized version of master_b to compute dRdw products assuming frozen spatial variables (nodal volume coordinates, or x). This is the “fast” reverse code used during the solution of the adjoint systems. This subroutine also calls specialized “fast” versions of the differentiated modules, which also use the frozen spatial variables assumption (so they have fewer active variables during the differentiation).</p>
+<p>Python never sees the fast mode. Only the Fortran adjoint solver sees it.</p>
+</section>
+</section>
+<section id="python-interface-for-derivatives">
+<h2>Python interface for derivatives<a class="headerlink" href="#python-interface-for-derivatives" title="Link to this heading"></a></h2>
+<p>The main Python methods for derivative seed manipulation in ADflow are <code class="docutils literal notranslate"><span class="pre">computeJacobianVectorProductFwd</span></code> and <code class="docutils literal notranslate"><span class="pre">computeJacobianVectorProductBwd</span></code>, both located in <code class="docutils literal notranslate"><span class="pre">pyADflow.py</span></code>. These methods of the ADflow object eventually call the master routines defined in Fortran.</p>
+<section id="computejacobianvectorproductbwd">
+<h3>ComputeJacobianVectorProductBwd<a class="headerlink" href="#computejacobianvectorproductbwd" title="Link to this heading"></a></h3>
+<p>This function can receive and return multiple subsets of seeds.</p>
+<p>The <span class="math notranslate nohighlight">\(\bar{X}_v\)</span> seeds are typically only used for derivative verification. The <span class="math notranslate nohighlight">\(\bar{X}_s\)</span> seeds are only available if we include the mesh object in the solver (<code class="docutils literal notranslate"><span class="pre">ADFLOW.setMesh</span></code>). The <span class="math notranslate nohighlight">\(\bar{X}_{Dv}\)</span> seeds need both the mesh object and the DVGeo object (<code class="docutils literal notranslate"><span class="pre">ADFLOW.setDVGeo</span></code>), also remember that <span class="math notranslate nohighlight">\(\bar{X}_{Dv}\)</span> includes <span class="math notranslate nohighlight">\(\bar{X}_{DvAero}\)</span> (design variables coming from the AeroProblem definition).</p>
+<p>All ADflow’s native cost functions (such as <code class="docutils literal notranslate"><span class="pre">cl</span></code>, <code class="docutils literal notranslate"><span class="pre">cd</span></code>, <code class="docutils literal notranslate"><span class="pre">lift</span></code>, <code class="docutils literal notranslate"><span class="pre">drag</span></code>, …) are applied at all design families at first, but we can specify family subsets to compute these functions (if you want, for instance, a drag breakdown for wing and fuselage). One of the first procedures in the <code class="docutils literal notranslate"><span class="pre">ComputeJacobianVectorProductBwd</span></code> is the assembly of <code class="docutils literal notranslate"><span class="pre">funcsBar</span></code>, which is a matrix that contains derivative seeds for all functions (columns) and every family subset (rows). This ensures that we will have the smallest number of reverse passes to get the derivatives.</p>
+<p>The user can give a custom function that uses the intrinsic ADflow functions. ADflow will use complex-step to get the Jacobian of this user-defined function. This may reduce the number of adjoints. For instance, instead of solving one adjoint for cl and other for cd to get the L/D sensitivity, we can solve an adjoint for cl/cd directly:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">userFunc</span><span class="p">(</span><span class="n">funcs</span><span class="p">):</span>
+    <span class="n">funcs</span><span class="p">[</span><span class="s1">&#39;LD&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">funcs</span><span class="p">[</span><span class="s1">&#39;cl&#39;</span><span class="p">]</span><span class="o">/</span><span class="n">funcs</span><span class="p">[</span><span class="s1">&#39;cd&#39;</span><span class="p">]</span>
+</pre></div>
+</div>
+<p>The boundary condition definition and sensitivities are stored under <code class="docutils literal notranslate"><span class="pre">AeroProblem</span></code> to facilitate the use of different boundary conditions for multipoint cases.</p>
+<p>The reverse master (<code class="docutils literal notranslate"><span class="pre">master_b</span></code>) routine is wrapped by a thin wrapper which is the <code class="docutils literal notranslate"><span class="pre">computeMatrixFreeProductBwd</span></code> subroutine defined in <code class="docutils literal notranslate"><span class="pre">adjointAPI.F90</span></code>. This wrapper allocates memory etc. before the derivatives are calculated.</p>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="devguide.html" class="btn btn-neutral float-left" title="Developers Guide" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="autodiff.html" class="btn btn-neutral float-right" title="Differentiation overview" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2022, MDO Lab.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

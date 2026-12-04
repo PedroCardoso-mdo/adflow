@@ -1,0 +1,1926 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>pyADflow API &mdash; ADflow  documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="_static/theme_overrides.css?v=f018f831" />
+      <link rel="stylesheet" type="text/css" href="_static/transition_tables.css?v=3d67bfd3" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="_static/doctools.js?v=9bcbadda"></script>
+      <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="_static/copybutton.js?v=f281be69"></script>
+      <script async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Solvers" href="solvers.html" />
+    <link rel="prev" title="Cost Functions" href="costFunctions.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            ADflow
+              <img src="_static/MDO_Lab_logo_RTD.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="introduction.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="install.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tutorial.html">Tutorial</a></li>
+<li class="toctree-l1"><a class="reference internal" href="options.html">Options</a></li>
+<li class="toctree-l1"><a class="reference internal" href="costFunctions.html">Cost Functions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="costFunctions.html#references">References</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">pyADflow API</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#adflow.pyADflow.ADFLOW"><code class="docutils literal notranslate"><span class="pre">ADFLOW</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#adflow.pyADflow.ADFLOW.addActuatorRegion"><code class="docutils literal notranslate"><span class="pre">ADFLOW.addActuatorRegion()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#adflow.pyADflow.ADFLOW.addArbitrarySlices"><code class="docutils literal notranslate"><span class="pre">ADFLOW.addArbitrarySlices()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#adflow.pyADflow.ADFLOW.addCylindricalSlices"><code class="docutils literal notranslate"><span class="pre">ADFLOW.addCylindricalSlices()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#adflow.pyADflow.ADFLOW.addFunction"><code class="docutils literal notranslate"><span class="pre">ADFLOW.addFunction()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#adflow.pyADflow.ADFLOW.addFunctions"><code class="docutils literal notranslate"><span class="pre">ADFLOW.addFunctions()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#adflow.pyADflow.ADFLOW.addIntegrationSurface"><code class="docutils literal notranslate"><span class="pre">ADFLOW.addIntegrationSurface()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#adflow.pyADflow.ADFLOW.addLiftDistribution"><code class="docutils literal notranslate"><span class="pre">ADFLOW.addLiftDistribution()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#adflow.pyADflow.ADFLOW.addSlices"><code class="docutils literal notranslate"><span class="pre">ADFLOW.addSlices()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#adflow.pyADflow.ADFLOW.addUserFunction"><code class="docutils literal notranslate"><span class="pre">ADFLOW.addUserFunction()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#adflow.pyADflow.ADFLOW.advanceTimeStepCounter"><code class="docutils literal notranslate"><span class="pre">ADFLOW.advanceTimeStepCounter()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#adflow.pyADflow.ADFLOW.checkPartitioning"><code class="docutils literal notranslate"><span class="pre">ADFLOW.checkPartitioning()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#adflow.pyADflow.ADFLOW.computeJacobianVectorProductBwd"><code class="docutils literal notranslate"><span class="pre">ADFLOW.computeJacobianVectorProductBwd()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#adflow.pyADflow.ADFLOW.computeJacobianVectorProductBwdFast"><code class="docutils literal notranslate"><span class="pre">ADFLOW.computeJacobianVectorProductBwdFast()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#adflow.pyADflow.ADFLOW.computeJacobianVectorProductFwd"><code class="docutils literal notranslate"><span class="pre">ADFLOW.computeJacobianVectorProductFwd()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#adflow.pyADflow.ADFLOW.computeStabilityParameters"><code class="docutils literal notranslate"><span class="pre">ADFLOW.computeStabilityParameters()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#adflow.pyADflow.ADFLOW.evalFunctions"><code class="docutils literal notranslate"><span class="pre">ADFLOW.evalFunctions()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#adflow.pyADflow.ADFLOW.evalFunctionsSens"><code class="docutils literal notranslate"><span class="pre">ADFLOW.evalFunctionsSens()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#adflow.pyADflow.ADFLOW.getAdjoint"><code class="docutils literal notranslate"><span class="pre">ADFLOW.getAdjoint()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#adflow.pyADflow.ADFLOW.getAdjointResNorms"><code class="docutils literal notranslate"><span class="pre">ADFLOW.getAdjointResNorms()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#adflow.pyADflow.ADFLOW.getAdjointStateSize"><code class="docutils literal notranslate"><span class="pre">ADFLOW.getAdjointStateSize()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#adflow.pyADflow.ADFLOW.getConvergenceHistory"><code class="docutils literal notranslate"><span class="pre">ADFLOW.getConvergenceHistory()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#adflow.pyADflow.ADFLOW.getForces"><code class="docutils literal notranslate"><span class="pre">ADFLOW.getForces()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#adflow.pyADflow.ADFLOW.getHeatFluxes"><code class="docutils literal notranslate"><span class="pre">ADFLOW.getHeatFluxes()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#adflow.pyADflow.ADFLOW.getNCells"><code class="docutils literal notranslate"><span class="pre">ADFLOW.getNCells()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#adflow.pyADflow.ADFLOW.getPointSetName"><code class="docutils literal notranslate"><span class="pre">ADFLOW.getPointSetName()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#adflow.pyADflow.ADFLOW.getResNorms"><code class="docutils literal notranslate"><span class="pre">ADFLOW.getResNorms()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#adflow.pyADflow.ADFLOW.getResidual"><code class="docutils literal notranslate"><span class="pre">ADFLOW.getResidual()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#adflow.pyADflow.ADFLOW.getSolution"><code class="docutils literal notranslate"><span class="pre">ADFLOW.getSolution()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#adflow.pyADflow.ADFLOW.getSolverMeshIndices"><code class="docutils literal notranslate"><span class="pre">ADFLOW.getSolverMeshIndices()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#adflow.pyADflow.ADFLOW.getSpatialPerturbation"><code class="docutils literal notranslate"><span class="pre">ADFLOW.getSpatialPerturbation()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#adflow.pyADflow.ADFLOW.getSpatialSize"><code class="docutils literal notranslate"><span class="pre">ADFLOW.getSpatialSize()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#adflow.pyADflow.ADFLOW.getStatePerturbation"><code class="docutils literal notranslate"><span class="pre">ADFLOW.getStatePerturbation()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#adflow.pyADflow.ADFLOW.getStateSize"><code class="docutils literal notranslate"><span class="pre">ADFLOW.getStateSize()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#adflow.pyADflow.ADFLOW.getStates"><code class="docutils literal notranslate"><span class="pre">ADFLOW.getStates()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#adflow.pyADflow.ADFLOW.getSurfaceConnectivity"><code class="docutils literal notranslate"><span class="pre">ADFLOW.getSurfaceConnectivity()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#adflow.pyADflow.ADFLOW.getSurfacePerturbation"><code class="docutils literal notranslate"><span class="pre">ADFLOW.getSurfacePerturbation()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#adflow.pyADflow.ADFLOW.getSurfacePoints"><code class="docutils literal notranslate"><span class="pre">ADFLOW.getSurfacePoints()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#adflow.pyADflow.ADFLOW.getUniqueSpatialPerturbationNorm"><code class="docutils literal notranslate"><span class="pre">ADFLOW.getUniqueSpatialPerturbationNorm()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#adflow.pyADflow.ADFLOW.globalAdjointPreCon"><code class="docutils literal notranslate"><span class="pre">ADFLOW.globalAdjointPreCon()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#adflow.pyADflow.ADFLOW.globalNKPreCon"><code class="docutils literal notranslate"><span class="pre">ADFLOW.globalNKPreCon()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#adflow.pyADflow.ADFLOW.mapVector"><code class="docutils literal notranslate"><span class="pre">ADFLOW.mapVector()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#adflow.pyADflow.ADFLOW.propagateUncertainty"><code class="docutils literal notranslate"><span class="pre">ADFLOW.propagateUncertainty()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#adflow.pyADflow.ADFLOW.releaseAdjointMemory"><code class="docutils literal notranslate"><span class="pre">ADFLOW.releaseAdjointMemory()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#adflow.pyADflow.ADFLOW.resetANKCFL"><code class="docutils literal notranslate"><span class="pre">ADFLOW.resetANKCFL()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#adflow.pyADflow.ADFLOW.resetAdjoint"><code class="docutils literal notranslate"><span class="pre">ADFLOW.resetAdjoint()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#adflow.pyADflow.ADFLOW.resetFlow"><code class="docutils literal notranslate"><span class="pre">ADFLOW.resetFlow()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#adflow.pyADflow.ADFLOW.rootSetOption"><code class="docutils literal notranslate"><span class="pre">ADFLOW.rootSetOption()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#adflow.pyADflow.ADFLOW.saveAdjointMatrix"><code class="docutils literal notranslate"><span class="pre">ADFLOW.saveAdjointMatrix()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#adflow.pyADflow.ADFLOW.setAdjoint"><code class="docutils literal notranslate"><span class="pre">ADFLOW.setAdjoint()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#adflow.pyADflow.ADFLOW.setAeroProblem"><code class="docutils literal notranslate"><span class="pre">ADFLOW.setAeroProblem()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#adflow.pyADflow.ADFLOW.setDisplacements"><code class="docutils literal notranslate"><span class="pre">ADFLOW.setDisplacements()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#adflow.pyADflow.ADFLOW.setMesh"><code class="docutils literal notranslate"><span class="pre">ADFLOW.setMesh()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#adflow.pyADflow.ADFLOW.setOption"><code class="docutils literal notranslate"><span class="pre">ADFLOW.setOption()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#adflow.pyADflow.ADFLOW.setResNorms"><code class="docutils literal notranslate"><span class="pre">ADFLOW.setResNorms()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#adflow.pyADflow.ADFLOW.setRotationRate"><code class="docutils literal notranslate"><span class="pre">ADFLOW.setRotationRate()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#adflow.pyADflow.ADFLOW.setStates"><code class="docutils literal notranslate"><span class="pre">ADFLOW.setStates()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#adflow.pyADflow.ADFLOW.setSurfaceCoordinates"><code class="docutils literal notranslate"><span class="pre">ADFLOW.setSurfaceCoordinates()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#adflow.pyADflow.ADFLOW.setTargetCp"><code class="docutils literal notranslate"><span class="pre">ADFLOW.setTargetCp()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#adflow.pyADflow.ADFLOW.setWallTemperature"><code class="docutils literal notranslate"><span class="pre">ADFLOW.setWallTemperature()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#adflow.pyADflow.ADFLOW.solveAdjointForRHS"><code class="docutils literal notranslate"><span class="pre">ADFLOW.solveAdjointForRHS()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#adflow.pyADflow.ADFLOW.solveCL"><code class="docutils literal notranslate"><span class="pre">ADFLOW.solveCL()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#adflow.pyADflow.ADFLOW.solveDirectForRHS"><code class="docutils literal notranslate"><span class="pre">ADFLOW.solveDirectForRHS()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#adflow.pyADflow.ADFLOW.solveErrorEstimate"><code class="docutils literal notranslate"><span class="pre">ADFLOW.solveErrorEstimate()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#adflow.pyADflow.ADFLOW.solveSep"><code class="docutils literal notranslate"><span class="pre">ADFLOW.solveSep()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#adflow.pyADflow.ADFLOW.solveTargetFuncs"><code class="docutils literal notranslate"><span class="pre">ADFLOW.solveTargetFuncs()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#adflow.pyADflow.ADFLOW.solveTimeStep"><code class="docutils literal notranslate"><span class="pre">ADFLOW.solveTimeStep()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#adflow.pyADflow.ADFLOW.solveTrimCL"><code class="docutils literal notranslate"><span class="pre">ADFLOW.solveTrimCL()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#adflow.pyADflow.ADFLOW.updateGeometryInfo"><code class="docutils literal notranslate"><span class="pre">ADFLOW.updateGeometryInfo()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#adflow.pyADflow.ADFLOW.writeActuatorRegions"><code class="docutils literal notranslate"><span class="pre">ADFLOW.writeActuatorRegions()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#adflow.pyADflow.ADFLOW.writeForceFile"><code class="docutils literal notranslate"><span class="pre">ADFLOW.writeForceFile()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#adflow.pyADflow.ADFLOW.writeLiftDistributionFile"><code class="docutils literal notranslate"><span class="pre">ADFLOW.writeLiftDistributionFile()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#adflow.pyADflow.ADFLOW.writeMeshFile"><code class="docutils literal notranslate"><span class="pre">ADFLOW.writeMeshFile()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#adflow.pyADflow.ADFLOW.writeSlicesFile"><code class="docutils literal notranslate"><span class="pre">ADFLOW.writeSlicesFile()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#adflow.pyADflow.ADFLOW.writeSolution"><code class="docutils literal notranslate"><span class="pre">ADFLOW.writeSolution()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#adflow.pyADflow.ADFLOW.writeSurfaceSensitivity"><code class="docutils literal notranslate"><span class="pre">ADFLOW.writeSurfaceSensitivity()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#adflow.pyADflow.ADFLOW.writeSurfaceSolutionFile"><code class="docutils literal notranslate"><span class="pre">ADFLOW.writeSurfaceSolutionFile()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#adflow.pyADflow.ADFLOW.writeSurfaceSolutionFileTecplot"><code class="docutils literal notranslate"><span class="pre">ADFLOW.writeSurfaceSolutionFileTecplot()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#adflow.pyADflow.ADFLOW.writeVolumeSolutionFile"><code class="docutils literal notranslate"><span class="pre">ADFLOW.writeVolumeSolutionFile()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="solvers.html">Solvers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="performance.html">Performance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="devguide.html">Developers Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="verification.html">Verification and Validation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="citation.html">Citation</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Transition models: getting started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="transition/index.html">ADflow with laminar–turbulent transition models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transition/start_here.html">Start here</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transition/solver_and_options.html">Solver and options</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transition/troubleshooting.html">Troubleshooting: why is my run not converging?</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transition/low_mach.html">Results: low Mach number and laminar bubbles</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transition/validation_overview.html">Does the model give the right answer?</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Transition models: reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="transition/models.html">Transition models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transition/recipes.html">Validated solver recipes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transition/solver_tuning.html">Solver evidence: why the option set is what it is</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transition/options.html">Options added by this fork</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transition/validation.html">Validation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transition/verification.html">Verification</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transition/developer.html">Developer notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transition/tried_and_rejected.html">Tried and rejected</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">ADflow</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">pyADflow API</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/API.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="pyadflow-api">
+<span id="adflow-pyadflow"></span><h1>pyADflow API<a class="headerlink" href="#pyadflow-api" title="Link to this heading"></a></h1>
+<dl class="py class">
+<dt class="sig sig-object py" id="adflow.pyADflow.ADFLOW">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">adflow.pyADflow.</span></span><span class="sig-name descname"><span class="pre">ADFLOW</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/adflow/pyADflow.html#ADFLOW"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#adflow.pyADflow.ADFLOW" title="Link to this definition"></a></dt>
+<dd><p>Create the ADflow object.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>comm</strong><span class="classifier">MPI intra comm</span></dt><dd><p>The communicator on which to create ADflow. If not given, defaults
+to MPI.COMM_WORLD.</p>
+</dd>
+<dt><strong>options</strong><span class="classifier">dict</span></dt><dd><p>The list of options to use with ADflow. This keyword argument
+is NOT OPTIONAL. It must always be provided. It must contain, at least
+the ‘gridFile’ entry for the filename of the grid to load</p>
+</dd>
+<dt><strong>debug</strong><span class="classifier">bool</span></dt><dd><p>Set this flag to true when debugging with a symbolic
+debugger. The MExt module deletes the copied .so file when not
+required which causes issues debugging.</p>
+</dd>
+<dt><strong>dtype</strong><span class="classifier">str</span></dt><dd><p>String type for float: ‘d’ or ‘D’. Not needed to be used by user.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="adflow.pyADflow.ADFLOW.addActuatorRegion">
+<span class="sig-name descname"><span class="pre">addActuatorRegion</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fileName</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">axis1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">axis2</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">familyName</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">thrust</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">torque</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">heat</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">relaxStart</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">relaxEnd</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">coordXfer</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/adflow/pyADflow.html#ADFLOW.addActuatorRegion"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#adflow.pyADflow.ADFLOW.addActuatorRegion" title="Link to this definition"></a></dt>
+<dd><p>Add an actuator disk zone defined by the supplied closed surface in the
+plot3d file “fileName”. This surface defines the physical extent of the
+region over which to apply the source terms. The plot3d file may be
+multi-block but all the surface normals must point outside and no
+additional surfaces can be inside. Internally, we find all of the CFD
+volume cells that have their center inside this closed surface and
+apply the source terms over these cells. This surface is only used with
+the original mesh coordinates to mark the internal CFD cells, and we
+keep using these cells even if the geometric design and the mesh
+coordinates change. For example, the marked cells can lie outside of
+the original closed surface after a large design change, but we will
+still use the cells that were inside the surface with the baseline
+design.</p>
+<p>axis1 and axis2 define the vector that we use to determine the
+direction of the thrust addition. Internally, we compute a
+vector by $axisVec = axis2-axis1$ and then we normalize this
+vector. When adding the thrust terms, the direction of the thrust
+is obtained by multiplying the thrust magnitude by this vector.</p>
+<p>Optionally, the source terms in the actuator zone can be
+gradually ramped up as the solution converges. This continuation
+approach can be more robust but the users should be careful with
+the side effects of partially converged solutions. This behavior
+can be controlled by relaxStart and relaxEnd parameters. By
+default, the full magnitude of the source terms are added.
+relaxStart controls when the continuation starts ramping up.
+The value represents the relative convergence in a log10 basis.
+So relaxStart = 2 means the source terms will be inactive until
+the residual is decreased by a factor of 100 compared to free
+stream conditions. The source terms are ramped to the full
+magnitude at relaxEnd. E.g., a relaxEnd value of 4 would
+result in the full source terms after a relative reduction of
+1e4 in the total residuals. If relaxStart is not provided, but
+relaxEnd is provided, then the relaxStart is assumed to be 0.
+If both are not provided, we do not do ramping and just activate
+the full source terms from the beginning. When this continuation
+is used, we internally ramp up the magnitude of the source terms
+monotonically to prevent oscillations; i.e., decrease in the total
+residuals increase the source term magnitudes, but an increase
+in the residuals do not reduce the source terms back down.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>fileName</strong><span class="classifier">str</span></dt><dd><p>Surface Plot 3D file (multiblock ascii) defining the closed
+region over which the integration is to be applied.</p>
+</dd>
+<dt><strong>axis1</strong><span class="classifier">numpy array, length 3</span></dt><dd><p>The physical location of the start of the axis</p>
+</dd>
+<dt><strong>axis2</strong><span class="classifier">numpy array, length 4</span></dt><dd><p>The physical location of the end of the axis</p>
+</dd>
+<dt><strong>familyName</strong><span class="classifier">str</span></dt><dd><p>The name to be associated with the functions defined on this
+region.</p>
+</dd>
+<dt><strong>thrust</strong><span class="classifier">scalar, float</span></dt><dd><p>The total amount of axial force to apply to this region, in the direction
+of axis1 -&gt; axis2</p>
+</dd>
+<dt><strong>torque</strong><span class="classifier">scalar, float</span></dt><dd><p>The total amount of torque to apply to the region, about the
+specified axis.</p>
+</dd>
+<dt><strong>heat</strong><span class="classifier">scalar, float</span></dt><dd><p>The total amount of head added in the actuator zone with source terms</p>
+</dd>
+<dt><strong>relaxStart</strong><span class="classifier">scalar, float</span></dt><dd><p>The start of the relaxation in terms of
+orders of magnitude of relative convergence</p>
+</dd>
+<dt><strong>relaxEnd</strong><span class="classifier">scalar, float</span></dt><dd><p>The end of the relaxation in terms of
+orders of magnitude of relative convergence</p>
+</dd>
+<dt><strong>coordXfer</strong><span class="classifier">function</span></dt><dd><p>A callback function that performs a coordinate transformation
+between the original reference frame and any other reference
+frame relevant to the current CFD case. This allows user to apply
+arbitrary modifications to the loaded plot3d surface. The call
+signature is documented in DVGeometry’s <a class="reference external" href="https://mdolab-pygeo.readthedocs-hosted.com/en/latest/DVGeometry.html#pygeo.parameterization.DVGeo.DVGeometry.addPointSet" title="(in pyGeo)"><code class="xref py py-meth docutils literal notranslate"><span class="pre">addPointset</span></code></a> method.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="adflow.pyADflow.ADFLOW.addArbitrarySlices">
+<span class="sig-name descname"><span class="pre">addArbitrarySlices</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">normals</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">points</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sliceType</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'relative'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">groupName</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sliceDir</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/adflow/pyADflow.html#ADFLOW.addArbitrarySlices"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#adflow.pyADflow.ADFLOW.addArbitrarySlices" title="Link to this definition"></a></dt>
+<dd><p>Add slices that vary arbitrarily in space. This is a generalization
+of the <a class="reference internal" href="#adflow.pyADflow.ADFLOW.addSlices" title="adflow.pyADflow.ADFLOW.addSlices"><code class="xref py py-meth docutils literal notranslate"><span class="pre">addSlices</span></code></a> routine, where we have the user specify a list of “normals”
+and “points” that define slice planes. Rest of the code is the same.
+This way users can add slices that follow the dihedral of a wing for example.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>normals</strong><span class="classifier">3-d array or ndarray (nSlice, 3)</span></dt><dd><p>The normals of the slice directions. If an array of size 3 is passed,
+we use the same normal for all slices. if an array of multiple normals
+are passed, we use the individual normals for each point. in this case,
+the numbers of points and normals must match.</p>
+</dd>
+<dt><strong>points</strong><span class="classifier">ndarray (nSlice, 3)</span></dt><dd><p>Point coordinates that define a slicing plane along with the normals</p>
+</dd>
+<dt><strong>sliceDir</strong><span class="classifier">ndarray (nSlice, 3)</span></dt><dd><p>If this is provided, only the intersections that is in this direction
+starting from the normal is kept. This is useful if you are slicing a
+closed geometry and only want to keep one side of it. It is similar to
+the functionality provided in <a class="reference internal" href="#adflow.pyADflow.ADFLOW.addCylindricalSlices" title="adflow.pyADflow.ADFLOW.addCylindricalSlices"><code class="xref py py-meth docutils literal notranslate"><span class="pre">addCylindricalSlices</span></code></a>.</p>
+</dd>
+<dt><strong>sliceType</strong><span class="classifier">str {‘relative’, ‘absolute’}</span></dt><dd><p>Relative slices are ‘sliced’ at the beginning and then parametrically
+move as the geometry deforms. As a result, the slice through the
+geometry may not remain planar. An absolute slice is re-sliced for
+every output so is always exactly planar and always at the initial
+position the user indicated.</p>
+</dd>
+<dt><strong>groupName</strong><span class="classifier">str</span></dt><dd><p>The family to use for the slices. Default is None corresponding to all
+wall groups.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="adflow.pyADflow.ADFLOW.addCylindricalSlices">
+<span class="sig-name descname"><span class="pre">addCylindricalSlices</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">pt1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pt2</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">nSlice</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">25</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sliceBeg</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sliceEnd</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">360.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sliceType</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'relative'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">groupName</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/adflow/pyADflow.html#ADFLOW.addCylindricalSlices"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#adflow.pyADflow.ADFLOW.addCylindricalSlices" title="Link to this definition"></a></dt>
+<dd><p>Add cylindrical projection slices. The cylindrical projection axis is defined
+from pt1 to pt2. Then we start from the lift direction and rotate around this
+axis until we are back at the beginning. The rotation direction follows the
+right hand rule; we rotate the plane in the direction of vectors from pt1 to
+pt2 crossed with the lift direction. This routine will not work as is if the
+cylinder axis is exactly aligned with the lift direction. If that use case is
+needed, consider using <a class="reference internal" href="#adflow.pyADflow.ADFLOW.addArbitrarySlices" title="adflow.pyADflow.ADFLOW.addArbitrarySlices"><code class="xref py py-meth docutils literal notranslate"><span class="pre">addArbitrarySlices</span></code></a>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>pt1</strong><span class="classifier">numpy array, length 3</span></dt><dd><p>beginning point of the vector that defines the rotation axis</p>
+</dd>
+<dt><strong>pt2</strong><span class="classifier">numpy array, length 3</span></dt><dd><p>end point of the vector that defines the rotation axis</p>
+</dd>
+<dt><strong>nSlice</strong><span class="classifier">int</span></dt><dd><p>number of slices around a 360 degree full rotation.</p>
+</dd>
+<dt><strong>sliceBeg</strong><span class="classifier">float</span></dt><dd><p>beginning of the slices in the rotation direction in degrees</p>
+</dd>
+<dt><strong>sliceEnd</strong><span class="classifier">float</span></dt><dd><p>end of the slices in the rotation direction in degrees</p>
+</dd>
+<dt><strong>sliceType</strong><span class="classifier">str {‘relative’, ‘absolute’}</span></dt><dd><p>Relative slices are ‘sliced’ at the beginning and then parametrically
+move as the geometry deforms. As a result, the slice through the
+geometry may not remain planar. An absolute slice is re-sliced for
+every output so is always exactly planar and always at the initial
+position the user indicated.</p>
+</dd>
+<dt><strong>groupName</strong><span class="classifier">str</span></dt><dd><p>The family to use for the slices. Default is None corresponding to all
+wall groups.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="adflow.pyADflow.ADFLOW.addFunction">
+<span class="sig-name descname"><span class="pre">addFunction</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">funcName</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">groupName</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/adflow/pyADflow.html#ADFLOW.addFunction"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#adflow.pyADflow.ADFLOW.addFunction" title="Link to this definition"></a></dt>
+<dd><p>Add a “new” function to ADflow by restricting the integration of an
+existing ADflow function by a section of the mesh defined by
+‘groupName’. The function will be named ‘funcName_groupName’
+provided that the ‘name’ keyword argument is not given. It is
+is, the function will be use that name. If necessary, this
+routine may be used to “change the name” of a function. For
+example,</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">addFunction</span><span class="p">(</span><span class="s2">&quot;cd&quot;</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="s2">&quot;super_cd&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>will add a function that is the same as ‘cd’, but called
+‘super_cd’.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>funcName</strong><span class="classifier">str or list</span></dt><dd><p>The name of the built-in adflow function</p>
+</dd>
+<dt><strong>groupName</strong><span class="classifier">str or list</span></dt><dd><p>The family or group of families to use for the function</p>
+</dd>
+<dt><strong>Name</strong><span class="classifier">str or list</span></dt><dd><p>An overwrite name.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><strong>names</strong><span class="classifier">list</span></dt><dd><p>The names if the functions that were added</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="adflow.pyADflow.ADFLOW.addFunctions">
+<span class="sig-name descname"><span class="pre">addFunctions</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">funcNames</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">groupNames</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">names</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/adflow/pyADflow.html#ADFLOW.addFunctions"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#adflow.pyADflow.ADFLOW.addFunctions" title="Link to this definition"></a></dt>
+<dd><p>Add a series of new functions to ADflow. This is a vector version of
+the addFunction() routine. See that routine for more documentation.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="adflow.pyADflow.ADFLOW.addIntegrationSurface">
+<span class="sig-name descname"><span class="pre">addIntegrationSurface</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fileName</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">familyName</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">isInflow</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">coordXfer</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/adflow/pyADflow.html#ADFLOW.addIntegrationSurface"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#adflow.pyADflow.ADFLOW.addIntegrationSurface" title="Link to this definition"></a></dt>
+<dd><p>Add a specific integration surface for performing massflow-like
+computations.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>fileName</strong><span class="classifier">str</span></dt><dd><p>Surface Plot 3D file (may have multiple zones) defining
+integration surface.</p>
+</dd>
+<dt><strong>familyName</strong><span class="classifier">str</span></dt><dd><p>User supplied name to use for this family. It should not
+already be a name that is defined by the surfaces of the
+CGNS file.</p>
+</dd>
+<dt><strong>isInflow</strong><span class="classifier">bool</span></dt><dd><p>Flag to treat momentum forces as if it is an inflow or outflow
+face. Default is True</p>
+</dd>
+<dt><strong>coordXfer</strong><span class="classifier">function</span></dt><dd><p>A callback function that performs a coordinate transformation
+between the original reference frame and any other reference
+frame relevant to the current CFD case. This allows user to apply
+arbitrary modifications to the loaded plot3d surface. The call
+signature is documented in DVGeometry’s <a class="reference external" href="https://mdolab-pygeo.readthedocs-hosted.com/en/latest/DVGeometry.html#pygeo.parameterization.DVGeo.DVGeometry.addPointSet" title="(in pyGeo)"><code class="xref py py-meth docutils literal notranslate"><span class="pre">addPointset</span></code></a> method.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="adflow.pyADflow.ADFLOW.addLiftDistribution">
+<span class="sig-name descname"><span class="pre">addLiftDistribution</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">nSegments</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">direction</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">groupName</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/adflow/pyADflow.html#ADFLOW.addLiftDistribution"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#adflow.pyADflow.ADFLOW.addLiftDistribution" title="Link to this definition"></a></dt>
+<dd><p>Add a lift distribution to the surface output.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>nSegments</strong><span class="classifier">int</span></dt><dd><p>Number of slices to use for the distribution. Typically
+150-250 is sufficient</p>
+</dd>
+<dt><strong>direction</strong><span class="classifier">str {‘x’, ‘y’, ‘z’}</span></dt><dd><p>The normal of the slice direction. If you have z-axis ‘out the wing’
+you would use ‘z’</p>
+</dd>
+<dt><strong>groupName: str</strong></dt><dd><p>The family group to use for the lift distribution. Default
+of None corresponds to all wall surfaces.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="adflow.pyADflow.ADFLOW.addSlices">
+<span class="sig-name descname"><span class="pre">addSlices</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">direction</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">positions</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sliceType</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'relative'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">groupName</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/adflow/pyADflow.html#ADFLOW.addSlices"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#adflow.pyADflow.ADFLOW.addSlices" title="Link to this definition"></a></dt>
+<dd><p>Add parametric slice positions. Slices are taken of the wing
+at time addParaSlices() is called and the parametric positions
+of the intersections on the surface mesh are stored. On
+subsequent output, the position of the slice moves as the mesh
+moves/deforms. This effectively tracks the same location on
+the wing.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>direction</strong><span class="classifier">str {‘x’, ‘y’, ‘z’}</span></dt><dd><p>The normal of the slice direction. If you have z-axis ‘out the wing’
+you would use ‘z’</p>
+</dd>
+<dt><strong>positions</strong><span class="classifier">float or array</span></dt><dd><p>The list of slice positions <em>along the axis given by direction</em>.</p>
+</dd>
+<dt><strong>sliceType</strong><span class="classifier">str {‘relative’, ‘absolute’}</span></dt><dd><p>Relative slices are ‘sliced’ at the beginning and then parametrically
+move as the geometry deforms. As a result, the slice through the
+geometry may not remain planar. An absolute slice is re-sliced for
+every output so is always exactly planar and always at the initial
+position the user indicated.</p>
+</dd>
+<dt><strong>groupName</strong><span class="classifier">str</span></dt><dd><p>The family to use for the slices. Default is None corresponding to all
+wall groups.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="adflow.pyADflow.ADFLOW.addUserFunction">
+<span class="sig-name descname"><span class="pre">addUserFunction</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">funcName</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">functions</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">callBack</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/adflow/pyADflow.html#ADFLOW.addUserFunction"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#adflow.pyADflow.ADFLOW.addUserFunction" title="Link to this definition"></a></dt>
+<dd><p>Add a new function to ADflow by combining existing functions in a
+user-supplied way. The allows the user to define a function
+such as L/D while only requiring a single adjoint solution.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>funcName</strong><span class="classifier">str</span></dt><dd><p>The name of user-supplied function</p>
+</dd>
+<dt><strong>functions</strong><span class="classifier">list of strings</span></dt><dd><p>The exisitng function strings which are the input to the
+callBack function</p>
+</dd>
+<dt><strong>callBack</strong><span class="classifier">python function handle</span></dt><dd><p>The user supplied function that will produce the user function.
+This routine must be complex-step safe for the purpose of
+computing sensitivities.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">ap</span> <span class="o">=</span> <span class="n">AeroProblem</span><span class="p">(</span><span class="o">....</span><span class="p">,</span><span class="n">evalFuncs</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;L/D&#39;</span><span class="p">])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">CFDSolver</span> <span class="o">=</span> <span class="n">ADFLOW</span><span class="p">(</span><span class="n">options</span><span class="o">=....</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">def</span><span class="w"> </span><span class="nf">LoverD</span><span class="p">(</span><span class="n">funcs</span><span class="p">):</span>
+<span class="go">        funcs[&#39;L/D&#39;] = funcs[&#39;cl&#39;]/funcs[&#39;cd&#39;]</span>
+<span class="go">        return funcs</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">CFDSolver</span><span class="o">.</span><span class="n">addUserFunction</span><span class="p">(</span><span class="s2">&quot;L/D&quot;</span><span class="p">,</span> <span class="p">[</span><span class="s2">&quot;cl&quot;</span><span class="p">,</span> <span class="s2">&quot;cd&quot;</span><span class="p">],</span> <span class="n">LoverD</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="adflow.pyADflow.ADFLOW.advanceTimeStepCounter">
+<span class="sig-name descname"><span class="pre">advanceTimeStepCounter</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/adflow/pyADflow.html#ADFLOW.advanceTimeStepCounter"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#adflow.pyADflow.ADFLOW.advanceTimeStepCounter" title="Link to this definition"></a></dt>
+<dd><p>Advance one unit of timestep and physical time.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="adflow.pyADflow.ADFLOW.checkPartitioning">
+<span class="sig-name descname"><span class="pre">checkPartitioning</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">nprocs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/adflow/pyADflow.html#ADFLOW.checkPartitioning"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#adflow.pyADflow.ADFLOW.checkPartitioning" title="Link to this definition"></a></dt>
+<dd><p>This function determines the potential load balancing for
+nprocs. The intent is this function can be run in serial
+to determine the best number of procs for load balancing. The
+grid is never actually loaded so this function can be run with
+VERY large grids without issue.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>nProcs</strong><span class="classifier">int</span></dt><dd><p>The number of procs check partitioning on</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><strong>loadInbalance</strong><span class="classifier">float</span></dt><dd><p>The fraction of inbalance for cells. 0 is good. 1.0 is really bad</p>
+</dd>
+<dt><strong>faceInbalance</strong><span class="classifier">float</span></dt><dd><p>The fraction of inbalance for faces. This gives an idea of
+communication code. 0 is god. 1.0 is really bad.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="adflow.pyADflow.ADFLOW.computeJacobianVectorProductBwd">
+<span class="sig-name descname"><span class="pre">computeJacobianVectorProductBwd</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">resBar</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">funcsBar</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fBar</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">wDeriv</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">xVDeriv</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">xSDeriv</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">xDvDeriv</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">xDvDerivAero</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/adflow/pyADflow.html#ADFLOW.computeJacobianVectorProductBwd"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#adflow.pyADflow.ADFLOW.computeJacobianVectorProductBwd" title="Link to this definition"></a></dt>
+<dd><p>This the main python gateway for producing reverse mode jacobian
+vector products. It is not generally called by the user by
+rather internally or from another solver. A mesh object must
+be present for the <code class="docutils literal notranslate"><span class="pre">xSDeriv=True</span></code> flag and a mesh and DVGeo
+object must be present for <code class="docutils literal notranslate"><span class="pre">xDvDeriv=True</span></code> flag. Note that more
+than one of the specified return flags may be spcified. If
+more than one return is specified, the order of return is :
+<code class="docutils literal notranslate"><span class="pre">(wDeriv,</span> <span class="pre">xVDeriv,</span> <span class="pre">XsDeriv,</span> <span class="pre">xDvDeriv,</span> <span class="pre">dXdvDerivAero)</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>resBar</strong><span class="classifier">numpy array</span></dt><dd><p>Seed for the residuals (dwb in adflow)</p>
+</dd>
+<dt><strong>funcsBar</strong><span class="classifier">dict</span></dt><dd><p>Dictionary of functions with reverse seeds. Only nonzero seeds
+need to be provided. All other seeds will be taken as zero.</p>
+</dd>
+<dt><strong>fBar</strong><span class="classifier">numpy array</span></dt><dd><p>Seed for the forces (or tractions depending on the option value) to use
+in reverse mode.</p>
+</dd>
+<dt><strong>wDeriv</strong><span class="classifier">bool</span></dt><dd><p>Flag specifiying if the state (w) derivative (wb) should be returned</p>
+</dd>
+<dt><strong>xVDeriv</strong><span class="classifier">bool</span></dt><dd><p>Flag specifiying if the volume node (xV) derivative should be returned</p>
+</dd>
+<dt><strong>xSDeriv</strong><span class="classifier">bool</span></dt><dd><p>Flag specifiying if the surface node (xS) derivative should be returned.</p>
+</dd>
+<dt><strong>xDvDeriv</strong><span class="classifier">bool</span></dt><dd><p>Flag specifiying if the design variable (xDv) derviatives should
+be returned. This will include both geometric <em>and</em> aerodynamic derivatives</p>
+</dd>
+<dt><strong>xDvDerivAero</strong><span class="classifier">bool</span></dt><dd><p>Flag to return <em>just</em> the aerodynamic derivatives. If this is True and
+xDvDeriv is False,*just* the aerodynamic derivatives are returned.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><strong>wbar, xvbar, xsbar, xdvbar, xdvaerobar</strong><span class="classifier">array, array, array, dict, dict</span></dt><dd><p>One or more of these are returned depending on the <code class="docutils literal notranslate"><span class="pre">*Deriv</span></code> flags provided.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="adflow.pyADflow.ADFLOW.computeJacobianVectorProductBwdFast">
+<span class="sig-name descname"><span class="pre">computeJacobianVectorProductBwdFast</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">resBar</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/adflow/pyADflow.html#ADFLOW.computeJacobianVectorProductBwdFast"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#adflow.pyADflow.ADFLOW.computeJacobianVectorProductBwdFast" title="Link to this definition"></a></dt>
+<dd><p>This fast routine computes only the derivatives of the residuals with respect to the states.
+This is the operator used for the matrix-free solution of the adjoint system.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>resBar</strong><span class="classifier">numpy array</span></dt><dd><p>Seed for the residuals (dwb in adflow)</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>wbar: array</dt><dd><p>state derivative seeds</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="adflow.pyADflow.ADFLOW.computeJacobianVectorProductFwd">
+<span class="sig-name descname"><span class="pre">computeJacobianVectorProductFwd</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">xDvDot</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">xSDot</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">xVDot</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">wDot</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">residualDeriv</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">funcDeriv</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fDeriv</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">groupName</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mode</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'AD'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">h</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">evalFuncs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/adflow/pyADflow.html#ADFLOW.computeJacobianVectorProductFwd"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#adflow.pyADflow.ADFLOW.computeJacobianVectorProductFwd" title="Link to this definition"></a></dt>
+<dd><p>This the main python gateway for producing forward mode jacobian
+vector products. It is not generally called by the user by
+rather internally or from another solver. A DVGeo object and a
+mesh object must both be set for this routine.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>xDvDot</strong><span class="classifier">dict</span></dt><dd><p>Perturbation on the geometric design variables defined in DVGeo.</p>
+</dd>
+<dt><strong>xSDot</strong><span class="classifier">numpy array</span></dt><dd><p>Perturbation on the surface</p>
+</dd>
+<dt><strong>xVDot</strong><span class="classifier">numpy array</span></dt><dd><p>Perturbation on the volume</p>
+</dd>
+<dt><strong>wDot</strong><span class="classifier">numpy array</span></dt><dd><p>Perturbation the state variables</p>
+</dd>
+<dt><strong>residualDeriv</strong><span class="classifier">bool</span></dt><dd><p>Flag specifiying if the residualDerivative (dwDot) should be returned</p>
+</dd>
+<dt><strong>funcDeriv</strong><span class="classifier">bool</span></dt><dd><p>Flag specifiying if the derviative of the cost functions
+(as defined in the current aeroproblem) should be returned.</p>
+</dd>
+<dt><strong>fderiv</strong><span class="classifier">bool</span></dt><dd><p>Flag specifiying if the derviative of the surface forces (tractions)
+should be returned</p>
+</dd>
+<dt><strong>groupName</strong><span class="classifier">str</span></dt><dd><p>Optional group name to use for evaluating functions. Defaults to all
+surfaces.</p>
+</dd>
+<dt><strong>mode</strong><span class="classifier">str [“AD”, “FD”, or “CS”]</span></dt><dd><p>Specifies how the jacobian vector products will be computed.</p>
+</dd>
+<dt><strong>h</strong><span class="classifier">float</span></dt><dd><p>Step sized used when the mode is “FD” or “CS</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><strong>dwdot, funcsdot, fDot</strong><span class="classifier">array, dict, array</span></dt><dd><p>One or more of the these are return depending on the <code class="docutils literal notranslate"><span class="pre">*Deriv</span></code> flags</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="adflow.pyADflow.ADFLOW.computeStabilityParameters">
+<span class="sig-name descname"><span class="pre">computeStabilityParameters</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/adflow/pyADflow.html#ADFLOW.computeStabilityParameters"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#adflow.pyADflow.ADFLOW.computeStabilityParameters" title="Link to this definition"></a></dt>
+<dd><p>Run the stability derivative driver to compute the stability parameters
+from the time spectral solution</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="adflow.pyADflow.ADFLOW.evalFunctions">
+<span class="sig-name descname"><span class="pre">evalFunctions</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">aeroProblem</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">funcs</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">evalFuncs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ignoreMissing</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/adflow/pyADflow.html#ADFLOW.evalFunctions"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#adflow.pyADflow.ADFLOW.evalFunctions" title="Link to this definition"></a></dt>
+<dd><p>Evaluate the desired functions given in iterable object,
+‘evalFuncs’ and add them to the dictionary ‘funcs’. The keys
+in the funcs dictionary will be have an <code class="docutils literal notranslate"><span class="pre">&lt;ap.name&gt;_</span></code> prepended to
+them.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl>
+<dt><strong>aeroProblem</strong><span class="classifier"><a class="reference external" href="https://mdolab-baseclasses.readthedocs-hosted.com/en/latest/pyAero_problem.html#baseclasses.AeroProblem" title="(in baseClasses)"><code class="xref py py-class docutils literal notranslate"><span class="pre">AeroProblem</span></code></a></span></dt><dd><p>The aerodynamic problem to to get the solution for</p>
+</dd>
+<dt><strong>funcs</strong><span class="classifier">dict</span></dt><dd><p>Dictionary into which the functions are saved.</p>
+</dd>
+<dt><strong>evalFuncs</strong><span class="classifier">iterable object containing strings</span></dt><dd><p>If not None, use these functions to evaluate.</p>
+</dd>
+<dt><strong>ignoreMissing</strong><span class="classifier">bool</span></dt><dd><p>Flag to suppress checking for a valid function. Please use
+this option with caution.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">funcs</span> <span class="o">=</span> <span class="p">{}</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">CFDsolver</span><span class="p">(</span><span class="n">ap</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">CFDsolver</span><span class="o">.</span><span class="n">evalFunctions</span><span class="p">(</span><span class="n">ap1</span><span class="p">,</span> <span class="n">funcs</span><span class="p">,</span> <span class="p">[</span><span class="s2">&quot;cl&quot;</span><span class="p">,</span> <span class="s2">&quot;cd&quot;</span><span class="p">])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">funcs</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="c1"># Result will look like (if aeroProblem, ap1, has name of &#39;wing&#39;):</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="c1"># {&#39;wing_cl&#39;:0.501, &#39;wing_cd&#39;:0.02750}</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="adflow.pyADflow.ADFLOW.evalFunctionsSens">
+<span class="sig-name descname"><span class="pre">evalFunctionsSens</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">aeroProblem</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">funcsSens</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">evalFuncs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/adflow/pyADflow.html#ADFLOW.evalFunctionsSens"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#adflow.pyADflow.ADFLOW.evalFunctionsSens" title="Link to this definition"></a></dt>
+<dd><p>Evaluate the sensitivity of the desired functions given in
+iterable object, ‘evalFuncs’ and add them to the dictionary
+‘funcSens’. The keys in the ‘funcsSens’ dictionary will be have an
+<code class="docutils literal notranslate"><span class="pre">&lt;ap.name&gt;_</span></code> prepended to them.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>funcSens</strong><span class="classifier">dict</span></dt><dd><p>Dictionary into which the function derivatives are saved.</p>
+</dd>
+<dt><strong>evalFuncs</strong><span class="classifier">iterable object containing strings</span></dt><dd><p>The additional functions the user wants returned that are
+not already defined in the aeroProblem</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">funcSens</span> <span class="o">=</span> <span class="p">{}</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">CFDsolver</span><span class="o">.</span><span class="n">evalFunctionsSens</span><span class="p">(</span><span class="n">ap1</span><span class="p">,</span> <span class="n">funcSens</span><span class="p">,</span> <span class="p">[</span><span class="s2">&quot;cl&quot;</span><span class="p">,</span> <span class="s2">&quot;cd&quot;</span><span class="p">])</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="adflow.pyADflow.ADFLOW.getAdjoint">
+<span class="sig-name descname"><span class="pre">getAdjoint</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">objective</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/adflow/pyADflow.html#ADFLOW.getAdjoint"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#adflow.pyADflow.ADFLOW.getAdjoint" title="Link to this definition"></a></dt>
+<dd><p>Return the adjoint values for objective if they
+exist. Otherwise just return zeros</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="adflow.pyADflow.ADFLOW.getAdjointResNorms">
+<span class="sig-name descname"><span class="pre">getAdjointResNorms</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/adflow/pyADflow.html#ADFLOW.getAdjointResNorms"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#adflow.pyADflow.ADFLOW.getAdjointResNorms" title="Link to this definition"></a></dt>
+<dd><p>Return the following adjoint residual norms:
+initRes Norm: Norm the adjoint RHS
+startRes Norm: Norm at the start of adjoint call (with possible non-zero restart)
+finalCFD Norm: Norm at the end of adjoint solve</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="adflow.pyADflow.ADFLOW.getAdjointStateSize">
+<span class="sig-name descname"><span class="pre">getAdjointStateSize</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/adflow/pyADflow.html#ADFLOW.getAdjointStateSize"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#adflow.pyADflow.ADFLOW.getAdjointStateSize" title="Link to this definition"></a></dt>
+<dd><p>Return the number of ADJOINT degrees of freedom (states)
+that are on this processor. The reason this is different from
+getStateSize() is that if frozenTurbulence is used for RANS,
+the nonlinear system has 5+neq turb states per cell, while the
+adjoint still has 5.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="adflow.pyADflow.ADFLOW.getConvergenceHistory">
+<span class="sig-name descname"><span class="pre">getConvergenceHistory</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">workUnitTime</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/adflow/pyADflow.html#ADFLOW.getConvergenceHistory"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#adflow.pyADflow.ADFLOW.getConvergenceHistory" title="Link to this definition"></a></dt>
+<dd><p>Retrieve the convergence history from the fortran level.</p>
+<p>This information is printed to the terminal during a run.
+It is iterTot, IterType, CFL, Step, Linear Res, and CPU time (if added as a monitor variable)
+and the data for each monitor variable.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>workUnitTime</strong><span class="classifier">float</span></dt><dd><p>The scaling factor specific to the processor.
+If provided and CPU time is a monitor variable (<cite>showcpu</cite> is true), the work units
+(a processor independent time unit) ~will be added to the returned dict too.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><strong>convergeDict</strong><span class="classifier">dict</span></dt><dd><p>A dictionary of arrays and lists. The keys are the data types.
+The indices of the arrays are the major iteration numbers.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">CFDsolver</span><span class="p">(</span><span class="n">ap</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">CFDsolver</span><span class="o">.</span><span class="n">evalFunctions</span><span class="p">(</span><span class="n">ap1</span><span class="p">,</span> <span class="n">funcs</span><span class="p">,</span> <span class="p">[</span><span class="s2">&quot;cl&quot;</span><span class="p">,</span> <span class="s2">&quot;cd&quot;</span><span class="p">])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">hist</span> <span class="o">=</span> <span class="n">CFDSolver</span><span class="o">.</span><span class="n">getConvergenceHistory</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">if</span> <span class="n">MPI</span><span class="o">.</span><span class="n">COMM_WORLD</span><span class="o">.</span><span class="n">rank</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+<span class="gp">&gt;&gt;&gt; </span>    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">output_dir</span><span class="p">,</span> <span class="s2">&quot;convergence_history.pkl&quot;</span><span class="p">),</span> <span class="s2">&quot;wb&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+<span class="gp">&gt;&gt;&gt; </span>        <span class="n">pickle</span><span class="o">.</span><span class="n">dump</span><span class="p">(</span><span class="n">hist</span><span class="p">,</span> <span class="n">f</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="adflow.pyADflow.ADFLOW.getForces">
+<span class="sig-name descname"><span class="pre">getForces</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">groupName</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">TS</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/adflow/pyADflow.html#ADFLOW.getForces"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#adflow.pyADflow.ADFLOW.getForces" title="Link to this definition"></a></dt>
+<dd><p>Return the forces on this processor on the families defined by groupName.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>groupName</strong><span class="classifier">str</span></dt><dd><p>Group identifier to get only forces cooresponding to the
+desired group. The group must be a family or a user-supplied
+group of families. The default is None which corresponds to
+all wall-type surfaces.</p>
+</dd>
+<dt><strong>TS</strong><span class="classifier">int</span></dt><dd><p>Spectral instance for which to get the forces</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><strong>forces</strong><span class="classifier">array (N,3)</span></dt><dd><p>Forces (or tractions depending on that forceAsTractions
+options) on this processor. Note that N may be 0, and an
+empty array of shape (0, 3) can be returned.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="adflow.pyADflow.ADFLOW.getHeatFluxes">
+<span class="sig-name descname"><span class="pre">getHeatFluxes</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">groupName</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">TS</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/adflow/pyADflow.html#ADFLOW.getHeatFluxes"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#adflow.pyADflow.ADFLOW.getHeatFluxes" title="Link to this definition"></a></dt>
+<dd><p>Return the heat fluxes for isothermal walls on the families
+defined by group name on this processor.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>groupName</strong><span class="classifier">str</span></dt><dd><p>Group identifier to get only heat fluxes cooresponding to
+the desired group. The group must be a family or a
+user-supplied group of families. The default is None which
+corresponds to all wall-type surfaces.</p>
+</dd>
+<dt><strong>TS</strong><span class="classifier">int</span></dt><dd><p>Spectral instance for which to get the fluxes.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><strong>heatFluxes</strong><span class="classifier">array (N)</span></dt><dd><p>HeatFluxes on this processor. Note that N may be 0, and an
+empty array of shape (0) can be returned.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="adflow.pyADflow.ADFLOW.getNCells">
+<span class="sig-name descname"><span class="pre">getNCells</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/adflow/pyADflow.html#ADFLOW.getNCells"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#adflow.pyADflow.ADFLOW.getNCells" title="Link to this definition"></a></dt>
+<dd><p>Return the total number of cells in the mesh</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="adflow.pyADflow.ADFLOW.getPointSetName">
+<span class="sig-name descname"><span class="pre">getPointSetName</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">apName</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/adflow/pyADflow.html#ADFLOW.getPointSetName"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#adflow.pyADflow.ADFLOW.getPointSetName" title="Link to this definition"></a></dt>
+<dd><p>Take the apName and return the mangled point set name.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="adflow.pyADflow.ADFLOW.getResNorms">
+<span class="sig-name descname"><span class="pre">getResNorms</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/adflow/pyADflow.html#ADFLOW.getResNorms"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#adflow.pyADflow.ADFLOW.getResNorms" title="Link to this definition"></a></dt>
+<dd><p>Return the initial, starting and final Res Norms. Typically
+used by an external solver.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="adflow.pyADflow.ADFLOW.getResidual">
+<span class="sig-name descname"><span class="pre">getResidual</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">aeroProblem</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">res</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">releaseAdjointMemory</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/adflow/pyADflow.html#ADFLOW.getResidual"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#adflow.pyADflow.ADFLOW.getResidual" title="Link to this definition"></a></dt>
+<dd><p>Return the residual on this processor. Used in aerostructural
+analysis</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="adflow.pyADflow.ADFLOW.getSolution">
+<span class="sig-name descname"><span class="pre">getSolution</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">groupName</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/adflow/pyADflow.html#ADFLOW.getSolution"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#adflow.pyADflow.ADFLOW.getSolution" title="Link to this definition"></a></dt>
+<dd><p>Retrieve the basic solution variables from the solver. This will
+return all variables defined in basicCostFunctions for the
+specified group. This is a lower level function than
+evalFunctions() which should be used for optimization.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>groupName</strong><span class="classifier">str</span></dt><dd><p>The family group on which to evaluate the functions.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="adflow.pyADflow.ADFLOW.getSolverMeshIndices">
+<span class="sig-name descname"><span class="pre">getSolverMeshIndices</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/adflow/pyADflow.html#ADFLOW.getSolverMeshIndices"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#adflow.pyADflow.ADFLOW.getSolverMeshIndices" title="Link to this definition"></a></dt>
+<dd><p>Get the list of indices to pass to the mesh object for the
+volume mesh mapping</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="adflow.pyADflow.ADFLOW.getSpatialPerturbation">
+<span class="sig-name descname"><span class="pre">getSpatialPerturbation</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">seed</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">314</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/adflow/pyADflow.html#ADFLOW.getSpatialPerturbation"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#adflow.pyADflow.ADFLOW.getSpatialPerturbation" title="Link to this definition"></a></dt>
+<dd><p>This is is a debugging routine only. It is used only in regression
+tests when it is necessary to compute a consistent random
+spatial vector seed that is independent of per-processor block
+distribution.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>seed</strong><span class="classifier">integer</span></dt><dd><p>Seed to use for random number. Only significant on root processor</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="adflow.pyADflow.ADFLOW.getSpatialSize">
+<span class="sig-name descname"><span class="pre">getSpatialSize</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/adflow/pyADflow.html#ADFLOW.getSpatialSize"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#adflow.pyADflow.ADFLOW.getSpatialSize" title="Link to this definition"></a></dt>
+<dd><p>Return the number of degrees of spatial degrees of freedom
+on this processor. This is (number of nodes)*(number of
+spectral instances)*3</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="adflow.pyADflow.ADFLOW.getStatePerturbation">
+<span class="sig-name descname"><span class="pre">getStatePerturbation</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">seed</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">314</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/adflow/pyADflow.html#ADFLOW.getStatePerturbation"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#adflow.pyADflow.ADFLOW.getStatePerturbation" title="Link to this definition"></a></dt>
+<dd><p>This is is a debugging routine only. It is used only in regression
+tests when it is necessary to compute a consistent random
+state vector seed that is independent of per-processor block
+distribution. This routine is <em>not</em> memory scalable as a
+complete state vector is generated on each process.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>seed</strong><span class="classifier">integer</span></dt><dd><p>Seed to use for random number. Only significant on root processor</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="adflow.pyADflow.ADFLOW.getStateSize">
+<span class="sig-name descname"><span class="pre">getStateSize</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/adflow/pyADflow.html#ADFLOW.getStateSize"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#adflow.pyADflow.ADFLOW.getStateSize" title="Link to this definition"></a></dt>
+<dd><p>Return the number of degrees of freedom (states) that are on this
+processor. This is (number of states)*(number of
+cells)*(number of spectral instances)</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="adflow.pyADflow.ADFLOW.getStates">
+<span class="sig-name descname"><span class="pre">getStates</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/adflow/pyADflow.html#ADFLOW.getStates"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#adflow.pyADflow.ADFLOW.getStates" title="Link to this definition"></a></dt>
+<dd><p>Return the states on this processor. Used in aerostructural
+analysis</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="adflow.pyADflow.ADFLOW.getSurfaceConnectivity">
+<span class="sig-name descname"><span class="pre">getSurfaceConnectivity</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">groupName</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">includeZipper</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">includeCGNS</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/adflow/pyADflow.html#ADFLOW.getSurfaceConnectivity"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#adflow.pyADflow.ADFLOW.getSurfaceConnectivity" title="Link to this definition"></a></dt>
+<dd><p>Return the connectivity dinates at which the forces (or tractions) are
+defined. This is the complement of getForces() which returns
+the forces at the locations returned in this routine.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>groupName</strong><span class="classifier">str</span></dt><dd><p>Group identifier to get only forces cooresponding to the
+desired group. The group must be a family or a user-supplied
+group of families. The default is None which corresponds to
+all wall-type surfaces.</p>
+</dd>
+<dt><strong>includeCGNS</strong><span class="classifier">bool</span></dt><dd><p>Whether or not this function should return the indices of the CGNS blocks
+that each face patch belongs to. Zipper mesh patches will have cgnsBlockID = -1.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="adflow.pyADflow.ADFLOW.getSurfacePerturbation">
+<span class="sig-name descname"><span class="pre">getSurfacePerturbation</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">seed</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">314</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/adflow/pyADflow.html#ADFLOW.getSurfacePerturbation"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#adflow.pyADflow.ADFLOW.getSurfacePerturbation" title="Link to this definition"></a></dt>
+<dd><p>This is is a debugging routine only. It is used only in regression
+tests when it is necessary to compute a consistent random
+surface perturbation seed that is independent of per-processor
+block distribution.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>seed</strong><span class="classifier">integer</span></dt><dd><p>Seed to use for random number. Only significant on root processor</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="adflow.pyADflow.ADFLOW.getSurfacePoints">
+<span class="sig-name descname"><span class="pre">getSurfacePoints</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">groupName</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">includeZipper</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">TS</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/adflow/pyADflow.html#ADFLOW.getSurfacePoints"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#adflow.pyADflow.ADFLOW.getSurfacePoints" title="Link to this definition"></a></dt>
+<dd><p>Return the coordinates for the surfaces defined by groupName.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>groupName</strong><span class="classifier">str</span></dt><dd><p>Group identifier to get only coordinates cooresponding to
+the desired group. The group must be a family or a
+user-supplied group of families. The default is None which
+corresponds to all wall-type surfaces.</p>
+</dd>
+<dt><strong>TS</strong><span class="classifier">int</span></dt><dd><p>The time spectral instance to use for the forces.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="adflow.pyADflow.ADFLOW.getUniqueSpatialPerturbationNorm">
+<span class="sig-name descname"><span class="pre">getUniqueSpatialPerturbationNorm</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dXv</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/adflow/pyADflow.html#ADFLOW.getUniqueSpatialPerturbationNorm"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#adflow.pyADflow.ADFLOW.getUniqueSpatialPerturbationNorm" title="Link to this definition"></a></dt>
+<dd><p>This is is a debugging routine only. It is used only in regression
+tests when it is necessary to compute the norm of a spatial
+perturbuation on meshes that are split. This will unique-ify
+the nodes and accumulate onto the unique nodes thus giving the
+same norm independent of the block splits. Again, this routine
+is not memory scalable and should only be used for debugging
+purposes.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>dXv</strong><span class="classifier">numpy vector</span></dt><dd><p>Spatial perturbation of size getSpatialSize()</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="adflow.pyADflow.ADFLOW.globalAdjointPreCon">
+<span class="sig-name descname"><span class="pre">globalAdjointPreCon</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">inVec</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">outVec</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/adflow/pyADflow.html#ADFLOW.globalAdjointPreCon"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#adflow.pyADflow.ADFLOW.globalAdjointPreCon" title="Link to this definition"></a></dt>
+<dd><p>This function is ONLY used as a preconditioner to the
+global Aero-Structural ADJOINT system. This computes outVec =
+M^(-1)*inVec where M^(-1) is the approximate inverse
+application of the preconditing matrix.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>inVec</strong><span class="classifier">array</span></dt><dd><p>inVec must be size self.getAdjointStateSize()</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><strong>outVec</strong><span class="classifier">array</span></dt><dd><p>Preconditioned vector</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="adflow.pyADflow.ADFLOW.globalNKPreCon">
+<span class="sig-name descname"><span class="pre">globalNKPreCon</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">inVec</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">outVec</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/adflow/pyADflow.html#ADFLOW.globalNKPreCon"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#adflow.pyADflow.ADFLOW.globalNKPreCon" title="Link to this definition"></a></dt>
+<dd><p>This function is ONLY used as a preconditioner to the
+global Aero-Structural system. This computes outVec =
+M^(-1)*inVec where M^(-1) is the approximate inverse
+application of the preconditing matrix.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>inVec</strong><span class="classifier">array</span></dt><dd><p>inVec must be size self.getStateSize()</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><strong>outVec</strong><span class="classifier">array</span></dt><dd><p>Preconditioned vector</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="adflow.pyADflow.ADFLOW.mapVector">
+<span class="sig-name descname"><span class="pre">mapVector</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vec1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">groupName1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">groupName2</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">vec2</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">includeZipper</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/adflow/pyADflow.html#ADFLOW.mapVector"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#adflow.pyADflow.ADFLOW.mapVector" title="Link to this definition"></a></dt>
+<dd><p>This is the main workhorse routine of everything that deals with
+families in ADflow. The purpose of this routine is to convert a
+vector ‘vec1’ (of size Nx3) that was evaluated with
+‘groupName1’ and expand or contract it (and adjust the
+ordering) to produce ‘vec2’ evaluated on groupName2.</p>
+<p>A little ascii art might help. Consider the following “mesh”
+. Family ‘fam1’ has 9 points, ‘fam2’ has 10 pts and ‘fam3’ has
+5 points.  Consider that we have also also added two
+additional groups: ‘f12’ containing ‘fam1’ and ‘fam2’ and a
+group ‘f23’ that contains families ‘fam2’ and ‘fam3’. The vector
+we want to map is ‘vec1’. It is length 9+10. All the ‘x’s are
+significant values.</p>
+<p>The call: mapVector(vec1, ‘f12’, ‘f23’)</p>
+<p>will produce the “returned vec” array, containing the
+significant values from ‘fam2’, where the two groups overlap,
+and the new values from ‘fam3’ set to zero. The values from
+fam1 are lost. The returned vec has size 15.</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>    <span class="n">fam1</span>     <span class="n">fam2</span>      <span class="n">fam3</span>
+<span class="o">|---------+----------+------|</span>
+
+<span class="o">|</span><span class="n">xxxxxxxxx</span> <span class="n">xxxxxxxxxx</span><span class="o">|</span>        <span class="o">&lt;-</span> <span class="n">vec1</span>
+          <span class="o">|</span><span class="n">xxxxxxxxxx</span> <span class="mi">000000</span><span class="o">|</span> <span class="o">&lt;-</span> <span class="n">returned</span> <span class="n">vec</span> <span class="p">(</span><span class="n">vec2</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>It is also possible to pass in vec2 into this routine. For
+that case, the existing values in the array will not be
+kept. In the previous examples, the values corresponding to
+fam3 will retain their original values.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>vec1</strong><span class="classifier">Numpy array</span></dt><dd><p>Array of size Nx3 that will be mapped to a different family set.</p>
+</dd>
+<dt><strong>groupName1</strong><span class="classifier">str</span></dt><dd><p>The family group where the vector vec1 is currently defined</p>
+</dd>
+<dt><strong>groupName2</strong><span class="classifier">str</span></dt><dd><p>The family group where we want to the vector to mapped into</p>
+</dd>
+<dt><strong>vec2</strong><span class="classifier">Numpy array or None</span></dt><dd><p>Array containing existing values in the output vector we want to keep.
+If this vector is not given, the values will be filled with zeros.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><strong>vec2</strong><span class="classifier">Numpy array</span></dt><dd><p>The input vector maped to the families defined in groupName2.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="adflow.pyADflow.ADFLOW.propagateUncertainty">
+<span class="sig-name descname"><span class="pre">propagateUncertainty</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">aeroProblem</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">evalFuncs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">UQDict</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/adflow/pyADflow.html#ADFLOW.propagateUncertainty"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#adflow.pyADflow.ADFLOW.propagateUncertainty" title="Link to this definition"></a></dt>
+<dd><p>Use the first order second moment method to predict output uncertainties for the current solution.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl>
+<dt><strong>aeroProblem</strong><span class="classifier"><a class="reference external" href="https://mdolab-baseclasses.readthedocs-hosted.com/en/latest/pyAero_problem.html#baseclasses.AeroProblem" title="(in baseClasses)"><code class="xref py py-class docutils literal notranslate"><span class="pre">AeroProblem</span></code></a></span></dt><dd><p>The aerodynamic problem to solve</p>
+</dd>
+<dt><strong>evalFuncs</strong><span class="classifier">iterable object containing strings</span></dt><dd><p>The functions the user wants the uncertainty of</p>
+</dd>
+<dt><strong>UQDict</strong><span class="classifier">dict</span></dt><dd><p>Dictionary containing the mean and std dev. of the input parameters that are providing the uncertain input.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="adflow.pyADflow.ADFLOW.releaseAdjointMemory">
+<span class="sig-name descname"><span class="pre">releaseAdjointMemory</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/adflow/pyADflow.html#ADFLOW.releaseAdjointMemory"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#adflow.pyADflow.ADFLOW.releaseAdjointMemory" title="Link to this definition"></a></dt>
+<dd><p>Release the PETSc Memory that have been allocated</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="adflow.pyADflow.ADFLOW.resetANKCFL">
+<span class="sig-name descname"><span class="pre">resetANKCFL</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">aeroProblem</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/adflow/pyADflow.html#ADFLOW.resetANKCFL"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#adflow.pyADflow.ADFLOW.resetANKCFL" title="Link to this definition"></a></dt>
+<dd><p>Resets the ANK CFL of the aeroProblem to the value set by “ANKCFL0” option.
+During the first ANK iteration that follows, this will be overwritten
+by the ANK solver itself with the CFL Min logic based on relative
+convergence. This is useful if keeping a really high ANK CFL is not desired.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl>
+<dt><strong>aeroProblem</strong><span class="classifier"><a class="reference external" href="https://mdolab-baseclasses.readthedocs-hosted.com/en/latest/pyAero_problem.html#baseclasses.AeroProblem" title="(in baseClasses)"><code class="xref py py-class docutils literal notranslate"><span class="pre">AeroProblem</span></code></a></span></dt><dd><p>The aeroproblem whose ANK CFL will be reset.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="adflow.pyADflow.ADFLOW.resetAdjoint">
+<span class="sig-name descname"><span class="pre">resetAdjoint</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">obj</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/adflow/pyADflow.html#ADFLOW.resetAdjoint"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#adflow.pyADflow.ADFLOW.resetAdjoint" title="Link to this definition"></a></dt>
+<dd><p>Reset an adjoint ‘obj’ that is stored in the current
+aeroProblem. If the adjoint does not yet exist, nothing is done</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>obj</strong><span class="classifier">str</span></dt><dd><p>String identifing the objective.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="adflow.pyADflow.ADFLOW.resetFlow">
+<span class="sig-name descname"><span class="pre">resetFlow</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">aeroProblem</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">releaseAdjointMemory</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/adflow/pyADflow.html#ADFLOW.resetFlow"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#adflow.pyADflow.ADFLOW.resetFlow" title="Link to this definition"></a></dt>
+<dd><p>Reset the flow after a failure or for a complex step
+derivative operation.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl>
+<dt><strong>aeroProblem</strong><span class="classifier"><a class="reference external" href="https://mdolab-baseclasses.readthedocs-hosted.com/en/latest/pyAero_problem.html#baseclasses.AeroProblem" title="(in baseClasses)"><code class="xref py py-class docutils literal notranslate"><span class="pre">AeroProblem</span></code></a></span></dt><dd><p>The aeroproblem with the flow information we would like
+to reset the flow to.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="adflow.pyADflow.ADFLOW.rootSetOption">
+<span class="sig-name descname"><span class="pre">rootSetOption</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">value</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">reset</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/adflow/pyADflow.html#ADFLOW.rootSetOption"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#adflow.pyADflow.ADFLOW.rootSetOption" title="Link to this definition"></a></dt>
+<dd><p>Set ADflow options from the root proc.
+The option will be broadcast to all procs when __call__ is invoked.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>name</strong><span class="classifier">str</span></dt><dd><p>The name of the option</p>
+</dd>
+<dt><strong>value</strong><span class="classifier">Any</span></dt><dd><p>The value of the option</p>
+</dd>
+<dt><strong>reset</strong><span class="classifier">Bool</span></dt><dd><p>If True, we reset all previously-set rootChangedOptions.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<dl class="simple">
+<dt><a class="reference internal" href="#adflow.pyADflow.ADFLOW.setOption" title="adflow.pyADflow.ADFLOW.setOption"><code class="xref py py-func docutils literal notranslate"><span class="pre">setOption()</span></code></a></dt><dd></dd>
+</dl>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="adflow.pyADflow.ADFLOW.saveAdjointMatrix">
+<span class="sig-name descname"><span class="pre">saveAdjointMatrix</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">baseFileName</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/adflow/pyADflow.html#ADFLOW.saveAdjointMatrix"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#adflow.pyADflow.ADFLOW.saveAdjointMatrix" title="Link to this definition"></a></dt>
+<dd><p>Save the adjoint matrix to a binary petsc file for
+possible future external testing</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>basefileName</strong><span class="classifier">str</span></dt><dd><p>Filename to use. The Adjoint matrix, PC matrix(if it exists)
+and RHS  will be written</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="adflow.pyADflow.ADFLOW.setAdjoint">
+<span class="sig-name descname"><span class="pre">setAdjoint</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">adjoint</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">objective</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/adflow/pyADflow.html#ADFLOW.setAdjoint"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#adflow.pyADflow.ADFLOW.setAdjoint" title="Link to this definition"></a></dt>
+<dd><p>Sets the adjoint vector externally. Used in coupled solver</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="adflow.pyADflow.ADFLOW.setAeroProblem">
+<span class="sig-name descname"><span class="pre">setAeroProblem</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">aeroProblem</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">releaseAdjointMemory</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/adflow/pyADflow.html#ADFLOW.setAeroProblem"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#adflow.pyADflow.ADFLOW.setAeroProblem" title="Link to this definition"></a></dt>
+<dd><p>Set the supplied aeroProblem to be used in ADflow.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl>
+<dt><strong>aeroProblem</strong><span class="classifier"><a class="reference external" href="https://mdolab-baseclasses.readthedocs-hosted.com/en/latest/pyAero_problem.html#baseclasses.AeroProblem" title="(in baseClasses)"><code class="xref py py-class docutils literal notranslate"><span class="pre">AeroProblem</span></code></a></span></dt><dd><p>The supplied aeroproblem to be set.</p>
+</dd>
+<dt><strong>releaseAdjointMemory</strong><span class="classifier">bool, optional</span></dt><dd><p>Flag to release the adjoint memory when setting a new aeroproblem, by default True</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="adflow.pyADflow.ADFLOW.setDisplacements">
+<span class="sig-name descname"><span class="pre">setDisplacements</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">aeroProblem</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dispFile</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/adflow/pyADflow.html#ADFLOW.setDisplacements"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#adflow.pyADflow.ADFLOW.setDisplacements" title="Link to this definition"></a></dt>
+<dd><p>This function allows the user to perform aerodynamic
+analysis/optimization while using a fixed set of displacements
+computed from a previous structural analysis. Essentially this
+allows the jig shape to designed, but performing analysis on
+the flying shape.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl>
+<dt><strong>aeroProblem</strong><span class="classifier"><a class="reference external" href="https://mdolab-baseclasses.readthedocs-hosted.com/en/latest/pyAero_problem.html#baseclasses.AeroProblem" title="(in baseClasses)"><code class="xref py py-class docutils literal notranslate"><span class="pre">AeroProblem</span></code></a></span></dt><dd><p>The AP object that the displacements should be applied to.</p>
+</dd>
+<dt><strong>dispFile</strong><span class="classifier">str</span></dt><dd><p>The file contaning the displacements. This file should have
+been obtained from TACS</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>The fixed set of displacements do not affect the sensitivities,
+since they are fixed and not affected by any DVs.</p>
+<p>Also, in the case where the current surface mesh was not used
+to generate the displacements file, a nearest neighbor search
+is used to apply the displacements.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="adflow.pyADflow.ADFLOW.setMesh">
+<span class="sig-name descname"><span class="pre">setMesh</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mesh</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/adflow/pyADflow.html#ADFLOW.setMesh"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#adflow.pyADflow.ADFLOW.setMesh" title="Link to this definition"></a></dt>
+<dd><p>Set the mesh object to the aero_solver to do geometric deformations</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>mesh</strong><span class="classifier">MBMesh or USMesh object</span></dt><dd><p>The mesh object for doing the warping</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="adflow.pyADflow.ADFLOW.setOption">
+<span class="sig-name descname"><span class="pre">setOption</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">value</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/adflow/pyADflow.html#ADFLOW.setOption"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#adflow.pyADflow.ADFLOW.setOption" title="Link to this definition"></a></dt>
+<dd><p>Set Solver Option Value</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="adflow.pyADflow.ADFLOW.setResNorms">
+<span class="sig-name descname"><span class="pre">setResNorms</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">initNorm</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">startNorm</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">finalNorm</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/adflow/pyADflow.html#ADFLOW.setResNorms"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#adflow.pyADflow.ADFLOW.setResNorms" title="Link to this definition"></a></dt>
+<dd><p>Set one of these norms if not None. Typlically used by an
+external solver</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="adflow.pyADflow.ADFLOW.setRotationRate">
+<span class="sig-name descname"><span class="pre">setRotationRate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">rotCenter</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rotRate</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cgnsBlocks</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/adflow/pyADflow.html#ADFLOW.setRotationRate"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#adflow.pyADflow.ADFLOW.setRotationRate" title="Link to this definition"></a></dt>
+<dd><p>Set the rotational rate for the grid:</p>
+<p>rotCenter: 3-vectorThe center of rotation for steady motion
+rotRate: 3-vector or aeroProblem: If it is a 3-vector, take
+the rotations to about x-y-z, if it is an aeroProblem with
+p,q,r, defined, use that to compute rotations.  cgnsBlocks:
+The list of blocks to set. NOTE: This must be in 1-based ordering!</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="adflow.pyADflow.ADFLOW.setStates">
+<span class="sig-name descname"><span class="pre">setStates</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">states</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/adflow/pyADflow.html#ADFLOW.setStates"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#adflow.pyADflow.ADFLOW.setStates" title="Link to this definition"></a></dt>
+<dd><p>Set the states on this processor. Used in aerostructural analysis
+and for switching aeroproblems</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="adflow.pyADflow.ADFLOW.setSurfaceCoordinates">
+<span class="sig-name descname"><span class="pre">setSurfaceCoordinates</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">coordinates</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">groupName</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/adflow/pyADflow.html#ADFLOW.setSurfaceCoordinates"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#adflow.pyADflow.ADFLOW.setSurfaceCoordinates" title="Link to this definition"></a></dt>
+<dd><p>Set the updated surface coordinates for a particular group.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>coordinates</strong><span class="classifier">numpy array</span></dt><dd><p>Numpy array of size Nx3, where N is the number of coordinates on this processor.
+This array must have the same shape as the array obtained with getSurfaceCoordinates()</p>
+</dd>
+<dt><strong>groupName</strong><span class="classifier">str</span></dt><dd><p>Name of family or group of families for which to return coordinates for.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="adflow.pyADflow.ADFLOW.setTargetCp">
+<span class="sig-name descname"><span class="pre">setTargetCp</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">CpTargets</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">groupName</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">TS</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/adflow/pyADflow.html#ADFLOW.setTargetCp"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#adflow.pyADflow.ADFLOW.setTargetCp" title="Link to this definition"></a></dt>
+<dd><p>Set the CpTarget distribution for am inverse design problem.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>CpSurf</strong><span class="classifier">numpy array</span></dt><dd><p>Array of CP targets to set for the surface. This size must
+correpsond to the size of the surface obtained using the
+same groupName.</p>
+</dd>
+<dt><strong>groupName</strong><span class="classifier">str</span></dt><dd><p>Group identifier to set only CPtargets corresponding to
+the desired group. The group must be a family or a
+user-supplied group of families. The default is None which
+corresponds to all wall-type surfaces.</p>
+</dd>
+<dt><strong>TS</strong><span class="classifier">int</span></dt><dd><p>Time spectral instance to set.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="adflow.pyADflow.ADFLOW.setWallTemperature">
+<span class="sig-name descname"><span class="pre">setWallTemperature</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">temperature</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">groupName</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">TS</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/adflow/pyADflow.html#ADFLOW.setWallTemperature"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#adflow.pyADflow.ADFLOW.setWallTemperature" title="Link to this definition"></a></dt>
+<dd><p>Set the temperature of the isothermal walls.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>temperature</strong><span class="classifier">numpy array</span></dt><dd><p>Dimensional temperature to set for wall. This size must
+correpsond to the size of the heat flux obtained using the
+same groupName.</p>
+</dd>
+<dt><strong>groupName</strong><span class="classifier">str</span></dt><dd><p>Group identifier to set only temperatures corresponding to
+the desired group. The group must be a family or a
+user-supplied group of families. The default is None which
+corresponds to all wall-type surfaces.</p>
+</dd>
+<dt><strong>TS</strong><span class="classifier">int</span></dt><dd><p>Time spectral instance to set.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="adflow.pyADflow.ADFLOW.solveAdjointForRHS">
+<span class="sig-name descname"><span class="pre">solveAdjointForRHS</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">inVec</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">relTol</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/adflow/pyADflow.html#ADFLOW.solveAdjointForRHS"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#adflow.pyADflow.ADFLOW.solveAdjointForRHS" title="Link to this definition"></a></dt>
+<dd><p>Solve the adjoint system with an arbitary RHS vector.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>inVec</strong><span class="classifier">numpy array</span></dt><dd><p>Array of size w</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><strong>outVec</strong><span class="classifier">numpy array</span></dt><dd><p>Solution vector of size w</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="adflow.pyADflow.ADFLOW.solveCL">
+<span class="sig-name descname"><span class="pre">solveCL</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">aeroProblem</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">CLStar</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">alpha0</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">CLalphaGuess</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">delta</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.5</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tol</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.001</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">autoReset</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">maxIter</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">20</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">relaxCLa</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">relaxAlpha</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">L2ConvRel</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">stopOnStall</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">writeSolution</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">workUnitTime</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">updateCutoff</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1e-16</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/adflow/pyADflow.html#ADFLOW.solveCL"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#adflow.pyADflow.ADFLOW.solveCL" title="Link to this definition"></a></dt>
+<dd><p>This is a simple secant method search for solving for a
+fixed CL. This really should only be used to determine the
+starting alpha for a lift constraint in an optimization.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl>
+<dt><strong>aeroProblem</strong><span class="classifier"><a class="reference external" href="https://mdolab-baseclasses.readthedocs-hosted.com/en/latest/pyAero_problem.html#baseclasses.AeroProblem" title="(in baseClasses)"><code class="xref py py-class docutils literal notranslate"><span class="pre">AeroProblem</span></code></a></span></dt><dd><p>The aerodynamic problem to solve</p>
+</dd>
+<dt><strong>CLStar</strong><span class="classifier">float</span></dt><dd><p>The desired target CL</p>
+</dd>
+<dt><strong>alpha0</strong><span class="classifier">angle (deg)</span></dt><dd><p>Initial guess for secant search (deg). If None, use the
+value in the aeroProblem</p>
+</dd>
+<dt><strong>CLalphaGuess</strong><span class="classifier">float or None</span></dt><dd><p>The user can provide an estimate for the lift curve slope
+in order to accelerate convergence. If the user supply a
+value to this option, it will not use the delta value anymore
+to select the angle of attack of the second run. The value
+should be in 1/deg.</p>
+</dd>
+<dt><strong>delta</strong><span class="classifier">angle (deg)</span></dt><dd><p>Initial step direction for secant search</p>
+</dd>
+<dt><strong>tol</strong><span class="classifier">float</span></dt><dd><p>Desired tolerance for CL</p>
+</dd>
+<dt><strong>autoReset</strong><span class="classifier">bool</span></dt><dd><p>Flag to reset flow between solves. The Euler NK method has
+issues when only the alpha is changed (Martois effect we
+think). This will reset the flow after each solve which
+solves this problem. Not necessary (or desired) when using
+the RK solver. The useCorrection option is the preferred
+way of addressing this issue with the NK/ANK methods.
+If solver still struggles after restarts with the correction,
+this option can be used.</p>
+</dd>
+<dt><strong>maxIter</strong><span class="classifier">int</span></dt><dd><p>Maximum number of secant solver iterations.</p>
+</dd>
+<dt><strong>relaxCLa</strong><span class="classifier">float</span></dt><dd><p>Relaxation factor for the CLalpha update. Value of 1.0
+will give the standard secant solver. A lower value will
+damp the update to the CL alpha. Useful when the CL output
+is expected to be noisy.</p>
+</dd>
+<dt><strong>relaxAlpha</strong><span class="classifier">float</span></dt><dd><p>Relaxation factor for the alpha update. Value of 1.0
+will give the standard secant solver. A lower value will
+damp the alpha update. Useful to prevent large changes to
+alpha.</p>
+</dd>
+<dt><strong>L2ConvRel</strong><span class="classifier">float or list or None</span></dt><dd><p>Temporary relative L2 convergence for each iteration of the
+CL solver. If the option is set to None, we don’t modify the
+L2ConvergenceRel option. If a float is provided, we use this
+value as the target relative L2 convergence for each iteration.
+If a list of floats is provided, we iterate over the values
+and set the relative L2 convergence target separately for
+each iteration. If the list length is less than the maximum
+number of iterations we can perform, we keep using the last
+value of the list until we run out of iterations.</p>
+</dd>
+<dt><strong>stopOnStall</strong><span class="classifier">bool</span></dt><dd><p>Flag to determine if we want to stop early if the solver
+fails to achieve the relative or total L2 convergence. This
+is useful when the solver is expected to converge to the target
+L2 tolerances at each call.</p>
+</dd>
+<dt><strong>writeSolution</strong><span class="classifier">bool</span></dt><dd><p>Flag to enable a call to self.writeSolution as the CL solver
+is finished.</p>
+</dd>
+<dt><strong>workUnitTime</strong><span class="classifier">float or None</span></dt><dd><p>Optional parameter that will be passed to getConvergenceHistory
+after each adflow call.</p>
+</dd>
+<dt><strong>updateCutoff</strong><span class="classifier">float</span></dt><dd><p>Required change in alpha to trigger the clalpha update with the
+Secant method. If the change in alpha is smaller than this option
+we don’t even bother changing clalpha and keep using the clalpha
+value from the last iteration. This prevents clalpha from getting
+bad updates due to noisy cl outputs that result from small alpha
+changes.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl>
+<dt><strong>resultsDict</strong><span class="classifier">dictionary</span></dt><dd><p>Dictionary that contains various results from the cl solve. The
+dictionary contains the following data:</p>
+<dl class="simple">
+<dt>converged<span class="classifier">bool</span></dt><dd><p>Flag indicating cl solver convergence. True means both the
+CL solver target tolerance AND the overall target L2 convergence
+is achieved. False means either one or both of the tolerances
+are not reached.</p>
+</dd>
+<dt>iterations<span class="classifier">int</span></dt><dd><p>Number of iterations ran.</p>
+</dd>
+<dt>l2convergence<span class="classifier">float</span></dt><dd><p>Final relative L2 convergence of the solver w.r.t. free
+stream residual. Useful to check overall CFD convergence.</p>
+</dd>
+<dt>alpha<span class="classifier">float</span></dt><dd><p>Final angle of attack value</p>
+</dd>
+<dt>cl<span class="classifier">float</span></dt><dd><p>Final CL value.</p>
+</dd>
+<dt>clstar<span class="classifier">float</span></dt><dd><p>The original target CL. returned for convenience.</p>
+</dd>
+<dt>error<span class="classifier">float</span></dt><dd><p>Error in cl value.</p>
+</dd>
+<dt>clalpha<span class="classifier">float</span></dt><dd><p>Estimate to clalpha used in the last solver iteration</p>
+</dd>
+<dt>time<span class="classifier">float</span></dt><dd><p>Total time the solver needed, in seconds</p>
+</dd>
+<dt>history<span class="classifier">list</span></dt><dd><p>List of solver convergence histories. Each entry
+in the list contains the convergence history of the
+solver from each CL Solve iteration. The history
+is returned using the “getConvergenceHistory” method.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="adflow.pyADflow.ADFLOW.solveDirectForRHS">
+<span class="sig-name descname"><span class="pre">solveDirectForRHS</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">inVec</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">relTol</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/adflow/pyADflow.html#ADFLOW.solveDirectForRHS"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#adflow.pyADflow.ADFLOW.solveDirectForRHS" title="Link to this definition"></a></dt>
+<dd><p>Solve the direct system with an arbitary RHS vector.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>inVec</strong><span class="classifier">numpy array</span></dt><dd><p>Array of size w</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><strong>outVec</strong><span class="classifier">numpy array</span></dt><dd><p>Solution vector of size w</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="adflow.pyADflow.ADFLOW.solveErrorEstimate">
+<span class="sig-name descname"><span class="pre">solveErrorEstimate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">aeroProblem</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">funcError</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">evalFuncs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/adflow/pyADflow.html#ADFLOW.solveErrorEstimate"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#adflow.pyADflow.ADFLOW.solveErrorEstimate" title="Link to this definition"></a></dt>
+<dd><p>Evaluate the desired function errors given in iterable object
+‘evalFuncs’, and add them to the dictionary ‘funcError’. The keys
+in the funcError dictionary will be have an <code class="docutils literal notranslate"><span class="pre">&lt;ap.name&gt;_</span></code> prepended to them.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl>
+<dt><strong>aeroProblem</strong><span class="classifier"><a class="reference external" href="https://mdolab-baseclasses.readthedocs-hosted.com/en/latest/pyAero_problem.html#baseclasses.AeroProblem" title="(in baseClasses)"><code class="xref py py-class docutils literal notranslate"><span class="pre">AeroProblem</span></code></a></span></dt><dd><p>The aerodynamic problem to get the error for</p>
+</dd>
+<dt><strong>funcError</strong><span class="classifier">dict</span></dt><dd><p>Dictionary into which the function errors are saved.
+We define error to be <span class="math notranslate nohighlight">\(\epsilon = f^\ast - f\)</span>, where
+<span class="math notranslate nohighlight">\(f^\ast\)</span> is the converged solution and <span class="math notranslate nohighlight">\(f\)</span> is the unconverged solution.</p>
+</dd>
+<dt><strong>evalFuncs</strong><span class="classifier">iterable object containing strings</span></dt><dd><p>If not None, use these functions to evaluate.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">CFDsolver</span><span class="p">(</span><span class="n">ap</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">funcsSens</span> <span class="o">=</span> <span class="p">{}</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">CFDSolver</span><span class="o">.</span><span class="n">evalFunctionsSens</span><span class="p">(</span><span class="n">ap</span><span class="p">,</span> <span class="n">funcsSens</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">funcError</span> <span class="o">=</span> <span class="p">{}</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">CFDsolver</span><span class="o">.</span><span class="n">solveErrorEstimate</span><span class="p">(</span><span class="n">ap</span><span class="p">,</span> <span class="n">funcError</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="c1"># Result will look like (if aeroProblem, ap, has name of &#39;wing&#39;):</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">funcError</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="c1"># {&#39;wing_cl&#39;:0.00085, &#39;wing_cd&#39;:0.000021}</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="adflow.pyADflow.ADFLOW.solveSep">
+<span class="sig-name descname"><span class="pre">solveSep</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">aeroProblem</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sepStar</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">nIter</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">10</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">alpha0</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">delta</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tol</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.001</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">expansionRatio</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.2</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sepName</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/adflow/pyADflow.html#ADFLOW.solveSep"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#adflow.pyADflow.ADFLOW.solveSep" title="Link to this definition"></a></dt>
+<dd><p>This is a safe-guarded secant search method to determine
+the alpha that yields a specified value of the separation
+sensor. Since this function is highly nonlinear we use a
+linear search to get the bounding range first.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl>
+<dt><strong>aeroProblem</strong><span class="classifier"><a class="reference external" href="https://mdolab-baseclasses.readthedocs-hosted.com/en/latest/pyAero_problem.html#baseclasses.AeroProblem" title="(in baseClasses)"><code class="xref py py-class docutils literal notranslate"><span class="pre">AeroProblem</span></code></a></span></dt><dd><p>The aerodynamic problem to solve</p>
+</dd>
+<dt><strong>sepStar</strong><span class="classifier">float</span></dt><dd><p>The desired target separation sensor value</p>
+</dd>
+<dt><strong>nIter</strong><span class="classifier">int</span></dt><dd><p>Maximum number of iterations</p>
+</dd>
+<dt><strong>alpha0</strong><span class="classifier">angle (deg) or None</span></dt><dd><p>Initial guess. If none, use what is in aeroProblem.</p>
+</dd>
+<dt><strong>delta</strong><span class="classifier">angle (deg)</span></dt><dd><p>Initial step. Only the magnitude is significant</p>
+</dd>
+<dt><strong>tol</strong><span class="classifier">float</span></dt><dd><p>Desired tolerance for sepSensor</p>
+</dd>
+<dt><strong>sepName</strong><span class="classifier">str or None</span></dt><dd><p>User supplied function to use for sep sensor. May be a
+user-added group function.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>None, but the correct alpha is stored in the aeroProblem</dt><dd></dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="adflow.pyADflow.ADFLOW.solveTargetFuncs">
+<span class="sig-name descname"><span class="pre">solveTargetFuncs</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">aeroProblem</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">funcDict</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tol</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0001</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">nIter</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">10</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">Jac0</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/adflow/pyADflow.html#ADFLOW.solveTargetFuncs"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#adflow.pyADflow.ADFLOW.solveTargetFuncs" title="Link to this definition"></a></dt>
+<dd><p>Solve the an arbitrary set of function-dv sets using a Broyden method.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl>
+<dt><strong>aeroProblem</strong><span class="classifier"><a class="reference external" href="https://mdolab-baseclasses.readthedocs-hosted.com/en/latest/pyAero_problem.html#baseclasses.AeroProblem" title="(in baseClasses)"><code class="xref py py-class docutils literal notranslate"><span class="pre">AeroProblem</span></code></a></span></dt><dd><p>The aerodynamic problem to be solved</p>
+</dd>
+<dt><strong>funcDict</strong><span class="classifier">dict</span></dt><dd><p>Dictionary of function DV pairs to solve:
+{‘func’:{‘dv’:str, ‘dvIdx’:idx,’target’:val,’initVal’:val,’initStep’:val}}
+func : Name of function that is being solved for
+dv : design variable that has dominant control of this function value
+dvIdx : index into dv array if dv is not scalar
+target : target function value
+initVal : initial design variable value
+initStep : initial step for this dv in when generating finite difference starting jacobian</p>
+</dd>
+<dt><strong>tol</strong><span class="classifier">float</span></dt><dd><p>Tolerance for the L2 norm of function error from target values</p>
+</dd>
+<dt><strong>nIter</strong><span class="classifier">int</span></dt><dd><p>Maximum number of iterations.</p>
+</dd>
+<dt><strong>Jac0</strong><span class="classifier">nxn numpy array</span></dt><dd><p>Initial guess for the func-dv Jacobian. Usually obtained
+from a previous analysis and saves n function
+evaluations to produce the initial Jacobian.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="adflow.pyADflow.ADFLOW.solveTimeStep">
+<span class="sig-name descname"><span class="pre">solveTimeStep</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/adflow/pyADflow.html#ADFLOW.solveTimeStep"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#adflow.pyADflow.ADFLOW.solveTimeStep" title="Link to this definition"></a></dt>
+<dd><p>Solve the current time step, and write solutions if necessary</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="adflow.pyADflow.ADFLOW.solveTrimCL">
+<span class="sig-name descname"><span class="pre">solveTrimCL</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">aeroProblem</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">trimFunc</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">trimDV</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dvIndex</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">CLStar</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">trimStar</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">alpha0</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">trim0</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">da</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.001</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">deta</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.01</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tol</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0001</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">nIter</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">10</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">Jac0</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">liftFunc</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'cl'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/adflow/pyADflow.html#ADFLOW.solveTrimCL"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#adflow.pyADflow.ADFLOW.solveTrimCL" title="Link to this definition"></a></dt>
+<dd><p>Solve the trim-Cl problem using a Broyden method.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>ASProblem</strong><span class="classifier">ASProblem instance</span></dt><dd><p>The aerostructural problem to be solved</p>
+</dd>
+<dt><strong>trimFunc</strong><span class="classifier">str</span></dt><dd><p>Solution variable to use for trim. Usually ‘cmy’ or ‘cmz’</p>
+</dd>
+<dt><strong>trimDV</strong><span class="classifier">str</span></dt><dd><p>Dame of DVGeo design variable to control trim</p>
+</dd>
+<dt><strong>dvIndex</strong><span class="classifier">int</span></dt><dd><p>Index of the trimDV function to use for trim</p>
+</dd>
+<dt><strong>CLStar</strong><span class="classifier">float</span></dt><dd><p>Desired CL value</p>
+</dd>
+<dt><strong>trimStar</strong><span class="classifier">float</span></dt><dd><p>Desired trimFunc value</p>
+</dd>
+<dt><strong>alpha0</strong><span class="classifier">float or None</span></dt><dd><p>Starting alpha. If None, use what is in the aeroProblem</p>
+</dd>
+<dt><strong>trim0</strong><span class="classifier">float or None</span></dt><dd><p>Starting trim value. If None, use what is in the DVGeo object</p>
+</dd>
+<dt><strong>da</strong><span class="classifier">float</span></dt><dd><p>Initial alpha step for Jacobian</p>
+</dd>
+<dt><strong>deta</strong><span class="classifier">float</span></dt><dd><p>Initial  stet in the ‘eta’ or trim dv function</p>
+</dd>
+<dt><strong>tol</strong><span class="classifier">float</span></dt><dd><p>Tolerance for trimCL solve solution</p>
+</dd>
+<dt><strong>nIter</strong><span class="classifier">int</span></dt><dd><p>Maximum number of iterations.</p>
+</dd>
+<dt><strong>Jac0</strong><span class="classifier">2x2 numpy array</span></dt><dd><p>Initial guess for the trim-cl Jacobian. Usually obtained
+from a previous analysis and saves two function
+evaluations to produce the initial Jacobian.</p>
+</dd>
+<dt><strong>liftFunc</strong><span class="classifier">str</span></dt><dd><p>Solution variable to use for lift. Usually ‘cl’ or a
+custom function created from cl.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="adflow.pyADflow.ADFLOW.updateGeometryInfo">
+<span class="sig-name descname"><span class="pre">updateGeometryInfo</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">warpMesh</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/adflow/pyADflow.html#ADFLOW.updateGeometryInfo"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#adflow.pyADflow.ADFLOW.updateGeometryInfo" title="Link to this definition"></a></dt>
+<dd><p>Update the ADflow internal geometry info.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="adflow.pyADflow.ADFLOW.writeActuatorRegions">
+<span class="sig-name descname"><span class="pre">writeActuatorRegions</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fileName</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">outputDir</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/adflow/pyADflow.html#ADFLOW.writeActuatorRegions"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#adflow.pyADflow.ADFLOW.writeActuatorRegions" title="Link to this definition"></a></dt>
+<dd><p>Debug method that writes the cells included in actuator regions
+to a tecplot file. This routine should be called on all of the
+procs in self.comm. The output can then be used to verify that
+the actuator zones are defined correctly.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>fileName</strong><span class="classifier">str</span></dt><dd><p>Name of the output file</p>
+</dd>
+<dt><strong>outputDir</strong><span class="classifier">str</span></dt><dd><p>output directory. If not provided, defaults to the output
+directory defined with the aero_options</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="adflow.pyADflow.ADFLOW.writeForceFile">
+<span class="sig-name descname"><span class="pre">writeForceFile</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fileName</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">TS</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">groupName</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cfdForcePts</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/adflow/pyADflow.html#ADFLOW.writeForceFile"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#adflow.pyADflow.ADFLOW.writeForceFile" title="Link to this definition"></a></dt>
+<dd><p>This function collects all the forces and locations and
+writes them to a file with each line having: X Y Z Fx Fy Fz.
+This can then be used to set a set of structural loads in TACS
+for structural only optimization</p>
+<p>Like the getForces() routine, an external set of forces may be
+passed in on which to evaluate the forces. This is only
+typically used in an aerostructural case.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="adflow.pyADflow.ADFLOW.writeLiftDistributionFile">
+<span class="sig-name descname"><span class="pre">writeLiftDistributionFile</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fileName</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/adflow/pyADflow.html#ADFLOW.writeLiftDistributionFile"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#adflow.pyADflow.ADFLOW.writeLiftDistributionFile" title="Link to this definition"></a></dt>
+<dd><p>Evaluate and write the lift distibution to a tecplot file.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>fileName</strong><span class="classifier">str</span></dt><dd><p>File of lift distribution. Should have .dat extension.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="adflow.pyADflow.ADFLOW.writeMeshFile">
+<span class="sig-name descname"><span class="pre">writeMeshFile</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fileName</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/adflow/pyADflow.html#ADFLOW.writeMeshFile"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#adflow.pyADflow.ADFLOW.writeMeshFile" title="Link to this definition"></a></dt>
+<dd><p>Write the current mesh to a CGNS file. This call isn’t used
+normally since the volume solution usually contains the grid</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>fileName</strong><span class="classifier">str</span></dt><dd><p>Name of the mesh file</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="adflow.pyADflow.ADFLOW.writeSlicesFile">
+<span class="sig-name descname"><span class="pre">writeSlicesFile</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fileName</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/adflow/pyADflow.html#ADFLOW.writeSlicesFile"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#adflow.pyADflow.ADFLOW.writeSlicesFile" title="Link to this definition"></a></dt>
+<dd><p>Evaluate and write the defined slice information to a
+tecplot file.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>fileName</strong><span class="classifier">str</span></dt><dd><p>Slice file. Should have .dat extension.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="adflow.pyADflow.ADFLOW.writeSolution">
+<span class="sig-name descname"><span class="pre">writeSolution</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">outputDir</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">baseName</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">number</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">writeSlices</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">writeLift</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/adflow/pyADflow.html#ADFLOW.writeSolution"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#adflow.pyADflow.ADFLOW.writeSolution" title="Link to this definition"></a></dt>
+<dd><p>This is a generic shell function that potentially writes
+the various output files. The intent is that the user or
+calling program can call this file and ADflow write all the
+files that the user has defined. It is recommended that this
+function is used along with the associated logical flags in
+the options to determine the desired writing procedure</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>outputDir</strong><span class="classifier">str</span></dt><dd><p>Use the supplied output directory</p>
+</dd>
+<dt><strong>baseName</strong><span class="classifier">str</span></dt><dd><p>Use this supplied string for the base filename. Typically only used from an external solver.</p>
+</dd>
+<dt><strong>number</strong><span class="classifier">int</span></dt><dd><p>Use the user supplied number to index solution. Again, only typically used from an external solver.</p>
+</dd>
+<dt><strong>writeSlices</strong><span class="classifier">bool</span></dt><dd><p>Flag to determine if the slice files are written, if we have any slices added.</p>
+</dd>
+<dt><strong>writeLift</strong><span class="classifier">bool</span></dt><dd><p>Flag to determine if the lift files are written, if we have any lift distributions added.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="adflow.pyADflow.ADFLOW.writeSurfaceSensitivity">
+<span class="sig-name descname"><span class="pre">writeSurfaceSensitivity</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fileName</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">func</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">groupName</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/adflow/pyADflow.html#ADFLOW.writeSurfaceSensitivity"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#adflow.pyADflow.ADFLOW.writeSurfaceSensitivity" title="Link to this definition"></a></dt>
+<dd><p>Write a tecplot file of the surface sensitivity. It is up to the use
+to make sure the adjoint already computed before calling this
+function.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>fileName</strong><span class="classifier">str</span></dt><dd><p>String for output filename. Should end in .dat for tecplot.</p>
+</dd>
+<dt><strong>func</strong><span class="classifier">str</span></dt><dd><p>ADFlow objective string for the objective to write.</p>
+</dd>
+<dt><strong>groupName</strong><span class="classifier">str</span></dt><dd><p>Family group to use. Default to all walls if not given (None)</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="adflow.pyADflow.ADFLOW.writeSurfaceSolutionFile">
+<span class="sig-name descname"><span class="pre">writeSurfaceSolutionFile</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fileName</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/adflow/pyADflow.html#ADFLOW.writeSurfaceSolutionFile"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#adflow.pyADflow.ADFLOW.writeSurfaceSolutionFile" title="Link to this definition"></a></dt>
+<dd><p>Write the current state of the surface flow solution to a CGNS file.
+Keyword arguments:</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>fileName</strong><span class="classifier">str</span></dt><dd><p>Name of the file. Should have .cgns extension.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="adflow.pyADflow.ADFLOW.writeSurfaceSolutionFileTecplot">
+<span class="sig-name descname"><span class="pre">writeSurfaceSolutionFileTecplot</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fileName</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/adflow/pyADflow.html#ADFLOW.writeSurfaceSolutionFileTecplot"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#adflow.pyADflow.ADFLOW.writeSurfaceSolutionFileTecplot" title="Link to this definition"></a></dt>
+<dd><p>Write the current state of the surface flow solution to a teclot file.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>fileName</strong><span class="classifier">str</span></dt><dd><p>Name of the file. Should have .plt extension.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="adflow.pyADflow.ADFLOW.writeVolumeSolutionFile">
+<span class="sig-name descname"><span class="pre">writeVolumeSolutionFile</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fileName</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">writeGrid</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/adflow/pyADflow.html#ADFLOW.writeVolumeSolutionFile"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#adflow.pyADflow.ADFLOW.writeVolumeSolutionFile" title="Link to this definition"></a></dt>
+<dd><p>Write the current state of the volume flow solution to a CGNS
+file. This is a lower level routine; Normally one should call
+<code class="docutils literal notranslate"><span class="pre">writeSolution()</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>fileName</strong><span class="classifier">str</span></dt><dd><p>Name of the file. Should have .cgns extension.</p>
+</dd>
+<dt><strong>writeGrid</strong><span class="classifier">bool</span></dt><dd><p>Flag specifying whether the grid should be included or if
+links should be used. Always writing the grid is
+recommended even in cases when it is not strictly necessary.
+Note that if <code class="docutils literal notranslate"><span class="pre">writeGrid</span> <span class="pre">=</span> <span class="pre">False</span></code> the volume files do not contain
+any grid coordinates rendering the file useless if a separate
+grid file was written out and is linked to it.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="costFunctions.html" class="btn btn-neutral float-left" title="Cost Functions" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="solvers.html" class="btn btn-neutral float-right" title="Solvers" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2022, MDO Lab.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

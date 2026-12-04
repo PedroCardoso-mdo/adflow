@@ -1,0 +1,317 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ADflow with laminar–turbulent transition models &mdash; ADflow  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../_static/theme_overrides.css?v=f018f831" />
+      <link rel="stylesheet" type="text/css" href="../_static/transition_tables.css?v=3d67bfd3" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Start here" href="start_here.html" />
+    <link rel="prev" title="Citation" href="../citation.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            ADflow
+              <img src="../_static/MDO_Lab_logo_RTD.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../introduction.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../install.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tutorial.html">Tutorial</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../options.html">Options</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../costFunctions.html">Cost Functions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../costFunctions.html#references">References</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../API.html">pyADflow API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../solvers.html">Solvers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../performance.html">Performance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../devguide.html">Developers Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../verification.html">Verification and Validation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../citation.html">Citation</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Transition models: getting started</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="current reference internal" href="#">ADflow with laminar–turbulent transition models</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#the-three-models">The three models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#what-else-the-fork-adds">What else the fork adds</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#how-to-start">How to start</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#pages">Pages</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#conventions-used-in-these-pages">Conventions used in these pages</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="start_here.html">Start here</a></li>
+<li class="toctree-l1"><a class="reference internal" href="solver_and_options.html">Solver and options</a></li>
+<li class="toctree-l1"><a class="reference internal" href="troubleshooting.html">Troubleshooting: why is my run not converging?</a></li>
+<li class="toctree-l1"><a class="reference internal" href="low_mach.html">Results: low Mach number and laminar bubbles</a></li>
+<li class="toctree-l1"><a class="reference internal" href="validation_overview.html">Does the model give the right answer?</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Transition models: reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="models.html">Transition models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="recipes.html">Validated solver recipes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="solver_tuning.html">Solver evidence: why the option set is what it is</a></li>
+<li class="toctree-l1"><a class="reference internal" href="options.html">Options added by this fork</a></li>
+<li class="toctree-l1"><a class="reference internal" href="validation.html">Validation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="verification.html">Verification</a></li>
+<li class="toctree-l1"><a class="reference internal" href="developer.html">Developer notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tried_and_rejected.html">Tried and rejected</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">ADflow</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">ADflow with laminar–turbulent transition models</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/transition/index.md.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="adflow-with-laminarturbulent-transition-models">
+<h1>ADflow with laminar–turbulent transition models<a class="headerlink" href="#adflow-with-laminarturbulent-transition-models" title="Link to this heading"></a></h1>
+<p>This fork of <a class="reference external" href="https://github.com/mdolab/adflow">ADflow</a> adds three transition models to the
+Spalart–Allmaras (SA) RANS solver, the solver and adjoint extensions they need, and the
+Tapenade-differentiated code that makes them usable in gradient-based optimisation.
+With plain SA the code behaves as upstream (checked, see <a class="reference internal" href="verification.html"><span class="std std-doc">verification.md</span></a>).</p>
+<blockquote>
+<div><p><strong>New to this code? Read <a class="reference internal" href="start_here.html"><span class="std std-doc">start_here.md</span></a> first.</strong> It explains the analysis chain from
+geometry to forces, and gives the order in which to read the getting-started pages:</p>
+<ul class="simple">
+<li><p>how the solver works;</p></li>
+<li><p>which options to use and why;</p></li>
+<li><p>troubleshooting a run that does not converge;</p></li>
+<li><p>the latest low-Mach work;</p></li>
+<li><p>the validation in figures.</p></li>
+</ul>
+<p>The rest of this page is a summary for developers.</p>
+</div></blockquote>
+<section id="the-three-models">
+<h2>The three models<a class="headerlink" href="#the-three-models" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Short name</p></th>
+<th class="head"><p>How to select</p></th>
+<th class="head"><p>Transport equations</p></th>
+<th class="head"><p>Reference</p></th>
+<th class="head"><p>Status</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>GR</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">turbulenceModel=&quot;SA-noft2-Gamma-Retheta&quot;</span></code></p></td>
+<td><p>3 (ν̃, γ, R̅eθt)</p></td>
+<td><p>Piotrowski and Zingg, AIAA Journal, 2020 (doi:10.2514/1.J059784)</p></td>
+<td><p>Validated in analysis (2D airfoils against the paper). Used in optimisation: 2D finished, 3D an unfinished attempt.</p></td>
+</tr>
+<tr class="row-odd"><td><p>GR + crossflow</p></td>
+<td><p>as GR, with <code class="docutils literal notranslate"><span class="pre">transitionCrossflow=True</span></code></p></td>
+<td><p>3</p></td>
+<td><p>same paper, Eqs. 15–26</p></td>
+<td><p>Validated on the NLF(2)-0415 infinite swept wing with matrix dissipation. Sickle wing: residual reduced 6.25 orders. Not used in optimisation.</p></td>
+</tr>
+<tr class="row-even"><td><p>SA-γ</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">turbulenceModel=&quot;SA-noft2-Gamma&quot;</span></code></p></td>
+<td><p>2 (ν̃, γ)</p></td>
+<td><p>Menter et al. 2015 one-equation γ model, coupled to SA after Nichols 2019 and Lee 2021</p></td>
+<td><p>Final form: first onset form + <code class="docutils literal notranslate"><span class="pre">sgammaArtVisc</span></code>. Validated in 2D analysis; optimisation results mix settings (see validation.md)</p></td>
+</tr>
+<tr class="row-odd"><td><p>SA-BCM</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">turbulenceModel=&quot;SA&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">useSABCM=True</span></code> (<code class="docutils literal notranslate"><span class="pre">SABCMSmooth</span></code> True/False)</p></td>
+<td><p>1 (ν̃), algebraic γ</p></td>
+<td><p>Mura and Cakmakcioglu, AIAA 2020-2714</p></td>
+<td><p>Validated in 2D analysis. Used in optimisation; its optima must be re-analysed with GR. Earlier claims about the smooth form were withdrawn.</p></td>
+</tr>
+</tbody>
+</table>
+<p>GR is the main model and the reference against which the other two are judged.</p>
+</section>
+<section id="what-else-the-fork-adds">
+<h2>What else the fork adds<a class="headerlink" href="#what-else-the-fork-adds" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Area</p></th>
+<th class="head"><p>Addition</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Solver</p></td>
+<td><p>Coupled ANK for the transition unknowns, column scaling of the turbulence Krylov systems, block-coupled turbulence DADI, source-term time-step restriction, per-node update damping, relaxed NK line search</p></td>
+</tr>
+<tr class="row-odd"><td><p>Scheme</p></td>
+<td><p>Run-time coefficients of the matrix-dissipation eigenvalue limiters (<code class="docutils literal notranslate"><span class="pre">epsAcoustic</span></code>, <code class="docutils literal notranslate"><span class="pre">epsShear</span></code>)</p></td>
+</tr>
+<tr class="row-even"><td><p>Adjoint</p></td>
+<td><p>Tapenade forward, reverse and fast-reverse code for both transported models and for SA-BCM; field-split preconditioner; LGMRES</p></td>
+</tr>
+<tr class="row-odd"><td><p>Output</p></td>
+<td><p>Transition diagnostics as volume and surface variables; a build stamp (git hash, branch, install time) printed at the top of every run</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="how-to-start">
+<h2>How to start<a class="headerlink" href="#how-to-start" title="Link to this heading"></a></h2>
+<p>Read <a class="reference internal" href="start_here.html"><span class="std std-doc">start_here.md</span></a>. It gives the analysis chain, the reading order and the complete option
+dictionary.</p>
+</section>
+<section id="pages">
+<h2>Pages<a class="headerlink" href="#pages" title="Link to this heading"></a></h2>
+<p><strong>Getting started</strong> (for users):</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Page</p></th>
+<th class="head"><p>Content</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference internal" href="start_here.html"><span class="std std-doc">start_here.md</span></a></p></td>
+<td><p>What the code is for, the analysis chain, reading order, five rules</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="solver_and_options.html"><span class="std std-doc">solver_and_options.md</span></a></p></td>
+<td><p>The option dictionary; solver phases with the options that drive them; physics options; reading the log</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="troubleshooting.html"><span class="std std-doc">troubleshooting.md</span></a></p></td>
+<td><p>Why a run is not converging: symptom in the log, cause, what to change</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="low_mach.html"><span class="std std-doc">low_mach.md</span></a></p></td>
+<td><p>Low Mach number and laminar bubbles in 2D; lessons from 3D runs; what is open</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="validation_overview.html"><span class="std std-doc">validation_overview.md</span></a></p></td>
+<td><p>GR with matrix dissipation against the paper and the experiments, in figures</p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Reference</strong> (for developers):</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Page</p></th>
+<th class="head"><p>Content</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference internal" href="models.html"><span class="std std-doc">models.md</span></a></p></td>
+<td><p>Equations implemented, constants, boundary and free-stream conditions, model options, limits</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="options.html"><span class="std std-doc">options.md</span></a></p></td>
+<td><p>Every option added over upstream: default, meaning, which model reads it</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="recipes.html"><span class="std std-doc">recipes.md</span></a></p></td>
+<td><p>Validated solver settings per model and case type, and what fails without them</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="solver_tuning.html"><span class="std std-doc">solver_tuning.md</span></a></p></td>
+<td><p>How to tune a solve that the recipes do not converge: low Mach, low Tu, laminar bubbles, 3D</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="validation.html"><span class="std std-doc">validation.md</span></a></p></td>
+<td><p>What was computed, against what, with the numbers and a status label per case</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="verification.html"><span class="std std-doc">verification.md</span></a></p></td>
+<td><p>Derivative checks, comparison with upstream, smoke tests, and the state of each check</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="developer.html"><span class="std std-doc">developer.md</span></a></p></td>
+<td><p>Code map, non-dimensionalisation, AD wiring and Tapenade, differences from upstream, build</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="tried_and_rejected.html"><span class="std std-doc">tried_and_rejected.md</span></a></p></td>
+<td><p>Ideas and options that were tested and dropped, with the evidence</p></td>
+</tr>
+</tbody>
+</table>
+<p>Other material in the repository: <code class="docutils literal notranslate"><span class="pre">examples/transition/README.md</span></code> (runnable examples),
+<code class="docutils literal notranslate"><span class="pre">showcase/_manifest_2d.md</span></code> and <code class="docutils literal notranslate"><span class="pre">showcase/_manifest_3d.md</span></code> (inventories of every campaign with file-level
+provenance), <code class="docutils literal notranslate"><span class="pre">tests/reg_tests/README_transition.md</span></code> (derivative test suite), <code class="docutils literal notranslate"><span class="pre">doc/</span></code> (upstream ADflow documentation).</p>
+</section>
+<section id="conventions-used-in-these-pages">
+<h2>Conventions used in these pages<a class="headerlink" href="#conventions-used-in-these-pages" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>cd in drag counts (1 count = 1e-4), with the pressure / viscous split (cdp / cdv) where it was recorded.</p></li>
+<li><p>“Residual reduced N orders” refers to the total residual relative to the free-stream state.</p></li>
+<li><p>Campaign names (<code class="docutils literal notranslate"><span class="pre">12_paper_conditions</span></code>, <code class="docutils literal notranslate"><span class="pre">24_minmodel_2d</span></code>, …) are the folder names used in the two manifests.
+Cluster job numbers appear only as provenance.</p></li>
+<li><p>ANK = approximate Newton–Krylov with segregated turbulence. CANK = flow and turbulence in one Krylov system
+(below <code class="docutils literal notranslate"><span class="pre">ANKCoupledSwitchTol</span></code>). CSANK = coupled, with the second-order matrix-free Jacobian (below
+<code class="docutils literal notranslate"><span class="pre">ANKSecondOrdSwitchTol</span></code>). NK = Newton–Krylov (below <code class="docutils literal notranslate"><span class="pre">NKSwitchTol</span></code>). All switch levels are relative to the
+free-stream residual.</p></li>
+<li><p>Status labels: <strong>validated</strong> (compared with a reference and converged), <strong>converged N orders</strong> (no
+reference comparison, or target missed), <strong>provisional</strong> (will be redone), <strong>attempt</strong> (unfinished).</p></li>
+</ul>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="../citation.html" class="btn btn-neutral float-left" title="Citation" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="start_here.html" class="btn btn-neutral float-right" title="Start here" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2022, MDO Lab.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

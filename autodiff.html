@@ -1,0 +1,199 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Differentiation overview &mdash; ADflow  documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="_static/theme_overrides.css?v=f018f831" />
+      <link rel="stylesheet" type="text/css" href="_static/transition_tables.css?v=3d67bfd3" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="_static/doctools.js?v=9bcbadda"></script>
+      <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="_static/copybutton.js?v=f281be69"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Verification and Validation" href="verification.html" />
+    <link rel="prev" title="Adjoint overview" href="adjoint.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            ADflow
+              <img src="_static/MDO_Lab_logo_RTD.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="introduction.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="install.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tutorial.html">Tutorial</a></li>
+<li class="toctree-l1"><a class="reference internal" href="options.html">Options</a></li>
+<li class="toctree-l1"><a class="reference internal" href="costFunctions.html">Cost Functions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="costFunctions.html#references">References</a></li>
+<li class="toctree-l1"><a class="reference internal" href="API.html">pyADflow API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="solvers.html">Solvers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="performance.html">Performance</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="devguide.html">Developers Guide</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="devguide.html#adjoint">Adjoint</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="devguide.html#differentiation">Differentiation</a><ul class="current">
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Differentiation overview</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#automatic-differentiation-ad">Automatic Differentiation (AD)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#manual-differentiation">Manual Differentiation</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="devguide.html#extra-stuff">Extra Stuff</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="verification.html">Verification and Validation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="citation.html">Citation</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Transition models: getting started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="transition/index.html">ADflow with laminar–turbulent transition models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transition/start_here.html">Start here</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transition/solver_and_options.html">Solver and options</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transition/troubleshooting.html">Troubleshooting: why is my run not converging?</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transition/low_mach.html">Results: low Mach number and laminar bubbles</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transition/validation_overview.html">Does the model give the right answer?</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Transition models: reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="transition/models.html">Transition models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transition/recipes.html">Validated solver recipes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transition/solver_tuning.html">Solver evidence: why the option set is what it is</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transition/options.html">Options added by this fork</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transition/validation.html">Validation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transition/verification.html">Verification</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transition/developer.html">Developer notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transition/tried_and_rejected.html">Tried and rejected</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">ADflow</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="devguide.html">Developers Guide</a></li>
+      <li class="breadcrumb-item active">Differentiation overview</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/autodiff.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="differentiation-overview">
+<h1>Differentiation overview<a class="headerlink" href="#differentiation-overview" title="Link to this heading"></a></h1>
+<section id="automatic-differentiation-ad">
+<h2>Automatic Differentiation (AD)<a class="headerlink" href="#automatic-differentiation-ad" title="Link to this heading"></a></h2>
+<p>When we run Tapenade in reverse mode, we explicitly ask to use “d” to flag derivative seeds, instead of the usual “b” identifier. We do this so that we can use the same variable definition for both forward and reverse modes. Note, however, that the subroutine names still have the “_b” for their reverse counterparts.</p>
+<p>We should call Tapenade in a single command to generate all AD code. Having a single head will ensure that we get all dependencies correct.</p>
+<p>We tell Tapenade to treat almost variables as input and output at the same time so that it does not zero the seeds after the subroutine calls. This saves time since zeroing vectors is a costly operation. However, we need to make sure that all seeds are set to zero at the beginning of the reverse AD pass. This is done in <code class="docutils literal notranslate"><span class="pre">src/adjoint/adjointUtils.F90</span></code> at the subroutine zeroADSeeds. This is done in <code class="docutils literal notranslate"><span class="pre">adjointAPI.F90</span></code>.</p>
+<p>If developers make important changes in the current ADflow modules, then the differentiated code should be updated as well. Use the following steps to run the automatic differentiation tools:</p>
+<ul>
+<li><p>Open a terminal at the src/adjoint folder</p></li>
+<li><p>Run the following commands:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>$ make -f Makefile_tapenade ad_forward
+$ make -f Makefile_tapenade ad_reverse
+$ make -f Makefile_tapenade ad_reverse_fast
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
+<section id="manual-differentiation">
+<h2>Manual Differentiation<a class="headerlink" href="#manual-differentiation" title="Link to this heading"></a></h2>
+<p>The generation of the reverse code in ADflow is not fully automatic. Some subroutines need to be manually differentiated for two main reasons:</p>
+<ul class="simple">
+<li><p>Tapenade cannot handle pointers and communication calls (MPI and PETSc).</p></li>
+<li><p>We can get a more efficient code by avoiding local calls to the non-linear code to push/pop values during the reverse AD run, since we already stored most of the necessary information during the forward pass.</p></li>
+</ul>
+<p>Examples of manually differentiated subroutines are master, <code class="docutils literal notranslate"><span class="pre">haloExchange</span></code>, <code class="docutils literal notranslate"><span class="pre">surfaceIntegration</span></code>, and <code class="docutils literal notranslate"><span class="pre">getSolution</span></code>.</p>
+<p>If developers change currently existing base modules, there is no need for manual differentiation: run the automatic differentiation command as mentioned above.</p>
+<p>If new modules are added, or if the residual computation procedure drastically changes, then manual differentiation will be necessary (specially in <code class="docutils literal notranslate"><span class="pre">master</span></code>, <code class="docutils literal notranslate"><span class="pre">master_d</span></code>, and <code class="docutils literal notranslate"><span class="pre">master_b</span></code>).</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>If routine is differenced by hand it should be labeled clearly at the top of that routine that it is manually differentiated. These routines however mostly call code that has been differentiated by Tapenade.</p>
+</div>
+<section id="differentiation-of-communication-calls">
+<h3>Differentiation of communication calls<a class="headerlink" href="#differentiation-of-communication-calls" title="Link to this heading"></a></h3>
+<p>Tapenade does not differentiate functions with MPI and PETSc calls. Therefore, we need to manually differentiate them, that is, for every MPI call in the non-linear (original) code, we need to add a corresponding MPI or PETSc call to transfer seeds. Here are some examples of the reverse counterparts of some communication procedures.</p>
+<ul class="simple">
+<li><p>MPI Sends become MPI Receives, and vice-versa.</p></li>
+<li><p>MPI Reduces become MPI Broadcasts, and vice-versa.</p></li>
+<li><p>All PETSc forward scatters with insert flag become PETSc reverse scatters with accumulate flag.</p></li>
+</ul>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="adjoint.html" class="btn btn-neutral float-left" title="Adjoint overview" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="verification.html" class="btn btn-neutral float-right" title="Verification and Validation" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2022, MDO Lab.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

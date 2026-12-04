@@ -1,0 +1,252 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Results: low Mach number and laminar bubbles &mdash; ADflow  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../_static/theme_overrides.css?v=f018f831" />
+      <link rel="stylesheet" type="text/css" href="../_static/transition_tables.css?v=3d67bfd3" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Does the model give the right answer?" href="validation_overview.html" />
+    <link rel="prev" title="Troubleshooting: why is my run not converging?" href="troubleshooting.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            ADflow
+              <img src="../_static/MDO_Lab_logo_RTD.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../introduction.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../install.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tutorial.html">Tutorial</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../options.html">Options</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../costFunctions.html">Cost Functions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../costFunctions.html#references">References</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../API.html">pyADflow API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../solvers.html">Solvers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../performance.html">Performance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../devguide.html">Developers Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../verification.html">Verification and Validation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../citation.html">Citation</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Transition models: getting started</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="index.html">ADflow with laminar–turbulent transition models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="start_here.html">Start here</a></li>
+<li class="toctree-l1"><a class="reference internal" href="solver_and_options.html">Solver and options</a></li>
+<li class="toctree-l1"><a class="reference internal" href="troubleshooting.html">Troubleshooting: why is my run not converging?</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Results: low Mach number and laminar bubbles</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#d-naca-0012-mach-0-050-2-tu-0-030-5">1. 2D: NACA 0012, Mach 0.05–0.2, Tu 0.03–0.5 %</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#what-the-3d-runs-taught">2. What the 3D runs taught</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#still-open">3. Still open</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="validation_overview.html">Does the model give the right answer?</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Transition models: reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="models.html">Transition models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="recipes.html">Validated solver recipes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="solver_tuning.html">Solver evidence: why the option set is what it is</a></li>
+<li class="toctree-l1"><a class="reference internal" href="options.html">Options added by this fork</a></li>
+<li class="toctree-l1"><a class="reference internal" href="validation.html">Validation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="verification.html">Verification</a></li>
+<li class="toctree-l1"><a class="reference internal" href="developer.html">Developer notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tried_and_rejected.html">Tried and rejected</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">ADflow</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Results: low Mach number and laminar bubbles</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/transition/low_mach.md.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="results-low-mach-number-and-laminar-bubbles">
+<h1>Results: low Mach number and laminar bubbles<a class="headerlink" href="#results-low-mach-number-and-laminar-bubbles" title="Link to this heading"></a></h1>
+<p>This page holds the results only. The options and the solver are explained in
+<a class="reference internal" href="solver_and_options.html"><span class="std std-doc">solver_and_options.md</span></a>; the full evidence is in <a class="reference internal" href="solver_tuning.html"><span class="std std-doc">solver_tuning.md</span></a>.</p>
+<p>The recommended option set was built on the cases below. They are compared with the option set used before,
+which had been validated at Mach 0.1 and above. The five options that differ are <code class="docutils literal notranslate"><span class="pre">ANKStallSwitchIters</span></code>,
+<code class="docutils literal notranslate"><span class="pre">ANKStallSwitchCharOff</span></code>, <code class="docutils literal notranslate"><span class="pre">turbL2Convergence</span></code>, <code class="docutils literal notranslate"><span class="pre">ANKTransitionGlobalLambda</span></code> and <code class="docutils literal notranslate"><span class="pre">ANKLinResMax</span></code>. Every number
+comes from a run; the complete study is in <a class="reference internal" href="solver_tuning.html"><span class="std std-doc">solver_tuning.md</span></a>.</p>
+<section id="d-naca-0012-mach-0-050-2-tu-0-030-5">
+<h2>1. 2D: NACA 0012, Mach 0.05–0.2, Tu 0.03–0.5 %<a class="headerlink" href="#d-naca-0012-mach-0-050-2-tu-0-030-5" title="Link to this heading"></a></h2>
+<p>The test set covers two families of case:</p>
+<ul class="simple">
+<li><p><strong>16 attached-flow cases:</strong> 4 Mach numbers × 4 Tu values, Re 2.9e6;</p></li>
+<li><p><strong>7 laminar-bubble cases:</strong> Mach 0.089, Tu 0.03 %, Re 2e5–1e6, α 2.7–6°.</p></li>
+</ul>
+<p>All use one mesh (193 224 cells), GR, and matrix dissipation.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Case set</p></th>
+<th class="head"><p>Previous option set</p></th>
+<th class="head"><p>Recommended option set</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Attached, Tu ≥ 0.1 %</p></td>
+<td><p>converges</p></td>
+<td><p>converges, same cd to 0.01 count</p></td>
+</tr>
+<tr class="row-odd"><td><p>Attached, Tu 0.03 %</p></td>
+<td><p>3 of 4 stall at 4.6–4.9 orders</p></td>
+<td><p>4 of 4 converge, 10–11 orders</p></td>
+</tr>
+<tr class="row-even"><td><p>Laminar bubble</p></td>
+<td><p>0 of 7: cd cycles or stops at 7–8 orders</p></td>
+<td><p>7 of 7 converge, 11–12 orders</p></td>
+</tr>
+</tbody>
+</table>
+<p>The iteration counts per case are in <a class="reference internal" href="solver_tuning.html"><span class="std std-doc">solver_tuning.md</span></a>, §1. At Tu 0.5 % the recommended set
+costs 10–40 extra iterations, the price of converging every transition equation (9–11 orders instead of 8).</p>
+<p><img alt="Residual and drag history, attached flow and laminar bubble" src="../_images/lowmach_convergence.png" /></p>
+<p>The bubble cases: Cp and Cf of the converged solutions. A laminar separation bubble shows as a plateau
+in Cp followed by a sharp recovery, and as negative Cf followed by the turbulent rise.</p>
+<p><img alt="Cp and Cf of the laminar-bubble cases" src="../_images/lowmach_bubble_cp_cf.png" /></p>
+<p><strong>Why matrix and not scalar dissipation</strong>, NACA 0012 at Tu 0.5 %:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Scheme</p></th>
+<th class="head"><p>From Mach 0.2 to Mach 0.05</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>scalar</p></td>
+<td><p>cdp 13.6 → 17.8 counts, upper x_tr 0.239 → 0.265 c, cost ×2.8</p></td>
+</tr>
+<tr class="row-odd"><td><p>matrix</p></td>
+<td><p>x_tr and cdv unchanged (Tu 0.03 %), cdp 11.3 → 12.5 counts</p></td>
+</tr>
+</tbody>
+</table>
+<p>Raising the Mach number while keeping Re does not cure the scalar scheme.</p>
+</section>
+<section id="what-the-3d-runs-taught">
+<h2>2. What the 3D runs taught<a class="headerlink" href="#what-the-3d-runs-taught" title="Link to this heading"></a></h2>
+<p>The recommended option set was used on 3D wing and wing-body cases at low Mach number and Tu 0.1–2 %, on meshes
+of several million cells. Four lessons carry over to any 3D case:</p>
+<ul class="simple">
+<li><p><strong>The plateau is not a stall.</strong> After the low-Mach time step goes off, a 3D bubble case can sit at 4–6
+orders for 100–200 iterations before it drops by several more orders. One run was stopped as “stalled” in
+such a plateau; restarted, it converged. Before stopping a run, check that the CFL has stopped rising
+and that γ and R̅eθt no longer change.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">turbL2Convergence</span></code> must be 0 in 3D.</strong> The transition equations reached only 4.5–5.5 orders below
+their peaks when the total residual reached 8 orders and the forces were fixed to six digits. The 1e-8
+gate is never met.</p></li>
+<li><p><strong>Clipped γ cells were a bug, now fixed (commit 39d6dbf1).</strong> The source-term time-step restriction was
+refreshed on only one block per processor, and hundreds of cells were held at γ = 1e-10. Since the fix,
+3D wings converge from the free stream with no extra option.</p></li>
+<li><p><strong>Some failures are the mesh.</strong> A wing-body case cycled between 4 and 5.4 orders with a period of 12–15
+iterations at every CFL, and no solver option changed that. The cycle sat in a turbulent region behind a
+laminar bubble that had only about 8 cells along its length. On a wing mesh with about 2.5 times finer
+chordwise spacing in the bubble, the same kind of region converged to 12 orders.</p></li>
+</ul>
+</section>
+<section id="still-open">
+<h2>3. Still open<a class="headerlink" href="#still-open" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Item</p></th>
+<th class="head"><p>State</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Adjoint (gradients for optimisation)</p></td>
+<td><p>Converges in 2D, and in 3D with scalar dissipation. With matrix dissipation at low Mach number in 3D it does not converge yet. Under study</p></td>
+</tr>
+<tr class="row-odd"><td><p>Recommended set in an optimisation</p></td>
+<td><p>Not yet used; the cost per evaluation was not measured</p></td>
+</tr>
+<tr class="row-even"><td><p>Other models</p></td>
+<td><p>The recommended set was tested on GR only</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="troubleshooting.html" class="btn btn-neutral float-left" title="Troubleshooting: why is my run not converging?" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="validation_overview.html" class="btn btn-neutral float-right" title="Does the model give the right answer?" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2022, MDO Lab.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

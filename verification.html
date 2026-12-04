@@ -1,0 +1,239 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Verification and Validation &mdash; ADflow  documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="_static/theme_overrides.css?v=f018f831" />
+      <link rel="stylesheet" type="text/css" href="_static/transition_tables.css?v=3d67bfd3" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="_static/doctools.js?v=9bcbadda"></script>
+      <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="_static/copybutton.js?v=f281be69"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Citation" href="citation.html" />
+    <link rel="prev" title="Differentiation overview" href="autodiff.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            ADflow
+              <img src="_static/MDO_Lab_logo_RTD.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="introduction.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="install.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tutorial.html">Tutorial</a></li>
+<li class="toctree-l1"><a class="reference internal" href="options.html">Options</a></li>
+<li class="toctree-l1"><a class="reference internal" href="costFunctions.html">Cost Functions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="costFunctions.html#references">References</a></li>
+<li class="toctree-l1"><a class="reference internal" href="API.html">pyADflow API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="solvers.html">Solvers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="performance.html">Performance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="devguide.html">Developers Guide</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Verification and Validation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#nasa-common-research-model-crm">NASA Common Research Model (CRM)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#onera-m6">ONERA M6</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#hydrofoils">Hydrofoils</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#wind-turbines">Wind Turbines</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="citation.html">Citation</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Transition models: getting started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="transition/index.html">ADflow with laminar–turbulent transition models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transition/start_here.html">Start here</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transition/solver_and_options.html">Solver and options</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transition/troubleshooting.html">Troubleshooting: why is my run not converging?</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transition/low_mach.html">Results: low Mach number and laminar bubbles</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transition/validation_overview.html">Does the model give the right answer?</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Transition models: reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="transition/models.html">Transition models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transition/recipes.html">Validated solver recipes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transition/solver_tuning.html">Solver evidence: why the option set is what it is</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transition/options.html">Options added by this fork</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transition/validation.html">Validation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transition/verification.html">Verification</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transition/developer.html">Developer notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transition/tried_and_rejected.html">Tried and rejected</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">ADflow</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Verification and Validation</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/verification.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="verification-and-validation">
+<span id="verification"></span><h1>Verification and Validation<a class="headerlink" href="#verification-and-validation" title="Link to this heading"></a></h1>
+<p>This page documents major validation and verification cases for ADflow.</p>
+<section id="nasa-common-research-model-crm">
+<h2>NASA Common Research Model (CRM)<a class="headerlink" href="#nasa-common-research-model-crm" title="Link to this heading"></a></h2>
+<p><span id="id1">Coder <em>et al.</em> [<a class="reference internal" href="#id9" title="James G. Coder, Thomas H. Pulliam, David Hue, Gaetan K. W. Kenway, and Anthony J. Sclafani. Contributions to the 6th AIAA CFD Drag Prediction Workshop using structured grid methods. In AIAA SciTech Forum. American Institute of Aeronautics and Astronautics, January 2017. doi:10.2514/6.2017-0960.">5</a>]</span> compares ADflow with OVERFLOW and elsA for the CRM Wing-Body and Wing-Body-Nacelle-Pylon configurations.
+Both overset and multiblock structured meshes were used in the comparison.
+The cases are run at a freestream Mach number of 0.85 and a Reynolds number of 5 million.
+Figure 8 in this paper details the grid convergence of each of the flow solvers.</p>
+<figure class="align-default" id="id16">
+<img alt="_images/multiblock_overset_verification.jpeg" src="_images/multiblock_overset_verification.jpeg" />
+<figcaption>
+<p><span class="caption-text">Figure 8 from <span id="id2">Coder <em>et al.</em> [<a class="reference internal" href="#id9" title="James G. Coder, Thomas H. Pulliam, David Hue, Gaetan K. W. Kenway, and Anthony J. Sclafani. Contributions to the 6th AIAA CFD Drag Prediction Workshop using structured grid methods. In AIAA SciTech Forum. American Institute of Aeronautics and Astronautics, January 2017. doi:10.2514/6.2017-0960.">5</a>]</span></span><a class="headerlink" href="#id16" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+</section>
+<section id="onera-m6">
+<h2>ONERA M6<a class="headerlink" href="#onera-m6" title="Link to this heading"></a></h2>
+<p>The MACH-Aero tutorial contains a comparison of ADflow with other flow solvers for the ONERA M6 wing <a class="reference external" href="https://mdolab-mach-aero.readthedocs-hosted.com/en/latest/machAeroTutorials/overset_analysis.html#overset-analysis" title="(in MACH-Aero Documentation)"><span class="xref std std-ref">here</span></a>.
+The results section at the bottom of this page shows force and moment coefficient convergence of ADflow and other solvers.</p>
+<img alt="_images/ONERA_M6_verification.png" src="_images/ONERA_M6_verification.png" />
+</section>
+<section id="hydrofoils">
+<h2>Hydrofoils<a class="headerlink" href="#hydrofoils" title="Link to this heading"></a></h2>
+<p><span id="id3">Garg <em>et al.</em> [<a class="reference internal" href="#id10" title="Nitin Garg, Gaetan K. W. Kenway, Joaquim R. R. A. Martins, and Yin Lu Young. High-fidelity multipoint hydrostructural optimization of a 3-D hydrofoil. Journal of Fluids and Structures, 71:15–39, May 2017. doi:10.1016/j.jfluidstructs.2017.02.001.">6</a>]</span> couples hydrodynamic and structural analysis of hydrofoils and compares the results with experimental data.
+The CFD analysis uses a low-speed preconditioner to solve hydrodynamic problems that have nearly incompressible flow.
+A NACA 0009 hydrofoil is analyzed at a Reynolds number of 1 million and compared to experimental results.
+Figure 3 in this paper shows the comparison between the predicted force and moment coefficients and tip deflection with the experimental results.</p>
+<figure class="align-default" id="id17">
+<img alt="_images/hydrofoil_experimental_comparison.jpg" src="_images/hydrofoil_experimental_comparison.jpg" />
+<figcaption>
+<p><span class="caption-text">Figure 3 from <span id="id4">Garg <em>et al.</em> [<a class="reference internal" href="#id10" title="Nitin Garg, Gaetan K. W. Kenway, Joaquim R. R. A. Martins, and Yin Lu Young. High-fidelity multipoint hydrostructural optimization of a 3-D hydrofoil. Journal of Fluids and Structures, 71:15–39, May 2017. doi:10.1016/j.jfluidstructs.2017.02.001.">6</a>]</span></span><a class="headerlink" href="#id17" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>Figure 4 shows a drag convergence study, and the results approach experimental values.</p>
+<figure class="align-default" id="id18">
+<img alt="_images/hydrofoil_drag_convergence.jpg" src="_images/hydrofoil_drag_convergence.jpg" />
+<figcaption>
+<p><span class="caption-text">Figure 4 from <span id="id5">Garg <em>et al.</em> [<a class="reference internal" href="#id10" title="Nitin Garg, Gaetan K. W. Kenway, Joaquim R. R. A. Martins, and Yin Lu Young. High-fidelity multipoint hydrostructural optimization of a 3-D hydrofoil. Journal of Fluids and Structures, 71:15–39, May 2017. doi:10.1016/j.jfluidstructs.2017.02.001.">6</a>]</span></span><a class="headerlink" href="#id18" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+</section>
+<section id="wind-turbines">
+<h2>Wind Turbines<a class="headerlink" href="#wind-turbines" title="Link to this heading"></a></h2>
+<p>Analysis of wind turbines is conducted in <span id="id6">Madsen <em>et al.</em> [<a class="reference internal" href="#id11" title="Mads H. Aa. Madsen, Frederik Zahle, Niels N. Sørensen, and Joaquim R. R. A. Martins. Multipoint high-fidelity CFD-based aerodynamic shape optimization of a 10 MW wind turbine. Wind Energy Science, 4:163–192, April 2019. doi:10.5194/wes-4-163-2019.">7</a>]</span>.
+Appendix A compares ADflow to EllipSys3D at different flow conditions.
+Figure 21 shows the thrust and torque calculations from ADflow and EllipSys3D.
+These results show that ADflow consistently overshoots the EllipSys3D results at all wind speeds.</p>
+<figure class="align-default" id="id19">
+<img alt="_images/wind_turbine_verification.png" src="_images/wind_turbine_verification.png" />
+<figcaption>
+<p><span class="caption-text">Figure 21 from <span id="id7">Madsen <em>et al.</em> [<a class="reference internal" href="#id11" title="Mads H. Aa. Madsen, Frederik Zahle, Niels N. Sørensen, and Joaquim R. R. A. Martins. Multipoint high-fidelity CFD-based aerodynamic shape optimization of a 10 MW wind turbine. Wind Energy Science, 4:163–192, April 2019. doi:10.5194/wes-4-163-2019.">7</a>]</span></span><a class="headerlink" href="#id19" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<div class="docutils container" id="id8">
+<div role="list" class="citation-list">
+<div class="citation" id="id13" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></span>
+<p>Gaetan K. W. Kenway and Joaquim R. R. A. Martins. Buffet-onset constraint formulation for aerodynamic shape optimization. <em>AIAA Journal</em>, 55(6):1930–1947, June 2017. <a class="reference external" href="https://doi.org/10.2514/1.J055172">doi:10.2514/1.J055172</a>.</p>
+</div>
+<div class="citation" id="id14" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>2<span class="fn-bracket">]</span></span>
+<p>Mohamed Arshath Saja Abdul-Kaiyoom, Anil Yildirim, Alasdair C. Gray, and Joaquim R. R. A. Martins. Airfoil separation constraint formulation for aerodynamic shape optimization. <em>Journal of Aircraft</em>, 2024. (In press). <a class="reference external" href="https://doi.org/10.2514/1.C037365">doi:10.2514/1.C037365</a>.</p>
+</div>
+<div class="citation" id="id15" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>3<span class="fn-bracket">]</span></span>
+<p>Mohamed Arshath Saja Abdul-Kaiyoom. <em>Numerical Methods for Coupled Aeropropulsive Design Optimization</em>. PhD thesis, University of Michigan, Ann Arbor, MI, 2025. <a class="reference external" href="https://doi.org/">doi:</a>.</p>
+</div>
+<div class="citation" id="id12" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>4<span class="fn-bracket">]</span></span>
+<p>Yingqian Liao, Joaquim R. R. A. Martins, and Yin Lu Young. 3-D high-fidelity hydrostructural optimization of cavitation-free composite lifting surfaces. <em>Composite Structures</em>, 268:113937, July 2021. <a class="reference external" href="https://doi.org/10.1016/j.compstruct.2021.113937">doi:10.1016/j.compstruct.2021.113937</a>.</p>
+</div>
+<div class="citation" id="id9" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>5<span class="fn-bracket">]</span></span>
+<span class="backrefs">(<a role="doc-backlink" href="#id1">1</a>,<a role="doc-backlink" href="#id2">2</a>)</span>
+<p>James G. Coder, Thomas H. Pulliam, David Hue, Gaetan K. W. Kenway, and Anthony J. Sclafani. Contributions to the 6th AIAA CFD Drag Prediction Workshop using structured grid methods. In <em>AIAA SciTech Forum</em>. American Institute of Aeronautics and Astronautics, January 2017. <a class="reference external" href="https://doi.org/10.2514/6.2017-0960">doi:10.2514/6.2017-0960</a>.</p>
+</div>
+<div class="citation" id="id10" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>6<span class="fn-bracket">]</span></span>
+<span class="backrefs">(<a role="doc-backlink" href="#id3">1</a>,<a role="doc-backlink" href="#id4">2</a>,<a role="doc-backlink" href="#id5">3</a>)</span>
+<p>Nitin Garg, Gaetan K. W. Kenway, Joaquim R. R. A. Martins, and Yin Lu Young. High-fidelity multipoint hydrostructural optimization of a 3-D hydrofoil. <em>Journal of Fluids and Structures</em>, 71:15–39, May 2017. <a class="reference external" href="https://doi.org/10.1016/j.jfluidstructs.2017.02.001">doi:10.1016/j.jfluidstructs.2017.02.001</a>.</p>
+</div>
+<div class="citation" id="id11" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>7<span class="fn-bracket">]</span></span>
+<span class="backrefs">(<a role="doc-backlink" href="#id6">1</a>,<a role="doc-backlink" href="#id7">2</a>)</span>
+<p>Mads H. Aa. Madsen, Frederik Zahle, Niels N. Sørensen, and Joaquim R. R. A. Martins. Multipoint high-fidelity CFD-based aerodynamic shape optimization of a 10 MW wind turbine. <em>Wind Energy Science</em>, 4:163–192, April 2019. <a class="reference external" href="https://doi.org/10.5194/wes-4-163-2019">doi:10.5194/wes-4-163-2019</a>.</p>
+</div>
+</div>
+</div>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="autodiff.html" class="btn btn-neutral float-left" title="Differentiation overview" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="citation.html" class="btn btn-neutral float-right" title="Citation" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2022, MDO Lab.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>
