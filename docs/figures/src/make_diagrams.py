@@ -112,7 +112,7 @@ a(4.9, 0.3, 4.2, 2.2, "Total at 8 orders, run does not stop", ["per-equation gat
                                                                 "3D: set it to 0 or 1e-4", "stop with SIGUSR2: solution is saved"])
 a(9.65, 0.3, 4.2, 2.2, "Gamma residual constant to 3-4 digits", ["cells clipped at gamma = 1e-10",
                                                                   "srcDtDeactivateIters must not be 0", "(200 in 3D); code must contain",
-                                                                  "commit 1e14f99e"])
+                                                                  "commit 39d6dbf1"])
 arrow(ax, 5.6, 3.1, 2.25, 2.5)
 arrow(ax, 7.0, 3.1, 7.0, 2.5)
 arrow(ax, 8.4, 3.1, 11.75, 2.5)
