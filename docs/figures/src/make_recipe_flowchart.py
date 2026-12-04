@@ -1,8 +1,8 @@
 #!/usr/bin/env python
 """Flow chart of the old (campaign-24) and the new (29_solver_lowmach) ADflow recipe for SA-GR. Writes
-figs/recipe_flowchart.png. Option values are the ones printed in the run logs (00_baseline, 21_stall_charoff).
+../solver_phases_old_new.png. Option values are the ones printed in the run logs (00_baseline, 21_stall_charoff).
 
-    python figs/make_recipe_flowchart.py
+    python make_recipe_flowchart.py
 """
 import os
 import matplotlib
@@ -35,7 +35,7 @@ def arrow(x, y0, y1, label, new=False, newLabel=None):
         ax.text(xm + 0.12, 0.5 * (y0 + y1) - 0.14, newLabel, va="center", color=NEW, fontsize=9, weight="bold")
 
 
-for x, name in ((0.5, "OLD recipe (campaign 24)"), (7.1, "NEW recipe (this campaign)")):
+for x, name in ((0.5, "BASE options"), (7.1, "WITH the five low-Mach options")):
     ax.text(x + W / 2, 9.95, name, ha="center", weight="bold", fontsize=12)
 
 # ---------------- old
@@ -73,8 +73,8 @@ arrow(x, y, y - 0.75, "total residual < 1e-8", newLabel="AND every turbulence eq
 yNewEnd = box(x, y, 0.55, "STOP", [], new=True)
 ax.text(x, yNewEnd - 0.35, "STALL = 40 iterations without halving the residual, with the residual", color=NEW, fontsize=9)
 ax.text(x, yNewEnd - 0.62, "already below 1e-3 and the last step accepted at half length or more.", color=NEW, fontsize=9)
-ax.text(x, yNewEnd - 0.95, "Orange = new in this campaign. At Re 2.9e6 (no bubble) phase 3 does not stall,", color=MUTED, fontsize=9)
+ax.text(x, yNewEnd - 0.95, "Orange = added by the low-Mach options. At Re 2.9e6 (no bubble) phase 3 does not stall,", color=MUTED, fontsize=9)
 ax.text(x, yNewEnd - 1.22, "so phase 4 is never entered and the cost is unchanged.", color=MUTED, fontsize=9)
-out = os.path.join(HERE, "recipe_flowchart.png")
+out = os.path.join(HERE, "..", "solver_phases_old_new.png")
 fig.savefig(out, dpi=150, bbox_inches="tight", pad_inches=0.1, facecolor="white")
 print("wrote", out)

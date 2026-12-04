@@ -46,7 +46,7 @@ def read(path):
 
 fig, axes = plt.subplots(2, 2, figsize=(11, 6.5), sharex="col", gridspec_kw=dict(height_ratios=[2, 1]))
 for col, (title, old, new) in enumerate(CASES):
-    for f, lab, colr in ((old, "base recipe", "0.55"), (new, "base recipe + LOW_MACH", "#c0392b")):
+    for f, lab, colr in ((old, "base options", "0.55"), (new, "base options + low-Mach options", "#c0392b")):
         t, r, c, ev = read(os.path.join(LOGDIR, f))
         axes[0, col].semilogy(t, r, color=colr, lw=1.3, label=lab)
         axes[1, col].plot(t, c, color=colr, lw=1.3)
