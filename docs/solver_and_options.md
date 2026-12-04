@@ -1,0 +1,170 @@
+# Solver and options
+
+The options mostly control the solver, so this page explains both together:
+1. the complete option dictionary;
+2. how the solver works, phase by phase, with the options that act in each phase;
+3. the options that define the physics;
+4. how to read the log.
+
+Options added by this branch are marked **[branch]**.
+
+## 1. The option dictionary
+
+GR, matrix dissipation, low Mach number and low Tu. Copy it into any script that uses ADflow. Options
+not listed stay at the ADflow default on purpose.
+
+```python
+from adflow import ADFLOW
+
+options = {
+    # output
+    "gridFile": "wing.cgns",
+    "outputDirectory": "output",
+    "surfaceVariables": ["cp", "mach", "cf", "cfx", "cfy", "cfz", "yplus", "blank"],
+    "volumeVariables": ["intermittency", "fonset", "eddyratio"],
+    "monitorVariables": ["resrho", "cl", "cd", "cdp", "cdv", "yplus", "resturb", "totalr"],
+    "solutionPrecision": "double",
+    "liftIndex": 3,                         # axis that points up in your mesh
+    # physics (changes the answer)
+    "turbulenceModel": "SA-noft2-Gamma-Retheta",
+    "useft2SA": False,
+    "turbIntensityInf": 0.001,              # Tu 0.1 %
+    "eddyVisInfRatio": 2.79e-7,
+    "discretization": "central plus matrix dissipation",
+    "vis4": 0.04,
+    "epsShear": 0.0,
+    # solver (changes only how it converges)
+    "nCycles": 60000,
+    "L2Convergence": 1e-8,
+    "ANKCoupledSwitchTol": 1e-2,            # 2D studies: 1e-5
+    "ANKSecondOrdSwitchTol": 1e-4,          # 2D studies: 1e-6
+    "ANKCFLLimit": 1e8,
+    "ANKCharTimeStepType": "VLR",
+    "ANKPhysicalLSTol": 0.8,
+    "ANKUnsteadyLSTol": 2.0,
+    "ANKADPC": True,
+    "srcDtDeactivateIters": 200,            # 2D: 5
+    "ANKStallSwitchIters": 40,
+    "ANKStallSwitchCharOff": True,
+    "turbL2Convergence": 0.0,               # 2D: 1e-8
+    "ANKTransitionGlobalLambda": False,
+    "ANKLinResMax": 0.9,
+}
+CFD = ADFLOW(options=options)
+```
+
+## 2. How the solver works, and the options that drive it
+
+ADflow marches in pseudo-time towards the steady state. The run stops when the total residual has fallen
+by `L2Convergence` (1e-8, 8 orders) from the free stream, or when `nCycles` is reached.
+- `nCycles` counts linear iterations too. The default of 2000 is far too low.
+- A 10 M-cell 3D case used about 18 000.
+
+Low Mach number, low Tu and laminar bubbles make three things hard:
+- **Stiffness.** Sound travels about 15 times faster than the flow.
+- **Dissipation.** The scalar scheme adds too much dissipation at low Mach number.
+- **Hidden transition residuals.** γ and R̅eθt can cycle while the total residual, a flow norm, looks fine.
+
+### Phases
+
+| Log     | Phase                   | Linear system                                        | Entered below                                  |
+| ------- | ----------------------- | ---------------------------------------------------- | ---------------------------------------------- |
+| `ANK`   | segregated, first order | flow by Krylov; ν̃, γ, R̅eθt by separate sweeps        | start                                          |
+| `CANK`  | coupled, first order    | all unknowns in one system                           | `ANKCoupledSwitchTol` = 1e-2                   |
+| `CSANK` | coupled, second order   | exact (matrix-free) Jacobian: Newton-like            | `ANKSecondOrdSwitchTol` = 1e-4                 |
+
+- **Coupling early** took 29 times fewer iterations in 2D than never coupling, the default.
+- **Second order** must start early. At 1e-6 it never engaged, and S809 stalled at 2e-5.
+- **NK is off.** It has no pseudo-time term and stalls on these models.
+
+![Phases: previous and recommended option set](figures/solver_phases_old_new.png)
+
+The figure uses the 2D switch levels.
+
+### Pseudo-time step
+
+| Option | Value | What it does and why |
+| --- | --- | --- |
+| `ANKCFLLimit` | 1e8 | Largest pseudo-time step; at 1e8 each step is close to Newton. With 1e6 a swept wing took 9282 iterations without converging, with 1e8 534. 1e4 diverged on bubbles; 1e13 acts as VLR off |
+| `ANKCharTimeStepType` | `"VLR"` | Low-Mach scaling of the pseudo-time term of the flow equations (not of the Krylov preconditioner), so acoustic and flow waves advance together. Needed for the start-up: off from the start, 3 of 6 bubble cases failed, one on a wrong state (cd 176.7 instead of 111.1) |
+| `ANKStallSwitchCharOff` **[branch]** | `True` | Switches VLR off at the first stall of `CSANK`. VLR's 1/M² term stays large where the velocity is about 0 (bubble, wall), so those cells never take a Newton step: floor at 7–8 orders. Bubble cases: 0 of 7 without it, 7 of 7 with it, cd unchanged |
+
+### Step acceptance
+
+| Option | Value | What it does and why |
+| --- | --- | --- |
+| `ANKPhysicalLSTol` | 0.8 | Shrinks the step so that no cell changes ρ or energy by more than 80 % (default 20 %). One cell over the limit shrinks the step everywhere, and cells at a moving transition front always want large changes |
+| `ANKUnsteadyLSTol` | 2.0 | After the step, the pseudo-time residual may at most double (default: no growth). Otherwise the step is cut ×0.7, up to 12 times. The residual must rise before it falls while a front moves |
+| `ANKTransitionGlobalLambda` **[branch]** | `False` | γ and R̅eθt leave the global step limit and are damped cell by cell (paper Algorithm 2). With the default, a few cells at the front set the step for the whole field: on a swept wing γ set it in 7143 of about 7200 iterations. With a bubble, cd cycled 56 ± 6 counts; with `False` it is fixed at 66.75 |
+| `ANKLinResMax` | 0.9 | If the linear solve ends above this, the step is thrown away and the CFL halved. With the default 0.1 the CFL fell from 3.4e7 to 14 in 27 iterations and froze for 900 |
+
+The two line-search values came with the 2D set that converged 126 of 126 optimisation solves. They were
+not tested alone against the defaults.
+
+### Phase switching and stopping
+
+| Option | Value | What it does and why |
+| --- | --- | --- |
+| `ANKStallSwitchIters` **[branch]** | 40 | If the residual has not halved in 40 iterations (below 1e-3, steps ≥ 0.5), go to the next phase without waiting for its threshold. The log says `ANK stall switch: ... -> coupled ANK`. At low Tu a transition equation cycles just above a threshold that is never reached. NACA 0012, Tu 0.03 %: 707 iterations stuck at 4.9 orders, against 196 iterations converged. 20 cost +54 %; 10 converged to a wrong state |
+| `turbL2Convergence` **[branch]** | 1e-8 (2D), 0 (3D, restarts) | Converged only if each transition residual is also below this factor times its own peak. It also removes the absolute linear tolerance, which otherwise stops convergence once the total is met. A run at "8 orders" had R̅eθt only 4.7 orders down. In 3D the transition equations reach about 5 orders when the forces are fixed, so use 0 |
+
+### Protecting the transition front
+
+| Option | Value | What it does and why |
+| --- | --- | --- |
+| `transitionSrcDtRestrict` **[branch]** | `True` (default) | Paper Eq. 59: in the ν̃, γ, R̅eθt rows the local pseudo-time step is limited to 0.9 / (source-term stiffness). It acts only at the transition front; the flow rows are not touched. Without it γ overshoots, gets clipped at 1e-10 and the run stalls |
+| `srcDtDeactivateIters` **[branch]** | 200 (3D), 5 (2D) | The restriction is released after this many consecutive clean `CSANK` steps (no backtrack), and re-armed by any backtrack. A stalled 3D state restarted with it released kept hundreds of clipped cells; with it on they were freed within 20 steps. 200 comes from the 3D recipe; it was not compared with 5 in 3D |
+| `ANKADPC` | `True` | Preconditioner built from the AD Jacobian instead of the finite-difference one, which is too weak for the coupled transition system |
+
+## 3. Options that define the physics
+
+These change the answer.
+
+| Option | Value | What it does and why |
+| --- | --- | --- |
+| `turbulenceModel` **[branch]** | `"SA-noft2-Gamma-Retheta"` | GR: SA plus γ (0 laminar, 1 turbulent; it multiplies SA production) and R̅eθt, which carries the onset criterion from the free stream, so transition depends on the pressure gradient upstream. Fully turbulent SA on S809: 116 counts instead of 64 |
+| `useft2SA` | `False` | Removes SA's own laminar "trip" term, which would fight γ |
+| `turbIntensityInf` **[branch]** | Tu / 100 | Main physical input: sets the onset correlation (lower Tu, later transition). NACA 0012: cd 62.2 counts at Tu 0.5 %, 50.85 at 0.03 % |
+| `eddyVisInfRatio` | 2.79e-7 | Free-stream eddy viscosity (ν̃/ν = 0.1, the paper's value). The default 0.009 makes the boundary layer turbulent: +17 % cd on NLF(1)-0416 |
+| `discretization`, `vis4` | matrix, 0.04 | Dissipation per wave (\|u\|, \|u\| ± c) instead of one scalar \|u\|+c. The scalar scheme makes results drift with Mach: NACA 0012 cdp 13.6 → 17.8 counts and x_tr 0.239 → 0.265 c from Mach 0.2 to 0.05. Matrix does not |
+| `epsShear` **[branch: made an option]** | 0.0 | Floor on the convected-wave eigenvalue (V_l). 0 is the paper's value; a floor adds dissipation exactly where transition is decided. The 3D matrix-dissipation adjoint with bubbles does not converge yet, and this limiter is being studied |
+
+Leave these at their defaults:
+- `transitionCrossflow` (off);
+- `turbResScale` (set by ADflow for GR);
+- `MGCycle` (`"sg"`; no multigrid for transition).
+
+## 4. Reading the log
+
+`resturb` in `monitorVariables` prints one residual per equation. Without it no stall can be diagnosed.
+
+```
+ Iter  Type     CFL       Step  LinRes  Res rho    Res gamma  Res retheta
+  393  CSANK   1.00E+08  1.00  0.029   1.26E-05   5.56E-06   9.76E-03
+ ANK stall switch: no progress in    40 iterations at rel  2.23E-08 -> characteristic time step off
+  394 *CSANK   1.00E+08  1.00  0.050   5.76E-07   2.23E-06   1.78E-03
+  395 *CSANK   1.00E+08  1.00  0.066   3.57E-08   2.45E-07   4.82E-04
+```
+
+How to read it:
+- **CFL:** size of the pseudo-time step.
+- **Step:** fraction of the update accepted (1.00 = full).
+- **LinRes:** how well the linear system was solved. 0.3–0.9 is normal deep in a 3D run.
+- **`*`:** the preconditioner was rebuilt.
+- **Each `Res` column:** compare it with its own peak, not with the total.
+- **Converged:** total down 8 orders, each `Res` column flat or falling, and cl and cd fixed to 4+ digits
+  over the last 100 iterations.
+
+![Previous against recommended option set, NACA 0012, Mach 0.089, Tu 0.03 %](figures/lowmach_convergence.png)
+
+- **Left (attached flow):** the previous set stops at 1e-5 below the coupling threshold. The recommended
+  set switches phase on the stall and reaches 1e-10.
+- **Right (laminar bubble):** the previous set cycles by ±20 counts. The recommended set fixes cd, sits on
+  the floor at 1e-8, switches VLR off, and drops to 1e-12.
+
+**Cost:**
+- Memory is about 34 kB per cell plus 0.1 GB per rank (8 M cells is about 300 GB).
+- A 2D airfoil takes 5–30 min on 8–32 ranks.
+- A 10 M-cell wing takes 1–3 h on 256 ranks.
+
+Patterns and fixes: [troubleshooting.md](troubleshooting.md). Every number: [solver_tuning.md](solver_tuning.md).

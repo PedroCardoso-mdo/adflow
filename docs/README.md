@@ -38,7 +38,7 @@ GR is the main model and the reference against which the other two are judged.
 ## Quick start
 
 1. Build and install as upstream ADflow. Two notes are in developer.md: no OpenMP, and the Python version.
-2. Take the complete option dictionary from [options_explained.md](options_explained.md) and pass it to
+2. Take the complete option dictionary from [solver_and_options.md](solver_and_options.md) and pass it to
    `ADFLOW(options=...)` in your own script. Change only `gridFile`, `turbIntensityInf` and
    `liftIndex` for a new case.
 3. Every log starts with a git banner (`| ADflow … | git <hash> (<branch>) |`), which tells which code
@@ -49,7 +49,7 @@ Two settings matter more than any other:
 - `ANKCFLLimit` must be raised to 1e8.
 
 Keep the whole dictionary: its stall switch, convergence gate and step-control options are what make
-low-Mach, low-Tu and laminar-bubble cases converge. [options_explained.md](options_explained.md) explains
+low-Mach, low-Tu and laminar-bubble cases converge. [solver_and_options.md](solver_and_options.md) explains
 each option.
 
 For developers: the validated option sets of every campaign are also collected as Python dictionaries
@@ -62,8 +62,7 @@ in `examples/transition/recipes.py`, with runnable case scripts (`run_airfoil.py
 | Page                                             | Content                                                                              |
 | ------------------------------------------------ | ------------------------------------------------------------------------------------ |
 | [start_here.md](start_here.md)                   | What the code is for, the analysis chain, reading order, five rules                  |
-| [solver_explained.md](solver_explained.md)       | Solver phases, low-Mach time step, CFL and step, how to read the log                 |
-| [options_explained.md](options_explained.md)     | The options of a 3D low-Mach run: what each does, why it is on, what fails without it |
+| [solver_and_options.md](solver_and_options.md)   | The option dictionary; solver phases with the options that drive them; physics options; reading the log |
 | [troubleshooting.md](troubleshooting.md)         | Why a run is not converging: symptom in the log, cause, what to change               |
 | [low_mach.md](low_mach.md)                       | Low Mach number and laminar bubbles in 2D; lessons from 3D runs; what is open        |
 | [validation_overview.md](validation_overview.md) | GR with matrix dissipation against the paper and the experiments, in figures         |

@@ -1,7 +1,7 @@
 # Results: low Mach number and laminar bubbles
 
-This page holds the results only. The options are explained in [options_explained.md](options_explained.md)
-and the solver in [solver_explained.md](solver_explained.md).
+This page holds the results only. The options are explained in [solver_and_options.md](solver_and_options.md)
+and the solver in [solver_and_options.md](solver_and_options.md).
 
 The recommended option set was built on the cases below. They are compared with the option set used before,
 which had been validated at Mach 0.1 and above. The five options that differ are `ANKStallSwitchIters`,
