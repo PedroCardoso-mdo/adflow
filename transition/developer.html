@@ -1,0 +1,737 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Developer notes &mdash; ADflow  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../_static/theme_overrides.css?v=f018f831" />
+      <link rel="stylesheet" type="text/css" href="../_static/transition_tables.css?v=3d67bfd3" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../_static/doctools.js?v=9a2dae69"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Tried and rejected" href="tried_and_rejected.html" />
+    <link rel="prev" title="Verification" href="verification.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            ADflow
+              <img src="../_static/MDO_Lab_logo_RTD.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../introduction.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../install.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tutorial.html">Tutorial</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../options.html">Options</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../costFunctions.html">Cost Functions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../costFunctions.html#references">References</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../API.html">pyADflow API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../solvers.html">Solvers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../performance.html">Performance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../devguide.html">Developers Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../verification.html">Verification and Validation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../citation.html">Citation</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Transition models: getting started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="index.html">ADflow with laminar–turbulent transition models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="start_here.html">Start here</a></li>
+<li class="toctree-l1"><a class="reference internal" href="solver_and_options.html">Solver and options</a></li>
+<li class="toctree-l1"><a class="reference internal" href="troubleshooting.html">Troubleshooting: why is my run not converging?</a></li>
+<li class="toctree-l1"><a class="reference internal" href="low_mach.html">Results: low Mach number and laminar bubbles</a></li>
+<li class="toctree-l1"><a class="reference internal" href="validation_overview.html">Does the model give the right answer?</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Transition models: reference</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="models.html">Transition models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="recipes.html">Validated solver recipes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="solver_tuning.html">Solver evidence: why the option set is what it is</a></li>
+<li class="toctree-l1"><a class="reference internal" href="options.html">Options added by this fork</a></li>
+<li class="toctree-l1"><a class="reference internal" href="validation.html">Validation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="verification.html">Verification</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Developer notes</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#code-map">1. Code map</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#model">Model</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#solver">Solver</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#adjoint">Adjoint</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#options-output-python">Options, output, Python</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#non-dimensionalisation">2. Non-dimensionalisation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#porting-an-equation-from-a-paper">Porting an equation from a paper</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#derivative-code">3. Derivative code</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#what-is-differentiated">What is differentiated</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#regenerating">Regenerating</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#known-traps">Known traps</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#rotating-frames">4. Rotating frames</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#solver-internals-worth-knowing">5. Solver internals worth knowing</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#tags-in-code-comments">Tags in code comments</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#differences-from-upstream-behaviour">6. Differences from upstream behaviour</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#build-notes">7. Build notes</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="tried_and_rejected.html">Tried and rejected</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">ADflow</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Developer notes</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/transition/developer.md.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="developer-notes">
+<h1>Developer notes<a class="headerlink" href="#developer-notes" title="Link to this heading"></a></h1>
+<p>Where the code is, the conventions that are easy to get wrong, how the derivative code is generated, and
+how this fork differs from upstream ADflow. Where this page and the code disagree, the code is right.</p>
+<section id="code-map">
+<h2>1. Code map<a class="headerlink" href="#code-map" title="Link to this heading"></a></h2>
+<p>State vector: <code class="docutils literal notranslate"><span class="pre">w(:,:,:,1:5)</span></code> = ρ, u, v, w, ρE; <code class="docutils literal notranslate"><span class="pre">itu1</span></code> = ν̃; <code class="docutils literal notranslate"><span class="pre">itu2</span></code> = γ (GR, SA-γ); <code class="docutils literal notranslate"><span class="pre">itu3</span></code> = R̅eθt (GR).
+Model identifiers: <code class="docutils literal notranslate"><span class="pre">spalartallmarasnoft2gammaretheta</span></code> and <code class="docutils literal notranslate"><span class="pre">spalartallmarasnoft2gamma</span></code> in
+<code class="docutils literal notranslate"><span class="pre">src/modules/constants.F90</span></code>. SA-BCM has no identifier of its own (it is plain SA with <code class="docutils literal notranslate"><span class="pre">useSABCM</span></code>).
+Every path that is not specific to R̅eθt accepts both identifiers.</p>
+<section id="model">
+<h3>Model<a class="headerlink" href="#model" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>File</p></th>
+<th class="head"><p>Content</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">src/turbulence/saGammaRetheta.F90</span></code></p></td>
+<td><p>GR. <code class="docutils literal notranslate"><span class="pre">saGammaReTheta_block</span></code> (driver), <code class="docutils literal notranslate"><span class="pre">Source</span></code>, <code class="docutils literal notranslate"><span class="pre">Viscous</span></code>, <code class="docutils literal notranslate"><span class="pre">ResScale</span></code> (the three differentiated routines), <code class="docutils literal notranslate"><span class="pre">saGammaReThetaSolve</span></code> (turbulence DADI: scalar, 2×2 or 3×3 block), <code class="docutils literal notranslate"><span class="pre">evalSrcJacBlock</span></code> and <code class="docutils literal notranslate"><span class="pre">computeSrcLambda</span></code> (source Jacobian and its largest eigenvalue for the time-step restriction), <code class="docutils literal notranslate"><span class="pre">warnRotatingTransition</span></code>. The header lists the slots of the diagnostics array.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">src/turbulence/saGamma.F90</span></code></p></td>
+<td><p>SA-γ, same structure: <code class="docutils literal notranslate"><span class="pre">saGamma_block</span></code>, <code class="docutils literal notranslate"><span class="pre">cellSources</span></code>, <code class="docutils literal notranslate"><span class="pre">cellKinematics</span></code>, <code class="docutils literal notranslate"><span class="pre">sgSource</span></code>, <code class="docutils literal notranslate"><span class="pre">sgViscous</span></code>, <code class="docutils literal notranslate"><span class="pre">sgResScale</span></code>, <code class="docutils literal notranslate"><span class="pre">saGammaSolve</span></code>, <code class="docutils literal notranslate"><span class="pre">evalSrcJacBlockSaGamma</span></code>, <code class="docutils literal notranslate"><span class="pre">computeSrcLambdaSaGamma</span></code>. The header numbers the model equations 1–10. Blocks marked LOCKSTEP are copies of the GR file and must be kept in step with it.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">src/turbulence/sa.F90</span></code></p></td>
+<td><p>Upstream SA plus the SA-BCM intermittency inside <code class="docutils literal notranslate"><span class="pre">saSource</span></code> (active only with <code class="docutils literal notranslate"><span class="pre">useSABCM</span></code>), and <code class="docutils literal notranslate"><span class="pre">saBCMIntermittency</span></code>, which recomputes γ for output.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">src/turbulence/turbUtils.F90</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">reThetaTCorrelation</span></code>, <code class="docutils literal notranslate"><span class="pre">flengthCorrelation</span></code>, <code class="docutils literal notranslate"><span class="pre">rethetacCorrelation</span></code>, <code class="docutils literal notranslate"><span class="pre">smoothMinMax</span></code> (differentiated through the source routines); block-tridiagonal solvers <code class="docutils literal notranslate"><span class="pre">tdia2x2</span></code>, <code class="docutils literal notranslate"><span class="pre">tdia3x3</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">src/turbulence/turbBCRoutines.F90</span></code></p></td>
+<td><p>Wall condition of γ and R̅eθt (zero normal gradient); far field through the generic free-stream ghost value.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">src/turbulence/turbAPI.F90</span></code></p></td>
+<td><p>Dispatch of the turbulence residual and solve to the model.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">src/modules/paramTurb.F90</span></code></p></td>
+<td><p>Model constants (<code class="docutils literal notranslate"><span class="pre">rsaGR*</span></code>): c_a1, c_a2, c_e1, c_e2, c_θt, σ, bounds of γ and R̅eθt, Tu floor, vorticity-limiter divisor, the λ_θ clamp switch; size of the diagnostics array.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">src/initFlow/initializeFlow.F90</span></code></p></td>
+<td><p>Free-stream and initial values (γ∞ = 1, R̅eθt∞ from the correlation, interior γ = 0.02).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">src/initFlow/variableReading.F90</span></code></p></td>
+<td><p>Restart of the transition fields (<code class="docutils literal notranslate"><span class="pre">readTurbSaGammaRetheta</span></code>, <code class="docutils literal notranslate"><span class="pre">readTurbSaGamma</span></code>).</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="solver">
+<h3>Solver<a class="headerlink" href="#solver" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>File</p></th>
+<th class="head"><p>Content</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">src/NKSolver/NKSolvers.F90</span></code></p></td>
+<td><p>NK: <code class="docutils literal notranslate"><span class="pre">getNKColScale</span></code>, <code class="docutils literal notranslate"><span class="pre">applyNKColumnScaling</span></code>, <code class="docutils literal notranslate"><span class="pre">applyNKSrcDtDiagonal</span></code>, <code class="docutils literal notranslate"><span class="pre">NKSrcDtMatMult</span></code>, <code class="docutils literal notranslate"><span class="pre">applyNKAlgorithm2Damping</span></code>, relaxed <code class="docutils literal notranslate"><span class="pre">LSCubic</span></code> (<code class="docutils literal notranslate"><span class="pre">NKLSRelax</span></code>), <code class="docutils literal notranslate"><span class="pre">configureMFFD</span></code>. ANK and coupled ANK: <code class="docutils literal notranslate"><span class="pre">getFullColScale</span></code>, <code class="docutils literal notranslate"><span class="pre">getTurbColScale</span></code>, <code class="docutils literal notranslate"><span class="pre">setWVecANKScaled</span></code> and friends, <code class="docutils literal notranslate"><span class="pre">applyANKColumnScaling</span></code>, <code class="docutils literal notranslate"><span class="pre">applyANKAlgorithm2Damping</span></code>, <code class="docutils literal notranslate"><span class="pre">computeUnsteadyResANK</span></code>, the physicality checks, the source-term restriction in <code class="docutils literal notranslate"><span class="pre">computeTimeStepBlock</span></code> and the turbulence Jacobian.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">src/NKSolver/blockette.F90</span></code></p></td>
+<td><p>Cache-blocked residual. Contains hand-maintained copies of the GR kernels (<code class="docutils literal notranslate"><span class="pre">saGammaRethetaSource</span></code>, <code class="docutils literal notranslate"><span class="pre">…Advection</span></code>, <code class="docutils literal notranslate"><span class="pre">…Viscous</span></code>, <code class="docutils literal notranslate"><span class="pre">…ResScale</span></code>) and the SA-BCM term. pyADflow forces this path off for GR and SA-γ; a test compares it with the block residual.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">src/solver/solvers.F90</span></code>, <code class="docutils literal notranslate"><span class="pre">src/utils/utils.F90</span></code></p></td>
+<td><p>Residual monitoring for the extra equations; <code class="docutils literal notranslate"><span class="pre">sumAllResidualsScaled</span></code> (the <code class="docutils literal notranslate"><span class="pre">scaledtotalr</span></code> monitor).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">src/solver/fluxes.F90</span></code></p></td>
+<td><p>Matrix-dissipation limiter coefficients read from <code class="docutils literal notranslate"><span class="pre">epsAcoustic</span></code> / <code class="docutils literal notranslate"><span class="pre">epsShear</span></code> (module <code class="docutils literal notranslate"><span class="pre">inputDissipation</span></code>, separate from <code class="docutils literal notranslate"><span class="pre">inputDiscretization</span></code> because the differentiated flux routines import that whole module).</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="adjoint">
+<h3>Adjoint<a class="headerlink" href="#adjoint" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>File</p></th>
+<th class="head"><p>Content</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">src/adjoint/Makefile_tapenade</span></code></p></td>
+<td><p>Source list and routine heads handed to Tapenade (Section 3).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">src/adjoint/masterRoutines.F90</span></code></p></td>
+<td><p>The five sweeps <code class="docutils literal notranslate"><span class="pre">master</span></code>, <code class="docutils literal notranslate"><span class="pre">master_d</span></code>, <code class="docutils literal notranslate"><span class="pre">master_b</span></code>, <code class="docutils literal notranslate"><span class="pre">master_state_b</span></code>, <code class="docutils literal notranslate"><span class="pre">block_res_state_d</span></code>; each has one <code class="docutils literal notranslate"><span class="pre">select</span> <span class="pre">case</span> <span class="pre">(turbModel)</span></code> that calls Source → advection → Viscous → ResScale.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">src/adjoint/adjointUtils.F90</span></code></p></td>
+<td><p>Preconditioner assembly for the extra states; <code class="docutils literal notranslate"><span class="pre">setupFieldSplitKSP</span></code> (PETSc field split over {flow}, {ν̃}, {γ, R̅eθt}).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">src/adjoint/adjointAPI.F90</span></code></p></td>
+<td><p>LGMRES and field-split selection.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">src/adjoint/autoEdit/*.py</span></code></p></td>
+<td><p>Post-processing of the Tapenade output (module renaming, removal of unneeded push/pop in the fast reverse code).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">src/adjoint/output{Forward,Reverse,ReverseFast}/</span></code></p></td>
+<td><p>Generated code (<code class="docutils literal notranslate"><span class="pre">saGammaRetheta_*</span></code>, <code class="docutils literal notranslate"><span class="pre">saGamma_*</span></code>, <code class="docutils literal notranslate"><span class="pre">sa_*</span></code>, <code class="docutils literal notranslate"><span class="pre">turbUtils_*</span></code>). Never edited by hand.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="options-output-python">
+<h3>Options, output, Python<a class="headerlink" href="#options-output-python" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>File</p></th>
+<th class="head"><p>Content</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">src/modules/inputParam.F90</span></code></p></td>
+<td><p>Fortran option variables.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">src/inputParam/inputParamRoutines.F90</span></code></p></td>
+<td><p>Defaults and input checks (<code class="docutils literal notranslate"><span class="pre">useSABCM</span></code> requirements, model consistency).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">src/f2py/adflow.pyf</span></code></p></td>
+<td><p>Hand-maintained f2py interface. <strong>A module variable missing here makes the Python option a silent no-op</strong>: <code class="docutils literal notranslate"><span class="pre">setOption</span></code> succeeds and reads back the value, the Fortran code keeps its default. Check the module block in this file for every new option.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">adflow/pyADflow.py</span></code></p></td>
+<td><p>Option table and map, model-dependent defaults, input checks, start-up banner.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">src/output/outputMod.F90</span></code>, <code class="docutils literal notranslate"><span class="pre">src/modules/cgnsNames.f90</span></code>, <code class="docutils literal notranslate"><span class="pre">src/modules/extraOutput.f90</span></code>, <code class="docutils literal notranslate"><span class="pre">src/output/writeCGNSSurface.F90</span></code></p></td>
+<td><p>Volume and surface output of the transition fields and diagnostics.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">src/modules/block.F90</span></code>, <code class="docutils literal notranslate"><span class="pre">blockPointers.F90</span></code></p></td>
+<td><p>The per-block diagnostics array <code class="docutils literal notranslate"><span class="pre">transitionDebug</span></code>, filled in the source routine. All diagnostics go through it to the CGNS files.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">src/partitioning/readCGNSGrid.F90</span></code>, <code class="docutils literal notranslate"><span class="pre">src/modules/precision.F90</span></code></p></td>
+<td><p>Periodic-boundary read through variables of a kind that stays real in the complex build.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">setup.py</span></code></p></td>
+<td><p>Writes <code class="docutils literal notranslate"><span class="pre">adflow/gitInfo.py</span></code> (Section 7).</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="non-dimensionalisation">
+<h2>2. Non-dimensionalisation<a class="headerlink" href="#non-dimensionalisation" title="Link to this heading"></a></h2>
+<p>ADflow uses a pressure–density non-dimensionalisation, not a velocity-based one. The source of truth is
+<code class="docutils literal notranslate"><span class="pre">referenceState</span></code> in <code class="docutils literal notranslate"><span class="pre">src/initFlow/initializeFlow.F90</span></code> and the comments in <code class="docutils literal notranslate"><span class="pre">src/modules/flowVarRefState.F90</span></code>.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Quantity</p></th>
+<th class="head"><p>Value in the code</p></th>
+<th class="head"><p>Consequence</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Reference pressure, density, temperature</p></td>
+<td><p>free-stream values</p></td>
+<td><p>p∞ = 1, ρ∞ = 1</p></td>
+</tr>
+<tr class="row-odd"><td><p>Reference length</p></td>
+<td><p>1 m (coordinates are converted to metres)</p></td>
+<td><p>never appears explicitly; lengths are physical lengths in metres</p></td>
+</tr>
+<tr class="row-even"><td><p>Velocity scale</p></td>
+<td><p>√(p_ref/ρ_ref)</p></td>
+<td><p><strong>free-stream speed is M·√γ_gas, not 1</strong></p></td>
+</tr>
+<tr class="row-odd"><td><p>Viscosity scale</p></td>
+<td><p>√(p_ref·ρ_ref)</p></td>
+<td><p>ρ_ref·u_ref/μ_ref = 1</p></td>
+</tr>
+<tr class="row-even"><td><p>Time scale</p></td>
+<td><p>√(ρ_ref/p_ref)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">timeRef</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rlv</span></code>, <code class="docutils literal notranslate"><span class="pre">rev</span></code></p></td>
+<td><p>μ/μ∞ and μ_t/μ∞ (ratios)</p></td>
+<td><p>not multiplied by 1/Re</p></td>
+</tr>
+<tr class="row-even"><td><p>Reynolds number</p></td>
+<td><p>enters only through <code class="docutils literal notranslate"><span class="pre">muInf</span></code> = μ∞,dim/μ_ref</p></td>
+<td><p>u∞/ν∞ in code units is the physical unit Reynolds number (per metre)</p></td>
+</tr>
+</tbody>
+</table>
+<section id="porting-an-equation-from-a-paper">
+<h3>Porting an equation from a paper<a class="headerlink" href="#porting-an-equation-from-a-paper" title="Link to this heading"></a></h3>
+<p>Piotrowski and Zingg non-dimensionalise with the free-stream sound speed and a reference length, so their
+equations carry explicit Re or 1/Re factors (time scale, θ, Re_S, λ_θ, Re_scf). In ADflow those factors
+are absorbed by the non-dimensional viscosity.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Rule</p></th>
+<th class="head"><p>Example</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Keep velocities in code units and viscosities as stored; <strong>drop the paper’s Re and 1/Re</strong></p></td>
+<td><p>Time scale of the R̅eθt source: paper t = 500·μ/(ρU²)·(1/Re); code <code class="docutils literal notranslate"><span class="pre">timeScale</span> <span class="pre">=</span> <span class="pre">500·nu/velMag2</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>ν-based groups then evaluate to physical values</p></td>
+<td><p>θ = R̅eθt·ν/U is the momentum thickness in metres; Re_S, Re_v, R̅eθt are physical Reynolds numbers, as the correlations expect</p></td>
+</tr>
+<tr class="row-even"><td><p>Lengths given as inputs are in mesh units</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">transitionRoughnessHeight</span></code> 3.3e-6 = 3.3 µm on a metre-scaled mesh; rescale it with the mesh</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Exception: the vorticity limiter</strong></p></td>
+<td><p>In M·√(M·Re)/20 the √Re is a physical calibration scale (wall vorticity of a boundary layer ∝ √(ρU³/(μ·l))), tied by the paper to the root chord. Dropping it would silently set l = 1 m. The code keeps the length: Ω_cap = U·√(U/(ν∞·l))/20 with l = <code class="docutils literal notranslate"><span class="pre">transitionRefLength</span></code> (default: AeroProblem <code class="docutils literal notranslate"><span class="pre">chordRef</span></code>).</p></td>
+</tr>
+<tr class="row-even"><td><p>A threshold built from free-stream quantities makes the residual depend on the free stream</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">uInf</span></code> and <code class="docutils literal notranslate"><span class="pre">muInf</span></code> must be declared as active inputs of the source routines in the Tapenade heads, otherwise ∂R/∂Mach-type derivatives miss the limiter in the cells where it acts (∂R/∂w is unaffected).</p></td>
+</tr>
+</tbody>
+</table>
+<p>The crossflow term follows the same rules: h/θ is a ratio of two physical lengths, H_cf is dimensionless,
+Re_scf is a physical Reynolds number, D_scf has the units of the R̅eθt production, and no Re factor appears.
+For SA-BCM the vorticity is in code units and ν̃/ν is a ratio, so no Re factor appears either.</p>
+</section>
+</section>
+<section id="derivative-code">
+<h2>3. Derivative code<a class="headerlink" href="#derivative-code" title="Link to this heading"></a></h2>
+<section id="what-is-differentiated">
+<h3>What is differentiated<a class="headerlink" href="#what-is-differentiated" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Model</p></th>
+<th class="head"><p>Routines differentiated in forward and reverse mode</p></th>
+<th class="head"><p>State-only reverse (“fast”)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>SA, SA-BCM</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">sa%saSource</span></code>, <code class="docutils literal notranslate"><span class="pre">sa%saViscous</span></code>, <code class="docutils literal notranslate"><span class="pre">sa%saResScale</span></code></p></td>
+<td><p>same routines, inputs <code class="docutils literal notranslate"><span class="pre">w</span></code>, <code class="docutils literal notranslate"><span class="pre">rlv</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>GR</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">saGammaRetheta%Source</span></code> (inputs include <code class="docutils literal notranslate"><span class="pre">uInf</span></code>, <code class="docutils literal notranslate"><span class="pre">muInf</span></code>), <code class="docutils literal notranslate"><span class="pre">%Viscous</span></code>, <code class="docutils literal notranslate"><span class="pre">%ResScale</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Source(w,</span> <span class="pre">rlv)</span></code>, <code class="docutils literal notranslate"><span class="pre">Viscous</span></code>, <code class="docutils literal notranslate"><span class="pre">ResScale</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>SA-γ</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">saGamma%sgSource</span></code> (inputs include <code class="docutils literal notranslate"><span class="pre">uInf</span></code>, <code class="docutils literal notranslate"><span class="pre">muInf</span></code>), <code class="docutils literal notranslate"><span class="pre">%sgViscous</span></code>, <code class="docutils literal notranslate"><span class="pre">%sgResScale</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">sgSource(w,</span> <span class="pre">rlv)</span></code>, <code class="docutils literal notranslate"><span class="pre">sgViscous</span></code>, <code class="docutils literal notranslate"><span class="pre">sgResScale</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>all</p></td>
+<td><p>turbulence advection, eddy viscosity, turbulence boundary conditions</p></td>
+<td><p>same</p></td>
+</tr>
+</tbody>
+</table>
+<p>SA-BCM has no routine of its own: its intermittency is inside <code class="docutils literal notranslate"><span class="pre">saSource</span></code>. The correlations and
+<code class="docutils literal notranslate"><span class="pre">smoothMinMax</span></code> are differentiated through the source routines.</p>
+<p>Not differentiated, so changes confined to them need no regeneration: everything behind
+<code class="docutils literal notranslate"><span class="pre">#ifndef</span> <span class="pre">USE_TAPENADE</span></code> (the implicit left-hand side of the DADI solve, the block-tridiagonal solvers, the
+non-negativity clips of the diagonal), <code class="docutils literal notranslate"><span class="pre">evalSrcJacBlock*</span></code> and <code class="docutils literal notranslate"><span class="pre">computeSrcLambda*</span></code> (preconditioner and
+time-step restriction only), the diagnostics array.</p>
+<p>A new model needs a case in <strong>all five</strong> sweeps of <code class="docutils literal notranslate"><span class="pre">masterRoutines.F90</span></code> and its three routine heads in
+<code class="docutils literal notranslate"><span class="pre">Makefile_tapenade</span></code>; a missing one drops terms from the adjoint without an error.</p>
+</section>
+<section id="regenerating">
+<h3>Regenerating<a class="headerlink" href="#regenerating" title="Link to this heading"></a></h3>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>src/adjoint
+make<span class="w"> </span>-f<span class="w"> </span>Makefile_tapenade<span class="w"> </span>ad_forward<span class="w"> </span>ad_reverse<span class="w"> </span>ad_reverse_fast<span class="w">   </span><span class="c1"># needs TAPENADE_HOME; run in the foreground</span>
+<span class="nb">cd</span><span class="w"> </span>../..
+make<span class="w">                      </span><span class="c1"># real build; build the complex library as well before any complex-step check</span>
+rm<span class="w"> </span>-rf<span class="w"> </span>build<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>.<span class="w"> </span>--no-deps
+</pre></div>
+</div>
+<p>The generated files in this repository were produced with Tapenade 3.16. Regenerate after any change to a
+differentiated routine or to a module variable it reads, then run the ladder of
+<a class="reference internal" href="verification.html"><span class="std std-doc">verification.md</span></a> (retrain the references first).</p>
+</section>
+<section id="known-traps">
+<h3>Known traps<a class="headerlink" href="#known-traps" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Trap</p></th>
+<th class="head"><p>Symptom</p></th>
+<th class="head"><p>What to do</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Identifier ending in <code class="docutils literal notranslate"><span class="pre">_c</span></code></p></td>
+<td><p>Collides with names Tapenade generates</p></td>
+<td><p>Do not use such names in differentiated code</p></td>
+</tr>
+<tr class="row-odd"><td><p>In-place clamp of an active variable, <code class="docutils literal notranslate"><span class="pre">x</span> <span class="pre">=</span> <span class="pre">smoothMinMax(x,</span> <span class="pre">…)</span></code></p></td>
+<td><p>The fast reverse code is wrong (once with the wrong sign on the R̅eθt rows) while forward, reverse and complex step agree: the post-processing removes the push/pop that saves the overwritten value</p></td>
+<td><p>Use distinct targets (<code class="docutils literal notranslate"><span class="pre">raw</span></code> → <code class="docutils literal notranslate"><span class="pre">clamped</span></code> → <code class="docutils literal notranslate"><span class="pre">local</span></code>)</p></td>
+</tr>
+<tr class="row-even"><td><p>Module variable passed directly to a differentiated helper</p></td>
+<td><p>Wrong or missing derivative code for the argument</p></td>
+<td><p>Copy the module variable to a local first, pass the local</p></td>
+</tr>
+<tr class="row-odd"><td><p>Source line longer than 132 columns</p></td>
+<td><p>Tapenade fails to parse the unit, <strong>the make target still returns 0</strong>, and the old generated file stays in place</p></td>
+<td><p>After every regeneration search the Tapenade log for “not found” and check the modification times of the <code class="docutils literal notranslate"><span class="pre">_d</span></code>, <code class="docutils literal notranslate"><span class="pre">_b</span></code>, <code class="docutils literal notranslate"><span class="pre">_fast_b</span></code> files</p></td>
+</tr>
+<tr class="row-even"><td><p>Routine with branches and a restricted <code class="docutils literal notranslate"><span class="pre">use</span> <span class="pre">constants,</span> <span class="pre">only:</span> <span class="pre">…</span></code></p></td>
+<td><p>Generated code misses symbols</p></td>
+<td><p>Import <code class="docutils literal notranslate"><span class="pre">constants</span></code> without an <code class="docutils literal notranslate"><span class="pre">only</span></code> list</p></td>
+</tr>
+<tr class="row-odd"><td><p>Bare real literal passed to <code class="docutils literal notranslate"><span class="pre">smoothMinMax</span></code></p></td>
+<td><p>Kind mismatch in the complex build</p></td>
+<td><p>Pass named parameters from <code class="docutils literal notranslate"><span class="pre">paramTurb</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">USE_COMPLEX</span></code> branch in residual code</p></td>
+<td><p>Real and complex builds compute different residuals</p></td>
+<td><p>Keep the residual kind-generic; real-part casts only in solver step limiters</p></td>
+</tr>
+<tr class="row-odd"><td><p>Active input missing from a routine head</p></td>
+<td><p>Complex-step partials fail on the transition rows of ∂R/∂(Mach, P, T)</p></td>
+<td><p>Add the input (e.g. <code class="docutils literal notranslate"><span class="pre">uInf</span></code>, <code class="docutils literal notranslate"><span class="pre">muInf</span></code>) to the head</p></td>
+</tr>
+<tr class="row-even"><td><p>Option not declared in <code class="docutils literal notranslate"><span class="pre">adflow.pyf</span></code></p></td>
+<td><p>The option has no effect and no error is raised</p></td>
+<td><p>Declare it in the module block; read it back from Fortran memory to confirm</p></td>
+</tr>
+<tr class="row-odd"><td><p>Hand edit of generated code</p></td>
+<td><p>Lost at the next regeneration, and the derivative no longer matches the source</p></td>
+<td><p>Change the source or the <code class="docutils literal notranslate"><span class="pre">autoEdit</span></code> scripts and regenerate</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="rotating-frames">
+<h2>4. Rotating frames<a class="headerlink" href="#rotating-frames" title="Link to this heading"></a></h2>
+<p>The model is validated only on inertial-frame cases. On a rotating mesh the GR transition terms are
+evaluated in the relative frame, where the blade boundary layer is steady and the correlations are defined.
+Every change reduces exactly to the inertial formula when the rotation rate is zero.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Term</p></th>
+<th class="head"><p>In a rotating frame</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Stored velocity</p></td>
+<td><p>absolute (the rotating no-slip wall sets Ω×r)</p></td>
+</tr>
+<tr class="row-odd"><td><p>Vorticity used by the model</p></td>
+<td><p>curl of the absolute velocity − 2Ω = relative vorticity (same convention as upstream SA)</p></td>
+</tr>
+<tr class="row-even"><td><p>Vorticity-limiter speed</p></td>
+<td><p>√(U∞² + (Ω×r)²), the local section speed, instead of U∞ (which vanishes in hover)</p></td>
+</tr>
+<tr class="row-odd"><td><p>θ, time scale, δ, streamwise direction for λ_θ</p></td>
+<td><p>relative velocity V − Ω×r, with Ω×r evaluated at the cell centre</p></td>
+</tr>
+<tr class="row-even"><td><p>Helicity parameter H_cf</p></td>
+<td><p>relative velocity and relative vorticity (helicity is not frame invariant)</p></td>
+</tr>
+<tr class="row-odd"><td><p>Strain rate, velocity-gradient stencils</p></td>
+<td><p>unchanged (frame invariant; in dU/ds the antisymmetric rotation part cancels)</p></td>
+</tr>
+</tbody>
+</table>
+<p>The correction is applied in every copy of the GR source logic (residual, DADI Jacobian,
+<code class="docutils literal notranslate"><span class="pre">evalSrcJacBlock</span></code>). SA-γ computes its kinematics in the relative frame in the same way.
+<code class="docutils literal notranslate"><span class="pre">warnRotatingTransition</span></code> reports once which form is active: a rotation rate defined on the mesh sections is
+corrected for; one set only through the Python <code class="docutils literal notranslate"><span class="pre">setRotationRate</span></code> call is not (the same limitation as
+upstream SA).</p>
+<p>Status: the zero-rotation case is bit-identical and the derivative suites passed with the correction in
+place, but <strong>no rotating case has been run</strong>. Near the axis in pure hover the limiter speed tends to zero.</p>
+</section>
+<section id="solver-internals-worth-knowing">
+<h2>5. Solver internals worth knowing<a class="headerlink" href="#solver-internals-worth-knowing" title="Link to this heading"></a></h2>
+<p>Items already covered in <a class="reference internal" href="solver_and_options.html"><span class="std std-doc">solver_and_options.md</span></a> (phases, line-search tolerances,
+CFL ceiling, memory) and <a class="reference internal" href="recipes.html"><span class="std std-doc">recipes.md</span></a> (ladders per case) are not repeated.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Topic</p></th>
+<th class="head"><p>Finding</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Which phase is the paper’s “inexact Newton”</p></td>
+<td><p>The phase (T + A₂)·ΔQ = −R of Piotrowski’s solver is ADflow’s second-order ANK (CSANK), not NK. NK is its limit with no time term. Letting CSANK finish with <code class="docutils literal notranslate"><span class="pre">useNKSolver=False</span></code> is the paper’s algorithm, not a workaround.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Source-term time-step restriction</p></td>
+<td><p>λ_source is the largest positive eigenvalue of the source Jacobian, which is block triangular, so the eigenvalue is exact. DADI: added to the diagonal (<code class="docutils literal notranslate"><span class="pre">qq</span> <span class="pre">+=</span> <span class="pre">λ/limit</span></code>), never released. Krylov paths: <code class="docutils literal notranslate"><span class="pre">max(1/Δt,</span> <span class="pre">λ/limit)</span></code> on the turbulence diagonal, released after <code class="docutils literal notranslate"><span class="pre">srcDtDeactivateIters</span></code> steps without backtracking, re-armed on a backtrack. Only the left-hand side is touched; the converged solution is the same. The limit is 0.9; the thesis and the solver paper use 0.8 (not tested as a difference).</p></td>
+</tr>
+<tr class="row-even"><td><p>Release on a flat residual</p></td>
+<td><p>Once released, the restriction is not re-armed by a residual that stays flat. Raising <code class="docutils literal notranslate"><span class="pre">srcDtDeactivateIters</span></code> to 100000 on a stalled case moved the stalled residual slightly and did not remove the stall.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Per-node damping (P&amp;Z Algorithm 2)</p></td>
+<td><p>DADI: γ and R̅eθt are damped independently, each with its own back-off loop θ^m (<code class="docutils literal notranslate"><span class="pre">transitionDampTheta</span></code>, capped by <code class="docutils literal notranslate"><span class="pre">transitionDampMaxIter</span></code>); ν̃ is only kept non-negative. A hard clip to the bounds follows only if a loop is exhausted. NK: <code class="docutils literal notranslate"><span class="pre">applyNKAlgorithm2Damping</span></code>. Coupled ANK: <code class="docutils literal notranslate"><span class="pre">applyANKAlgorithm2Damping</span></code>, active exactly when <code class="docutils literal notranslate"><span class="pre">ANKTransitionGlobalLambda=False</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p>Physicality check in segregated turbulence ANK</p></td>
+<td><p>γ: absolute bounds [1e-10, 2]; the full step is taken unless it violates them, with a floor of 0.05 on the step factor. A relative check would collapse the step in laminar regions. ν̃ and R̅eθt: relative tolerances (<code class="docutils literal notranslate"><span class="pre">ANKPhysicalLSTolTurb</span></code>; 0.99 for R̅eθt). The two numbers 0.05 and 0.99 are constants.</p></td>
+</tr>
+<tr class="row-odd"><td><p>What limits the coupled step</p></td>
+<td><p>Measured on the swept wing over about 7200 coupled iterations: γ set the global step in 7143 of them, ν̃ in 53, density in 3. A few cells at the transition front throttle the whole field; this is what <code class="docutils literal notranslate"><span class="pre">ANKTransitionGlobalLambda=False</span></code> removes.</p></td>
+</tr>
+<tr class="row-even"><td><p>CFL floor</p></td>
+<td><p>The ANK CFL floor is itself ramped with convergence, so deep in the convergence the CFL cutback has no room to act; <code class="docutils literal notranslate"><span class="pre">ANKCFLMinCap</span></code> puts an absolute ceiling on the floor. After a deep restart the CFL re-ramps from <code class="docutils literal notranslate"><span class="pre">ANKCFLMin·(R₀/R)^0.5</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Unsteady line search</p></td>
+<td><p>With factor 0.7 and 12 backtracks the smallest step is 0.7¹² = 0.0138, above the 0.01 rejection threshold, so an exhausted search is never treated as a failed step. <code class="docutils literal notranslate"><span class="pre">ANKUnsteadyLSFactor</span></code>, <code class="docutils literal notranslate"><span class="pre">ANKUnsteadyLSMaxIter</span></code>, <code class="docutils literal notranslate"><span class="pre">ANKRejectOnLSExhausted</span></code> expose this.</p></td>
+</tr>
+<tr class="row-even"><td><p>NK has no density / energy physicality check</p></td>
+<td><p>ANK has one; NK relies on NaN detection and the γ / R̅eθt damping. This is why the relaxed NK line search (<code class="docutils literal notranslate"><span class="pre">NKLSRelax</span></code>: Armijo constant 1e-3, turbulence pre-limit 3.0) cannot be relaxed further: 1e-4 or a factor 5.0 let through steps that diverge.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Column scaling</p></td>
+<td><p>The state spans about 13 orders of magnitude. The Krylov systems are column-scaled with the inverse of <code class="docutils literal notranslate"><span class="pre">turbResScale</span></code>; switching the scaling off inside the NK phase diverged at two different residual levels, so it is needed for the whole phase, not only at entry.</p></td>
+</tr>
+<tr class="row-even"><td><p>Matrix-free differencing</p></td>
+<td><p>PETSc chooses one differencing step for the whole vector, assuming the residual is exact to machine precision. <code class="docutils literal notranslate"><span class="pre">MFFDFunctionError</span></code>, <code class="docutils literal notranslate"><span class="pre">MFFDType</span></code> and <code class="docutils literal notranslate"><span class="pre">ANKColScaleUnit</span></code> expose the step choice and a unit-RMS scaling. On the swept wing they changed nothing, because the binding constraint was the CFL ceiling.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Row scale of ν̃</p></td>
+<td><p>1e4 rather than the paper’s 1e3: the ν̃ residual is ADflow’s SA residual and keeps its scaling; γ and R̅eθt use about 1 / state magnitude.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ANKNSubiterTurb</span></code> and <code class="docutils literal notranslate"><span class="pre">nSubiterTurb</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ANKNSubiterTurb</span></code> acts only with the turbulence KSP; with <code class="docutils literal notranslate"><span class="pre">ANKUseTurbDADI=True</span></code> only <code class="docutils literal notranslate"><span class="pre">nSubiterTurb</span></code> reaches the DADI solve.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Holding a phase too long (3D wing)</p></td>
+<td><p>Coupled ANK past about 1e-7 or CSANK past about 3.5e-8: a small adjustment of the front kicks the residual and the phase oscillates. Hand over before.</p></td>
+</tr>
+<tr class="row-even"><td><p>Early coupling</p></td>
+<td><p>On the plain 3D wing of campaign 03 (scalar dissipation, no stall switch) coupling at 1e-2 or 1e-4 stagnated and 1e-5 was best; the recommended 3D set (matrix, stall switch) couples at 1e-2; the crossflow cases and the 2D polars are validated with coupling at 1e-2 or 1e-3. The level is case dependent; use the recipe of the nearest case.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Deep NK</p></td>
+<td><p>Below about 5e-9 relative the NK linear residual sits at 0.8–0.99 with the Krylov space exhausted. Tried without effect: fixed linear tolerance 0.3 without Eisenstat–Walker, ILU fill 3 (worse than 2), Jacobian lag 5. Not tried: more inner / outer preconditioner iterations.</p></td>
+</tr>
+<tr class="row-even"><td><p>Stopping a run</p></td>
+<td><p>SIGUSR2 ends the current solve and writes the solution. A script with several solves continues with the next one.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Blockette path</p></td>
+<td><p>Forced off for GR and SA-γ (performance cost only). SA-BCM uses it, as plain SA does.</p></td>
+</tr>
+<tr class="row-even"><td><p>Lesson: monotonic error trend</p></td>
+<td><p>On the swept wing the Reynolds length was first set to √2 instead of the chord normal to the leading edge; every run was a factor √2 low in Reynolds number and the error grew monotonically with Re, which looked like a weak crossflow term. A monotonic trend points at a wrong parameter before a wrong model.</p></td>
+</tr>
+</tbody>
+</table>
+<section id="tags-in-code-comments">
+<h3>Tags in code comments<a class="headerlink" href="#tags-in-code-comments" title="Link to this heading"></a></h3>
+<p>Comments in <code class="docutils literal notranslate"><span class="pre">NKSolvers.F90</span></code>, <code class="docutils literal notranslate"><span class="pre">inputParam.F90</span></code>, <code class="docutils literal notranslate"><span class="pre">adflow.pyf</span></code> and <code class="docutils literal notranslate"><span class="pre">pyADflow.py</span></code> cite tags of an earlier
+internal audit of the solver against the solver of Piotrowski and Zingg. The tags mean:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Tag in the code</p></th>
+<th class="head"><p>Subject</p></th>
+<th class="head"><p>Option(s)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">VERIF_06</span> <span class="pre">F0</span></code></p></td>
+<td><p>The paper’s inexact-Newton phase is CSANK, not NK</p></td>
+<td><p>—</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">VERIF_06</span> <span class="pre">F1</span></code></p></td>
+<td><p>CFL floor ramped with convergence</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ANKCFLMinCap</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">VERIF_06</span> <span class="pre">F2</span></code></p></td>
+<td><p>Unsteady line search never reports failure</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ANKUnsteadyLSFactor</span></code>, <code class="docutils literal notranslate"><span class="pre">ANKUnsteadyLSMaxIter</span></code>, <code class="docutils literal notranslate"><span class="pre">ANKRejectOnLSExhausted</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">VERIF_06</span> <span class="pre">F4</span></code></p></td>
+<td><p>Two options missing from the f2py interface (fixed; both are now constants)</p></td>
+<td><p>—</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">VERIF_06</span> <span class="pre">F5</span></code></p></td>
+<td><p>Source-term limit 0.9 against 0.8 in the paper</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">transitionSrcDtLimit</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">VERIF_06</span> <span class="pre">F6</span></code></p></td>
+<td><p>NK has no density / energy physicality check</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">NKLSRelax</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">VERIF_06</span> <span class="pre">F7</span></code></p></td>
+<td><p>Per-node damping also in the coupled path</p></td>
+<td><p>(runs with <code class="docutils literal notranslate"><span class="pre">ANKTransitionGlobalLambda=False</span></code>)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">VERIF_06</span> <span class="pre">F8</span></code></p></td>
+<td><p>γ sets the global step of coupled ANK</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ANKTransitionGlobalLambda</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">VERIF_06</span> <span class="pre">F9</span></code></p></td>
+<td><p>Matrix-free differencing step</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">MFFDFunctionError</span></code>, <code class="docutils literal notranslate"><span class="pre">MFFDType</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">VERIF_06</span> <span class="pre">F10</span></code></p></td>
+<td><p>Unit-RMS column scaling</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ANKColScaleUnit</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ADFLOW_08</span></code></p></td>
+<td><p>Non-dimensionalisation</p></td>
+<td><p>Section 2 of this page</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">VERIF_00</span></code>, <code class="docutils literal notranslate"><span class="pre">docs/VERIFICATION</span></code></p></td>
+<td><p>Derivative ladder</p></td>
+<td><p><a class="reference internal" href="verification.html"><span class="std std-doc">verification.md</span></a></p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="differences-from-upstream-behaviour">
+<h2>6. Differences from upstream behaviour<a class="headerlink" href="#differences-from-upstream-behaviour" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Area</p></th>
+<th class="head"><p>Behaviour</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Plain SA and all other upstream models</p></td>
+<td><p>As upstream: all defaults unchanged, new options default to the upstream behaviour (checked on the tutorial wing, see <a class="reference internal" href="verification.html"><span class="std std-doc">verification.md</span></a>).</p></td>
+</tr>
+<tr class="row-odd"><td><p>Defaults for GR and SA-γ</p></td>
+<td><p>When <code class="docutils literal notranslate"><span class="pre">turbulenceModel</span></code> contains “Gamma”, pyADflow replaces these defaults unless the user passes the option: <code class="docutils literal notranslate"><span class="pre">globalPreconditioner</span></code> “field split”, <code class="docutils literal notranslate"><span class="pre">ILUFill</span></code> 3, <code class="docutils literal notranslate"><span class="pre">ASMOverlap</span></code> 3, <code class="docutils literal notranslate"><span class="pre">adjointSolver</span></code> “LGMRES”, <code class="docutils literal notranslate"><span class="pre">adjointSubspaceSize</span></code> 400, <code class="docutils literal notranslate"><span class="pre">NKLSRelax</span></code> True. <code class="docutils literal notranslate"><span class="pre">turbResScale</span></code> is set if not given; <code class="docutils literal notranslate"><span class="pre">useBlockettes</span></code> is forced off.</p></td>
+</tr>
+<tr class="row-even"><td><p>Coupled ANK residual vector</p></td>
+<td><p>One deliberate difference for all models: in the coupled ANK path the fork packs the full residual vector (flow and turbulence rows) at one place where upstream packs only the 5 flow rows; the upstream routine would misalign the vector for the coupled system. Marked in <code class="docutils literal notranslate"><span class="pre">NKSolvers.F90</span></code> with a comment (“intentionally differs from upstream”). The plain-SA comparison with upstream was made with segregated ANK and does not exercise this path.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Source-term restriction, column scaling, per-node damping</p></td>
+<td><p>Compiled for all models, active only for GR and SA-γ (and only with <code class="docutils literal notranslate"><span class="pre">transitionNK</span></code>).</p></td>
+</tr>
+<tr class="row-even"><td><p>Matrix-dissipation coefficients</p></td>
+<td><p>Options instead of constants; the defaults are the upstream constants.</p></td>
+</tr>
+<tr class="row-odd"><td><p>ANK line-search constants</p></td>
+<td><p>Options instead of constants; the defaults are the upstream constants.</p></td>
+</tr>
+<tr class="row-even"><td><p>Start-up banner</p></td>
+<td><p>One extra line with the installed revision (Section 7).</p></td>
+</tr>
+<tr class="row-odd"><td><p>Periodic-boundary read</p></td>
+<td><p>Reads into variables of the CGNS kind instead of temporaries (needed by the complex build).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">setup.py</span></code> requirements</p></td>
+<td><p>Lower bounds relaxed to <code class="docutils literal notranslate"><span class="pre">numpy&gt;=1.21</span></code> (excluding 1.24.0–1.24.2), <code class="docutils literal notranslate"><span class="pre">scipy&gt;=1.7</span></code>, <code class="docutils literal notranslate"><span class="pre">mpi4py&gt;=3.1.5</span></code>; upstream asks for <code class="docutils literal notranslate"><span class="pre">numpy&gt;=1.25</span></code>, <code class="docutils literal notranslate"><span class="pre">scipy&gt;=1.11</span></code>, <code class="docutils literal notranslate"><span class="pre">mpi4py&gt;=3.1</span></code>.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="build-notes">
+<h2>7. Build notes<a class="headerlink" href="#build-notes" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Topic</p></th>
+<th class="head"><p>Detail</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Build</p></td>
+<td><p>As upstream ADflow: copy a file from <code class="docutils literal notranslate"><span class="pre">config/defaults/</span></code> to <code class="docutils literal notranslate"><span class="pre">config/config.mk</span></code>, <code class="docutils literal notranslate"><span class="pre">make</span></code>, <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">.</span></code>. Complex library: the upstream complex makefile against a complex PETSc architecture.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>No OpenMP flags</strong></p></td>
+<td><p>Do not add <code class="docutils literal notranslate"><span class="pre">-fopenmp</span></code> to the compiler or linker flags. With it, the loop of the blockette residual privatises its indices and the wall shear stress stored for the force integration goes stale: the residual and the state are right, the viscous drag is wrong. Seen as a difference of 1.1e-3 (SA) and 1.6e-2 (SA-BCM) in cd on the tutorial wing between a build with the flag and one without. Run with one MPI rank per core and <code class="docutils literal notranslate"><span class="pre">OMP_NUM_THREADS=1</span></code>. The files in <code class="docutils literal notranslate"><span class="pre">config/defaults/</span></code> do not carry the flag.</p></td>
+</tr>
+<tr class="row-even"><td><p>Build stamp</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">setup.py</span></code> writes <code class="docutils literal notranslate"><span class="pre">adflow/gitInfo.py</span></code> at <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span></code> time; the root process prints <code class="docutils literal notranslate"><span class="pre">ADflow</span> <span class="pre">&lt;version&gt;</span> <span class="pre">/</span> <span class="pre">git</span> <span class="pre">&lt;hash&gt;</span> <span class="pre">(&lt;branch&gt;)</span> <span class="pre">/</span> <span class="pre">installed</span> <span class="pre">&lt;time&gt;</span></code> at start-up, with <code class="docutils literal notranslate"><span class="pre">***</span> <span class="pre">DIRTY</span> <span class="pre">WORKING</span> <span class="pre">TREE</span> <span class="pre">***</span></code> if there were uncommitted changes. The stamp identifies the last install, not the library: after a rebuild without a reinstall it is stale. A log without the line comes from a package that was not installed through <code class="docutils literal notranslate"><span class="pre">pip</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Stale installs</p></td>
+<td><p>Scripts and tests import the installed package. Remove <code class="docutils literal notranslate"><span class="pre">build/</span></code> before <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span></code>, otherwise an old Python layer can be packaged with a new stamp.</p></td>
+</tr>
+<tr class="row-even"><td><p>Python version</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">setup.py</span></code> states <code class="docutils literal notranslate"><span class="pre">python_requires=&quot;&gt;=3.11&quot;</span></code>, the same as upstream. The dependency bounds are relaxed (Section 6) so that older environments resolve, but the file does not declare support for Python 3.10; whether 3.10 works was not checked for this page.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Tapenade</p></td>
+<td><p>Only needed to regenerate derivative code (Section 3); the generated files are in the repository.</p></td>
+</tr>
+<tr class="row-even"><td><p>Multigrid</p></td>
+<td><p>Not supported for GR and SA-γ: use <code class="docutils literal notranslate"><span class="pre">MGCycle=&quot;sg&quot;</span></code>.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="verification.html" class="btn btn-neutral float-left" title="Verification" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="tried_and_rejected.html" class="btn btn-neutral float-right" title="Tried and rejected" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2022, MDO Lab.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

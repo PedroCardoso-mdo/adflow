@@ -1,0 +1,877 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cost Functions &mdash; ADflow  documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="_static/theme_overrides.css?v=f018f831" />
+      <link rel="stylesheet" type="text/css" href="_static/transition_tables.css?v=3d67bfd3" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="_static/doctools.js?v=9a2dae69"></script>
+      <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="_static/copybutton.js?v=f281be69"></script>
+      <script async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="pyADflow API" href="API.html" />
+    <link rel="prev" title="Options" href="options.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            ADflow
+              <img src="_static/MDO_Lab_logo_RTD.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="introduction.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="install.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tutorial.html">Tutorial</a></li>
+<li class="toctree-l1"><a class="reference internal" href="options.html">Options</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Cost Functions</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#lift"><code class="docutils literal notranslate"><span class="pre">lift</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#drag"><code class="docutils literal notranslate"><span class="pre">drag</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#cl"><code class="docutils literal notranslate"><span class="pre">cl</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#cd"><code class="docutils literal notranslate"><span class="pre">cd</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#clp"><code class="docutils literal notranslate"><span class="pre">clp</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#clv"><code class="docutils literal notranslate"><span class="pre">clv</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#clm"><code class="docutils literal notranslate"><span class="pre">clm</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#cdp"><code class="docutils literal notranslate"><span class="pre">cdp</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#cdv"><code class="docutils literal notranslate"><span class="pre">cdv</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#cdm"><code class="docutils literal notranslate"><span class="pre">cdm</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#fx"><code class="docutils literal notranslate"><span class="pre">fx</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#fy"><code class="docutils literal notranslate"><span class="pre">fy</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#fz"><code class="docutils literal notranslate"><span class="pre">fz</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#cfx"><code class="docutils literal notranslate"><span class="pre">cfx</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#cfxp"><code class="docutils literal notranslate"><span class="pre">cfxp</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#cfxv"><code class="docutils literal notranslate"><span class="pre">cfxv</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#cfxm"><code class="docutils literal notranslate"><span class="pre">cfxm</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#cfy"><code class="docutils literal notranslate"><span class="pre">cfy</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#cfyp"><code class="docutils literal notranslate"><span class="pre">cfyp</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#cfyv"><code class="docutils literal notranslate"><span class="pre">cfyv</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#cfym"><code class="docutils literal notranslate"><span class="pre">cfym</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#cfz"><code class="docutils literal notranslate"><span class="pre">cfz</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#cfzp"><code class="docutils literal notranslate"><span class="pre">cfzp</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#cfzv"><code class="docutils literal notranslate"><span class="pre">cfzv</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#cfzm"><code class="docutils literal notranslate"><span class="pre">cfzm</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#mx"><code class="docutils literal notranslate"><span class="pre">mx</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#my"><code class="docutils literal notranslate"><span class="pre">my</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#mz"><code class="docutils literal notranslate"><span class="pre">mz</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#cmx"><code class="docutils literal notranslate"><span class="pre">cmx</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#cmy"><code class="docutils literal notranslate"><span class="pre">cmy</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#cmz"><code class="docutils literal notranslate"><span class="pre">cmz</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#cm0"><code class="docutils literal notranslate"><span class="pre">cm0</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#cmzalpha"><code class="docutils literal notranslate"><span class="pre">cmzalpha</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#cmzalphadot"><code class="docutils literal notranslate"><span class="pre">cmzalphadot</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#cl0"><code class="docutils literal notranslate"><span class="pre">cl0</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#clalpha"><code class="docutils literal notranslate"><span class="pre">clalpha</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#clalphadot"><code class="docutils literal notranslate"><span class="pre">clalphadot</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#cfy0"><code class="docutils literal notranslate"><span class="pre">cfy0</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#cfyalpha"><code class="docutils literal notranslate"><span class="pre">cfyalpha</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#cfyalphadot"><code class="docutils literal notranslate"><span class="pre">cfyalphadot</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#cd0"><code class="docutils literal notranslate"><span class="pre">cd0</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#cdalpha"><code class="docutils literal notranslate"><span class="pre">cdalpha</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#cdalphadot"><code class="docutils literal notranslate"><span class="pre">cdalphadot</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#cmzq"><code class="docutils literal notranslate"><span class="pre">cmzq</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#cmzqdot"><code class="docutils literal notranslate"><span class="pre">cmzqdot</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#clq"><code class="docutils literal notranslate"><span class="pre">clq</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#clqdot"><code class="docutils literal notranslate"><span class="pre">clqdot</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#cbend"><code class="docutils literal notranslate"><span class="pre">cbend</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#sepsensor"><code class="docutils literal notranslate"><span class="pre">sepsensor</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#sepsensorks"><code class="docutils literal notranslate"><span class="pre">sepsensorks</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#sepsensorksarea"><code class="docutils literal notranslate"><span class="pre">sepsensorksarea</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#sepsensoravgx"><code class="docutils literal notranslate"><span class="pre">sepsensoravgx</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#sepsensoravgy"><code class="docutils literal notranslate"><span class="pre">sepsensoravgy</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#sepsensoravgz"><code class="docutils literal notranslate"><span class="pre">sepsensoravgz</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#cavitation"><code class="docutils literal notranslate"><span class="pre">cavitation</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#cpmin"><code class="docutils literal notranslate"><span class="pre">cpmin</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#mdot"><code class="docutils literal notranslate"><span class="pre">mdot</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#mavgptot"><code class="docutils literal notranslate"><span class="pre">mavgptot</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#aavgptot"><code class="docutils literal notranslate"><span class="pre">aavgptot</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#aavgps"><code class="docutils literal notranslate"><span class="pre">aavgps</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#mavgttot"><code class="docutils literal notranslate"><span class="pre">mavgttot</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#mavgps"><code class="docutils literal notranslate"><span class="pre">mavgps</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#mavgmn"><code class="docutils literal notranslate"><span class="pre">mavgmn</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#area"><code class="docutils literal notranslate"><span class="pre">area</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#axismoment"><code class="docutils literal notranslate"><span class="pre">axismoment</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#flowpower"><code class="docutils literal notranslate"><span class="pre">flowpower</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#forcexpressure"><code class="docutils literal notranslate"><span class="pre">forcexpressure</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#forceypressure"><code class="docutils literal notranslate"><span class="pre">forceypressure</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#forcezpressure"><code class="docutils literal notranslate"><span class="pre">forcezpressure</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#forcexviscous"><code class="docutils literal notranslate"><span class="pre">forcexviscous</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#forceyviscous"><code class="docutils literal notranslate"><span class="pre">forceyviscous</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#forcezviscous"><code class="docutils literal notranslate"><span class="pre">forcezviscous</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#forcexmomentum"><code class="docutils literal notranslate"><span class="pre">forcexmomentum</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#forceymomentum"><code class="docutils literal notranslate"><span class="pre">forceymomentum</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#forcezmomentum"><code class="docutils literal notranslate"><span class="pre">forcezmomentum</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#dragpressure"><code class="docutils literal notranslate"><span class="pre">dragpressure</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#dragviscous"><code class="docutils literal notranslate"><span class="pre">dragviscous</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#dragmomentum"><code class="docutils literal notranslate"><span class="pre">dragmomentum</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#liftpressure"><code class="docutils literal notranslate"><span class="pre">liftpressure</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#liftviscous"><code class="docutils literal notranslate"><span class="pre">liftviscous</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#liftmomentum"><code class="docutils literal notranslate"><span class="pre">liftmomentum</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#mavgvx"><code class="docutils literal notranslate"><span class="pre">mavgvx</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#mavgvy"><code class="docutils literal notranslate"><span class="pre">mavgvy</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#mavgvz"><code class="docutils literal notranslate"><span class="pre">mavgvz</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#mavgvi"><code class="docutils literal notranslate"><span class="pre">mavgvi</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#cperror2"><code class="docutils literal notranslate"><span class="pre">cperror2</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#cofxx"><code class="docutils literal notranslate"><span class="pre">cofxx</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#cofxy"><code class="docutils literal notranslate"><span class="pre">cofxy</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#cofxz"><code class="docutils literal notranslate"><span class="pre">cofxz</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#cofyx"><code class="docutils literal notranslate"><span class="pre">cofyx</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#cofyy"><code class="docutils literal notranslate"><span class="pre">cofyy</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#cofyz"><code class="docutils literal notranslate"><span class="pre">cofyz</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#cofzx"><code class="docutils literal notranslate"><span class="pre">cofzx</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#cofzy"><code class="docutils literal notranslate"><span class="pre">cofzy</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#cofzz"><code class="docutils literal notranslate"><span class="pre">cofzz</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#colx"><code class="docutils literal notranslate"><span class="pre">colx</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#coly"><code class="docutils literal notranslate"><span class="pre">coly</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#colz"><code class="docutils literal notranslate"><span class="pre">colz</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="#references">References</a></li>
+<li class="toctree-l1"><a class="reference internal" href="API.html">pyADflow API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="solvers.html">Solvers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="performance.html">Performance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="devguide.html">Developers Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="verification.html">Verification and Validation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="citation.html">Citation</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Transition models: getting started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="transition/index.html">ADflow with laminar–turbulent transition models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transition/start_here.html">Start here</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transition/solver_and_options.html">Solver and options</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transition/troubleshooting.html">Troubleshooting: why is my run not converging?</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transition/low_mach.html">Results: low Mach number and laminar bubbles</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transition/validation_overview.html">Does the model give the right answer?</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Transition models: reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="transition/models.html">Transition models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transition/recipes.html">Validated solver recipes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transition/solver_tuning.html">Solver evidence: why the option set is what it is</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transition/options.html">Options added by this fork</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transition/validation.html">Validation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transition/verification.html">Verification</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transition/developer.html">Developer notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transition/tried_and_rejected.html">Tried and rejected</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">ADflow</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Cost Functions</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/costFunctions.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="cost-functions">
+<span id="adflow-costfunctions"></span><h1>Cost Functions<a class="headerlink" href="#cost-functions" title="Link to this heading"></a></h1>
+<p>ADflow works in three dimensions (<span class="math notranslate nohighlight">\(x, y, z\)</span>) and application of angles such as <code class="docutils literal notranslate"><span class="pre">alpha</span></code> and <code class="docutils literal notranslate"><span class="pre">beta</span></code> change the inflow angle, not the mesh itself.
+For example, a high lift airfoil at <span class="math notranslate nohighlight">\(\alpha=20^{\circ}\)</span> has the same mesh as that same airfoil at <span class="math notranslate nohighlight">\(\alpha=0^{\circ}\)</span>.
+Similarly, a moth T-foil at a <span class="math notranslate nohighlight">\(\beta=5^{\circ}\)</span> leeway angle has the same mesh at <span class="math notranslate nohighlight">\(\beta=0^{\circ}\)</span>.</p>
+<p>The relevant subroutines for the evaluation of cost functions are located in <code class="docutils literal notranslate"><span class="pre">surfaceIntegrations.F90</span></code> and <code class="docutils literal notranslate"><span class="pre">zipperIntegrations.F90</span></code>.
+The primary cost functions that are computed in the Fortran code are defined in the <code class="docutils literal notranslate"><span class="pre">adflowCostFunctions</span></code> dictionary in <code class="docutils literal notranslate"><span class="pre">pyADflow.py</span></code>.
+The following list describes each primary cost function and specifies its units.</p>
+<dl class="py data">
+<dt class="sig sig-object py" id="lift">
+<span class="sig-name descname"><span class="pre">lift</span></span><a class="headerlink" href="#lift" title="Link to this definition"></a></dt>
+<dd><p>Surface stresses (this includes shear/viscous, normal/pressure, and momentum/unsteady stresses) integrated in the direction of the <code class="docutils literal notranslate"><span class="pre">liftIndex</span></code> but perpendicular to the streamwise direction (i.e., dot product in this direction). To clarify, the angle of attack <code class="docutils literal notranslate"><span class="pre">alpha</span></code> does affect the direction of the force projection. Units: <code class="docutils literal notranslate"><span class="pre">Newton</span></code></p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="drag">
+<span class="sig-name descname"><span class="pre">drag</span></span><a class="headerlink" href="#drag" title="Link to this definition"></a></dt>
+<dd><p>Surface stresses (this includes shear/viscous, normal/pressure, and momentum/unsteady stresses) integrated in the streamwise direction (i.e., dot product in this direction). Units: <code class="docutils literal notranslate"><span class="pre">Newton</span></code></p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="cl">
+<span class="sig-name descname"><span class="pre">cl</span></span><a class="headerlink" href="#cl" title="Link to this definition"></a></dt>
+<dd><p>Lift coefficient computed as <span class="math notranslate nohighlight">\(\frac{L}{qA}\)</span> where <span class="math notranslate nohighlight">\(A\)</span> is <code class="docutils literal notranslate"><span class="pre">areaRef</span></code> declared in <code class="docutils literal notranslate"><span class="pre">AeroProblem()</span></code> and <span class="math notranslate nohighlight">\(q\)</span> is dynamic pressure. Units: <code class="docutils literal notranslate"><span class="pre">None</span></code></p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="cd">
+<span class="sig-name descname"><span class="pre">cd</span></span><a class="headerlink" href="#cd" title="Link to this definition"></a></dt>
+<dd><p>Drag coefficient computed as <span class="math notranslate nohighlight">\(\frac{D}{qA}\)</span> where <span class="math notranslate nohighlight">\(A\)</span> is <code class="docutils literal notranslate"><span class="pre">areaRef</span></code> declared in <code class="docutils literal notranslate"><span class="pre">AeroProblem()</span></code> and <span class="math notranslate nohighlight">\(q\)</span> is dynamic pressure. Units: <code class="docutils literal notranslate"><span class="pre">None</span></code></p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="clp">
+<span class="sig-name descname"><span class="pre">clp</span></span><a class="headerlink" href="#clp" title="Link to this definition"></a></dt>
+<dd><p>Component of the lift coefficient <code class="docutils literal notranslate"><span class="pre">cl</span></code> from pressure / normal stresses. Units: <code class="docutils literal notranslate"><span class="pre">None</span></code></p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="clv">
+<span class="sig-name descname"><span class="pre">clv</span></span><a class="headerlink" href="#clv" title="Link to this definition"></a></dt>
+<dd><p>Component of the lift coefficient <code class="docutils literal notranslate"><span class="pre">cl</span></code> from viscous / shear stresses. Units: <code class="docutils literal notranslate"><span class="pre">None</span></code></p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="clm">
+<span class="sig-name descname"><span class="pre">clm</span></span><a class="headerlink" href="#clm" title="Link to this definition"></a></dt>
+<dd><p>Momentum component of the lift coefficient <code class="docutils literal notranslate"><span class="pre">cl</span></code> that stems from time rate of change of velocity (unsteady simulation). Units: <code class="docutils literal notranslate"><span class="pre">None</span></code></p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="cdp">
+<span class="sig-name descname"><span class="pre">cdp</span></span><a class="headerlink" href="#cdp" title="Link to this definition"></a></dt>
+<dd><p>Component of the drag coefficient <code class="docutils literal notranslate"><span class="pre">cd</span></code> from pressure / normal stresses. Units: <code class="docutils literal notranslate"><span class="pre">None</span></code></p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="cdv">
+<span class="sig-name descname"><span class="pre">cdv</span></span><a class="headerlink" href="#cdv" title="Link to this definition"></a></dt>
+<dd><p>Component of the drag coefficient <code class="docutils literal notranslate"><span class="pre">cd</span></code> from viscous / shear stresses. Units: <code class="docutils literal notranslate"><span class="pre">None</span></code></p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="cdm">
+<span class="sig-name descname"><span class="pre">cdm</span></span><a class="headerlink" href="#cdm" title="Link to this definition"></a></dt>
+<dd><p>Momentum component of the drag coefficient <code class="docutils literal notranslate"><span class="pre">cd</span></code> that stems from time rate of change of velocity (unsteady simulation). Units: <code class="docutils literal notranslate"><span class="pre">None</span></code></p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="fx">
+<span class="sig-name descname"><span class="pre">fx</span></span><a class="headerlink" href="#fx" title="Link to this definition"></a></dt>
+<dd><p>Force from surface stresses (this includes shear/viscous, normal/pressure, and momentum/unsteady stresses) integrated in the global <span class="math notranslate nohighlight">\(x\)</span> direction. This direction does not change based on angle of attack and side slip angle. Units: <code class="docutils literal notranslate"><span class="pre">Newton</span></code></p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="fy">
+<span class="sig-name descname"><span class="pre">fy</span></span><a class="headerlink" href="#fy" title="Link to this definition"></a></dt>
+<dd><p>Like <code class="docutils literal notranslate"><span class="pre">fx</span></code> but in the global <span class="math notranslate nohighlight">\(y\)</span> direction Units: <code class="docutils literal notranslate"><span class="pre">Newton</span></code></p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="fz">
+<span class="sig-name descname"><span class="pre">fz</span></span><a class="headerlink" href="#fz" title="Link to this definition"></a></dt>
+<dd><p>Like <code class="docutils literal notranslate"><span class="pre">fx</span></code> but in the global <span class="math notranslate nohighlight">\(z\)</span> direction Units: <code class="docutils literal notranslate"><span class="pre">Newton</span></code></p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="cfx">
+<span class="sig-name descname"><span class="pre">cfx</span></span><a class="headerlink" href="#cfx" title="Link to this definition"></a></dt>
+<dd><p>Force coefficient in the global <span class="math notranslate nohighlight">\(x\)</span> direction computed as <span class="math notranslate nohighlight">\(\frac{F_x}{qA}\)</span> where <span class="math notranslate nohighlight">\(A\)</span> is <code class="docutils literal notranslate"><span class="pre">areaRef</span></code>. Units: <code class="docutils literal notranslate"><span class="pre">None</span></code></p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="cfxp">
+<span class="sig-name descname"><span class="pre">cfxp</span></span><a class="headerlink" href="#cfxp" title="Link to this definition"></a></dt>
+<dd><p>Components of the fx coefficient <code class="docutils literal notranslate"><span class="pre">cfx</span></code> from pressure / normal stresses. Units: <code class="docutils literal notranslate"><span class="pre">None</span></code></p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="cfxv">
+<span class="sig-name descname"><span class="pre">cfxv</span></span><a class="headerlink" href="#cfxv" title="Link to this definition"></a></dt>
+<dd><p>Components of the fx coefficient <code class="docutils literal notranslate"><span class="pre">cfx</span></code> from viscous / shear stresses. Units: <code class="docutils literal notranslate"><span class="pre">None</span></code></p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="cfxm">
+<span class="sig-name descname"><span class="pre">cfxm</span></span><a class="headerlink" href="#cfxm" title="Link to this definition"></a></dt>
+<dd><p>Momentum component of the fx coefficient <code class="docutils literal notranslate"><span class="pre">cfx</span></code> that stems from time rate of change of velocity (unsteady simulation). Units: <code class="docutils literal notranslate"><span class="pre">None</span></code></p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="cfy">
+<span class="sig-name descname"><span class="pre">cfy</span></span><a class="headerlink" href="#cfy" title="Link to this definition"></a></dt>
+<dd><p>Like <code class="docutils literal notranslate"><span class="pre">cfx</span></code> but in the global <span class="math notranslate nohighlight">\(y\)</span> direction.</p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="cfyp">
+<span class="sig-name descname"><span class="pre">cfyp</span></span><a class="headerlink" href="#cfyp" title="Link to this definition"></a></dt>
+<dd><p>Like <code class="docutils literal notranslate"><span class="pre">cfxp</span></code> but in the global <span class="math notranslate nohighlight">\(y\)</span> direction.</p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="cfyv">
+<span class="sig-name descname"><span class="pre">cfyv</span></span><a class="headerlink" href="#cfyv" title="Link to this definition"></a></dt>
+<dd><p>Like <code class="docutils literal notranslate"><span class="pre">cfxv</span></code> but in the global <span class="math notranslate nohighlight">\(y\)</span> direction.</p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="cfym">
+<span class="sig-name descname"><span class="pre">cfym</span></span><a class="headerlink" href="#cfym" title="Link to this definition"></a></dt>
+<dd><p>Like <code class="docutils literal notranslate"><span class="pre">cfxm</span></code> but in the global <span class="math notranslate nohighlight">\(y\)</span> direction.</p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="cfz">
+<span class="sig-name descname"><span class="pre">cfz</span></span><a class="headerlink" href="#cfz" title="Link to this definition"></a></dt>
+<dd><p>Like <code class="docutils literal notranslate"><span class="pre">cfx</span></code> but in the global <span class="math notranslate nohighlight">\(z\)</span> direction.</p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="cfzp">
+<span class="sig-name descname"><span class="pre">cfzp</span></span><a class="headerlink" href="#cfzp" title="Link to this definition"></a></dt>
+<dd><p>Like <code class="docutils literal notranslate"><span class="pre">cfxp</span></code> but in the global <span class="math notranslate nohighlight">\(z\)</span> direction.</p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="cfzv">
+<span class="sig-name descname"><span class="pre">cfzv</span></span><a class="headerlink" href="#cfzv" title="Link to this definition"></a></dt>
+<dd><p>Like <code class="docutils literal notranslate"><span class="pre">cfxv</span></code> but in the global <span class="math notranslate nohighlight">\(z\)</span> direction.</p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="cfzm">
+<span class="sig-name descname"><span class="pre">cfzm</span></span><a class="headerlink" href="#cfzm" title="Link to this definition"></a></dt>
+<dd><p>Like <code class="docutils literal notranslate"><span class="pre">cfxm</span></code> but in the global <span class="math notranslate nohighlight">\(z\)</span> direction.</p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="mx">
+<span class="sig-name descname"><span class="pre">mx</span></span><a class="headerlink" href="#mx" title="Link to this definition"></a></dt>
+<dd><p>Moment about <span class="math notranslate nohighlight">\(x\)</span> axis, computed at the location (<code class="docutils literal notranslate"><span class="pre">xRef</span></code>, <code class="docutils literal notranslate"><span class="pre">yRef</span></code>, <code class="docutils literal notranslate"><span class="pre">zRef</span></code>) as defined in <code class="docutils literal notranslate"><span class="pre">AeroProblem</span></code>. Units: <code class="docutils literal notranslate"><span class="pre">Newton</span> <span class="pre">*</span> <span class="pre">meter</span></code></p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="my">
+<span class="sig-name descname"><span class="pre">my</span></span><a class="headerlink" href="#my" title="Link to this definition"></a></dt>
+<dd><p>Moment about <span class="math notranslate nohighlight">\(y\)</span> axis, computed at the location (<code class="docutils literal notranslate"><span class="pre">xRef</span></code>, <code class="docutils literal notranslate"><span class="pre">yRef</span></code>, <code class="docutils literal notranslate"><span class="pre">zRef</span></code>) as defined in <code class="docutils literal notranslate"><span class="pre">AeroProblem</span></code>. Units: <code class="docutils literal notranslate"><span class="pre">Newton</span> <span class="pre">*</span> <span class="pre">meter</span></code></p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="mz">
+<span class="sig-name descname"><span class="pre">mz</span></span><a class="headerlink" href="#mz" title="Link to this definition"></a></dt>
+<dd><p>Moment about <span class="math notranslate nohighlight">\(z\)</span> axis, computed at the location (<code class="docutils literal notranslate"><span class="pre">xRef</span></code>, <code class="docutils literal notranslate"><span class="pre">yRef</span></code>, <code class="docutils literal notranslate"><span class="pre">zRef</span></code>) as defined in <code class="docutils literal notranslate"><span class="pre">AeroProblem</span></code>. Units: <code class="docutils literal notranslate"><span class="pre">Newton</span> <span class="pre">*</span> <span class="pre">meter</span></code></p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="cmx">
+<span class="sig-name descname"><span class="pre">cmx</span></span><a class="headerlink" href="#cmx" title="Link to this definition"></a></dt>
+<dd><p>Moment coefficient about <span class="math notranslate nohighlight">\(x\)</span> axis computed as <span class="math notranslate nohighlight">\(\frac{M_x}{qAc_{ref}}\)</span> where <span class="math notranslate nohighlight">\(A\)</span> is <code class="docutils literal notranslate"><span class="pre">areaRef</span></code> and <span class="math notranslate nohighlight">\(c_{ref}\)</span> is a reference length (<code class="docutils literal notranslate"><span class="pre">AeroProblem.chordRef</span></code>). Units: <code class="docutils literal notranslate"><span class="pre">None</span></code></p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="cmy">
+<span class="sig-name descname"><span class="pre">cmy</span></span><a class="headerlink" href="#cmy" title="Link to this definition"></a></dt>
+<dd><p>Moment coefficient about <span class="math notranslate nohighlight">\(y\)</span> axis computed as <span class="math notranslate nohighlight">\(\frac{M_y}{qAc_{ref}}\)</span> where <span class="math notranslate nohighlight">\(A\)</span> is <code class="docutils literal notranslate"><span class="pre">areaRef</span></code> and <span class="math notranslate nohighlight">\(c_{ref}\)</span> is a reference length (<code class="docutils literal notranslate"><span class="pre">AeroProblem.chordRef</span></code>). Units: <code class="docutils literal notranslate"><span class="pre">None</span></code></p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="cmz">
+<span class="sig-name descname"><span class="pre">cmz</span></span><a class="headerlink" href="#cmz" title="Link to this definition"></a></dt>
+<dd><p>Moment coefficient about <span class="math notranslate nohighlight">\(z\)</span> axis computed as <span class="math notranslate nohighlight">\(\frac{M_z}{qAc_{ref}}\)</span> where <span class="math notranslate nohighlight">\(A\)</span> is <code class="docutils literal notranslate"><span class="pre">areaRef</span></code> and <span class="math notranslate nohighlight">\(c_{ref}\)</span> is a reference length (<code class="docutils literal notranslate"><span class="pre">AeroProblem.chordRef</span></code>). Units: <code class="docutils literal notranslate"><span class="pre">None</span></code></p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="cm0">
+<span class="sig-name descname"><span class="pre">cm0</span></span><a class="headerlink" href="#cm0" title="Link to this definition"></a></dt>
+<dd><p>NOTE: Time spectral stability derivatives are broken as of 2023. Moment coefficient about the <span class="math notranslate nohighlight">\(z\)</span> axis at the zero value of the time spectral motion perturbation.</p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="cmzalpha">
+<span class="sig-name descname"><span class="pre">cmzalpha</span></span><a class="headerlink" href="#cmzalpha" title="Link to this definition"></a></dt>
+<dd><p>NOTE: Time spectral stability derivatives are broken as of 2023. Derivative of the moment coefficient about the <span class="math notranslate nohighlight">\(z\)</span> axis with respect to angle of attack.</p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="cmzalphadot">
+<span class="sig-name descname"><span class="pre">cmzalphadot</span></span><a class="headerlink" href="#cmzalphadot" title="Link to this definition"></a></dt>
+<dd><p>NOTE: Time spectral stability derivatives are broken as of 2023. Derivative of the moment coefficient about the <span class="math notranslate nohighlight">\(z\)</span> axis with respect to the time derivative of angle of attack.</p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="cl0">
+<span class="sig-name descname"><span class="pre">cl0</span></span><a class="headerlink" href="#cl0" title="Link to this definition"></a></dt>
+<dd><p>NOTE: Time spectral stability derivatives are broken as of 2023. Lift coefficient at the zero value of the time spectral motion perturbation.</p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="clalpha">
+<span class="sig-name descname"><span class="pre">clalpha</span></span><a class="headerlink" href="#clalpha" title="Link to this definition"></a></dt>
+<dd><p>NOTE: Time spectral stability derivatives are broken as of 2023. Derivative of the lift coefficient with respect to angle of attack.</p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="clalphadot">
+<span class="sig-name descname"><span class="pre">clalphadot</span></span><a class="headerlink" href="#clalphadot" title="Link to this definition"></a></dt>
+<dd><p>NOTE: Time spectral stability derivatives are broken as of 2023. Derivative of the lift coefficient with respect to the time derivative of angle of attack.</p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="cfy0">
+<span class="sig-name descname"><span class="pre">cfy0</span></span><a class="headerlink" href="#cfy0" title="Link to this definition"></a></dt>
+<dd><p>NOTE: Time spectral stability derivatives are broken as of 2023. Force coefficient in the <span class="math notranslate nohighlight">\(y\)</span> axis direction at the zero value of the time spectral motion perturbation.</p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="cfyalpha">
+<span class="sig-name descname"><span class="pre">cfyalpha</span></span><a class="headerlink" href="#cfyalpha" title="Link to this definition"></a></dt>
+<dd><p>NOTE: Time spectral stability derivatives are broken as of 2023. Derivative of the force coefficient in the <span class="math notranslate nohighlight">\(y\)</span> axis direction with respect to angle of attack.</p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="cfyalphadot">
+<span class="sig-name descname"><span class="pre">cfyalphadot</span></span><a class="headerlink" href="#cfyalphadot" title="Link to this definition"></a></dt>
+<dd><p>NOTE: Time spectral stability derivatives are broken as of 2023. Derivative of the force coefficient in the <span class="math notranslate nohighlight">\(y\)</span> axis direction with respect to the time derivative of angle of attack.</p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="cd0">
+<span class="sig-name descname"><span class="pre">cd0</span></span><a class="headerlink" href="#cd0" title="Link to this definition"></a></dt>
+<dd><p>NOTE: Time spectral stability derivatives are broken as of 2023. Drag coefficient at the zero value of the time spectral motion perturbation.</p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="cdalpha">
+<span class="sig-name descname"><span class="pre">cdalpha</span></span><a class="headerlink" href="#cdalpha" title="Link to this definition"></a></dt>
+<dd><p>NOTE: Time spectral stability derivatives are broken as of 2023. Derivative of the drag coefficient with respect to angle of attack.</p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="cdalphadot">
+<span class="sig-name descname"><span class="pre">cdalphadot</span></span><a class="headerlink" href="#cdalphadot" title="Link to this definition"></a></dt>
+<dd><p>NOTE: Time spectral stability derivatives are broken as of 2023. Derivative of the drag coefficient with respect to the time derivative of angle of attack.</p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="cmzq">
+<span class="sig-name descname"><span class="pre">cmzq</span></span><a class="headerlink" href="#cmzq" title="Link to this definition"></a></dt>
+<dd><p>NOTE: Time spectral stability derivatives are broken as of 2023. Derivative of the moment coefficient about the <span class="math notranslate nohighlight">\(z\)</span> axis with respect to pitch rate.</p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="cmzqdot">
+<span class="sig-name descname"><span class="pre">cmzqdot</span></span><a class="headerlink" href="#cmzqdot" title="Link to this definition"></a></dt>
+<dd><p>NOTE: Time spectral stability derivatives are broken as of 2023. Derivative of the moment coefficient about the <span class="math notranslate nohighlight">\(z\)</span> axis with respect to the time derivative of pitch rate.</p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="clq">
+<span class="sig-name descname"><span class="pre">clq</span></span><a class="headerlink" href="#clq" title="Link to this definition"></a></dt>
+<dd><p>NOTE: Time spectral stability derivatives are broken as of 2023. Derivative of the lift coefficient with respect to pitch rate.</p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="clqdot">
+<span class="sig-name descname"><span class="pre">clqdot</span></span><a class="headerlink" href="#clqdot" title="Link to this definition"></a></dt>
+<dd><p>NOTE: Time spectral stability derivatives are broken as of 2023. Derivative of the lift coefficient with respect to the time derivative of pitch rate.</p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="cbend">
+<span class="sig-name descname"><span class="pre">cbend</span></span><a class="headerlink" href="#cbend" title="Link to this definition"></a></dt>
+<dd><p>NOTE: Broken as of 2023. Root bending moment coefficient.</p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="sepsensor">
+<span class="sig-name descname"><span class="pre">sepsensor</span></span><a class="headerlink" href="#sepsensor" title="Link to this definition"></a></dt>
+<dd><p>The separation values for the given surface is provided by this cost function. See <span id="id1">Kenway and Martins [<a class="reference internal" href="verification.html#id13" title="Gaetan K. W. Kenway and Joaquim R. R. A. Martins. Buffet-onset constraint formulation for aerodynamic shape optimization. AIAA Journal, 55(6):1930–1947, June 2017. doi:10.2514/1.J055172.">1</a>]</span> for more details.</p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="sepsensorks">
+<span class="sig-name descname"><span class="pre">sepsensorks</span></span><a class="headerlink" href="#sepsensorks" title="Link to this definition"></a></dt>
+<dd><p>The separation sensor value based on the KS aggregation for the given surface is provided by this cost function. We first compute the deviation of the local velocity from the projected freestream on the desired surface. Then, we use a trigonometric function to compute the sensor by providing an allowable flow deviation angle from this projected vector. As a result, the sensor provides values ranging from <code class="docutils literal notranslate"><span class="pre">-1</span></code> to a positive number, which depends on <cite>sepSensorKsPhi</cite> angle selection. Any values that are greater than <code class="docutils literal notranslate"><span class="pre">0</span></code> are out of the allowable flow deviation. Thus, to constraint the separation, we use KS aggregation to find the maximum value in the sensor and can constraint it to be less than or equal to <code class="docutils literal notranslate"><span class="pre">0</span></code>. See <span id="id2">Abdul-Kaiyoom <em>et al.</em> [<a class="reference internal" href="verification.html#id14" title="Mohamed Arshath Saja Abdul-Kaiyoom, Anil Yildirim, Alasdair C. Gray, and Joaquim R. R. A. Martins. Airfoil separation constraint formulation for aerodynamic shape optimization. Journal of Aircraft, 2024. (In press). doi:10.2514/1.C037365.">2</a>]</span> and <span id="id3">Abdul-Kaiyoom [<a class="reference internal" href="verification.html#id15" title="Mohamed Arshath Saja Abdul-Kaiyoom. Numerical Methods for Coupled Aeropropulsive Design Optimization. PhD thesis, University of Michigan, Ann Arbor, MI, 2025. doi:.">3</a>]</span>  for more details.</p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="sepsensorksarea">
+<span class="sig-name descname"><span class="pre">sepsensorksarea</span></span><a class="headerlink" href="#sepsensorksarea" title="Link to this definition"></a></dt>
+<dd><p>The area separated based on the KS aggregation approach. This sensor provides the total area of the cells, where <cite>sepsensorks</cite> is greater than <code class="docutils literal notranslate"><span class="pre">0</span></code> in those cells. This area is computed by considering two heaviside smoothing function with KS aggregation approach. It is recommended to start the initial angle of attack in the separated region to compute this value because of the sensor’s highly nonlinear behaviour. See <span id="id4">Abdul-Kaiyoom <em>et al.</em> [<a class="reference internal" href="verification.html#id14" title="Mohamed Arshath Saja Abdul-Kaiyoom, Anil Yildirim, Alasdair C. Gray, and Joaquim R. R. A. Martins. Airfoil separation constraint formulation for aerodynamic shape optimization. Journal of Aircraft, 2024. (In press). doi:10.2514/1.C037365.">2</a>]</span> and <span id="id5">Abdul-Kaiyoom [<a class="reference internal" href="verification.html#id15" title="Mohamed Arshath Saja Abdul-Kaiyoom. Numerical Methods for Coupled Aeropropulsive Design Optimization. PhD thesis, University of Michigan, Ann Arbor, MI, 2025. doi:.">3</a>]</span>  for more details.</p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="sepsensoravgx">
+<span class="sig-name descname"><span class="pre">sepsensoravgx</span></span><a class="headerlink" href="#sepsensoravgx" title="Link to this definition"></a></dt>
+<dd><p>The separation sensor average in x direction. The sensor times the distance in x direction value is computed here.</p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="sepsensoravgy">
+<span class="sig-name descname"><span class="pre">sepsensoravgy</span></span><a class="headerlink" href="#sepsensoravgy" title="Link to this definition"></a></dt>
+<dd><p>The separation sensor average in y direction. The sensor times the distance in y direction value is computed here.</p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="sepsensoravgz">
+<span class="sig-name descname"><span class="pre">sepsensoravgz</span></span><a class="headerlink" href="#sepsensoravgz" title="Link to this definition"></a></dt>
+<dd><p>The separation sensor average in z direction. The sensor times the distance in z direction value is computed here.</p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="cavitation">
+<span class="sig-name descname"><span class="pre">cavitation</span></span><a class="headerlink" href="#cavitation" title="Link to this definition"></a></dt>
+<dd><p>Cavitation sensor, not to be confused with the cavitation number. It is a modified Heaviside function accounting for how much <span class="math notranslate nohighlight">\(-C_p\)</span> exceeds the cavitation number over the given surface family. The <code class="docutils literal notranslate"><span class="pre">computeCavitation</span></code> flag must be set to <cite>True</cite> because this introduces additional computations. The most common use case of this cost function involves constraining it over a specific surface family, not all walls. See <span id="id6">Liao <em>et al.</em> [<a class="reference internal" href="verification.html#id12" title="Yingqian Liao, Joaquim R. R. A. Martins, and Yin Lu Young. 3-D high-fidelity hydrostructural optimization of cavitation-free composite lifting surfaces. Composite Structures, 268:113937, July 2021. doi:10.1016/j.compstruct.2021.113937.">4</a>]</span> for more details. Units: <code class="docutils literal notranslate"><span class="pre">None</span></code></p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="cpmin">
+<span class="sig-name descname"><span class="pre">cpmin</span></span><a class="headerlink" href="#cpmin" title="Link to this definition"></a></dt>
+<dd><p>Minimum coefficient of pressure (<span class="math notranslate nohighlight">\(C_p\)</span>) over the given surface family. This function is computed with Kreisselmeier-Steinhauser (KS) function aggregation resulting in a conservative constraint because the <code class="docutils literal notranslate"><span class="pre">cpmin</span></code> outputted will always be more negative than the true <span class="math notranslate nohighlight">\(C_{p,min}\)</span>. The <code class="docutils literal notranslate"><span class="pre">computeCavitation</span></code> flag must be set to <code class="docutils literal notranslate"><span class="pre">True</span></code> because this introduces additional computations involving global communications across processors. If <code class="docutils literal notranslate"><span class="pre">False</span></code>, the returned value is zero. Units: <code class="docutils literal notranslate"><span class="pre">None</span></code></p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="mdot">
+<span class="sig-name descname"><span class="pre">mdot</span></span><a class="headerlink" href="#mdot" title="Link to this definition"></a></dt>
+<dd><p>Mass flow rate through the integration surface. Units: <code class="docutils literal notranslate"><span class="pre">kg</span> <span class="pre">/</span> <span class="pre">s</span></code></p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="mavgptot">
+<span class="sig-name descname"><span class="pre">mavgptot</span></span><a class="headerlink" href="#mavgptot" title="Link to this definition"></a></dt>
+<dd><p>Mass flow rate averaged total pressure. Units: <code class="docutils literal notranslate"><span class="pre">Pascal</span></code></p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="aavgptot">
+<span class="sig-name descname"><span class="pre">aavgptot</span></span><a class="headerlink" href="#aavgptot" title="Link to this definition"></a></dt>
+<dd><p>Area averaged total pressure. Units: <code class="docutils literal notranslate"><span class="pre">Pascal</span></code></p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="aavgps">
+<span class="sig-name descname"><span class="pre">aavgps</span></span><a class="headerlink" href="#aavgps" title="Link to this definition"></a></dt>
+<dd><p>Area averaged static pressure. Units: <code class="docutils literal notranslate"><span class="pre">Pascal</span></code></p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="mavgttot">
+<span class="sig-name descname"><span class="pre">mavgttot</span></span><a class="headerlink" href="#mavgttot" title="Link to this definition"></a></dt>
+<dd><p>Mass flow rate averaged total temperature. Units: <code class="docutils literal notranslate"><span class="pre">Kelvin</span></code></p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="mavgps">
+<span class="sig-name descname"><span class="pre">mavgps</span></span><a class="headerlink" href="#mavgps" title="Link to this definition"></a></dt>
+<dd><p>Mass flow rate averaged static pressure. Units: <code class="docutils literal notranslate"><span class="pre">Pascal</span></code></p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="mavgmn">
+<span class="sig-name descname"><span class="pre">mavgmn</span></span><a class="headerlink" href="#mavgmn" title="Link to this definition"></a></dt>
+<dd><p>Mass flow rate averaged Mach number. Units: <code class="docutils literal notranslate"><span class="pre">None</span></code></p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="area">
+<span class="sig-name descname"><span class="pre">area</span></span><a class="headerlink" href="#area" title="Link to this definition"></a></dt>
+<dd><p>The area of the integrated surface. Units: <code class="docutils literal notranslate"><span class="pre">meter^2</span></code></p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="axismoment">
+<span class="sig-name descname"><span class="pre">axismoment</span></span><a class="headerlink" href="#axismoment" title="Link to this definition"></a></dt>
+<dd><p>Moments about the axis given by <code class="docutils literal notranslate"><span class="pre">momentAxis</span></code> defined in the <code class="docutils literal notranslate"><span class="pre">AeroProblem()</span></code>. Units: <code class="docutils literal notranslate"><span class="pre">Newton</span> <span class="pre">*</span> <span class="pre">meter</span></code></p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="flowpower">
+<span class="sig-name descname"><span class="pre">flowpower</span></span><a class="headerlink" href="#flowpower" title="Link to this definition"></a></dt>
+<dd><p>Added power by actuator region to the flow volume computed from volume integration. Units: <code class="docutils literal notranslate"><span class="pre">Watt</span></code></p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="forcexpressure">
+<span class="sig-name descname"><span class="pre">forcexpressure</span></span><a class="headerlink" href="#forcexpressure" title="Link to this definition"></a></dt>
+<dd><p>Pressure component of force in the global <span class="math notranslate nohighlight">\(x\)</span> direction. The pressure is calcualted as the difference of the pressure on the wall and the free stream pressure. For closed surfaces, the free stream pressure delta will cancel and the resulting force calculation is correct. However, integrating the force on open surfaces will not result in the free stream static pressure contribution cancelling out. Dimensional <code class="docutils literal notranslate"><span class="pre">cfxp</span></code> Units: <code class="docutils literal notranslate"><span class="pre">Newton</span></code></p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="forceypressure">
+<span class="sig-name descname"><span class="pre">forceypressure</span></span><a class="headerlink" href="#forceypressure" title="Link to this definition"></a></dt>
+<dd><p>Like <code class="docutils literal notranslate"><span class="pre">forcexpressure</span></code> but in the global <span class="math notranslate nohighlight">\(y\)</span> direction. Units: <code class="docutils literal notranslate"><span class="pre">Newton</span></code></p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="forcezpressure">
+<span class="sig-name descname"><span class="pre">forcezpressure</span></span><a class="headerlink" href="#forcezpressure" title="Link to this definition"></a></dt>
+<dd><p>Like <code class="docutils literal notranslate"><span class="pre">forcexpressure</span></code> but in the global <span class="math notranslate nohighlight">\(z\)</span> direction. Units: <code class="docutils literal notranslate"><span class="pre">Newton</span></code></p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="forcexviscous">
+<span class="sig-name descname"><span class="pre">forcexviscous</span></span><a class="headerlink" href="#forcexviscous" title="Link to this definition"></a></dt>
+<dd><p>Viscous component of force in x direction. Dimensional version of <code class="docutils literal notranslate"><span class="pre">cfxv</span></code>. Units: <code class="docutils literal notranslate"><span class="pre">Newton</span></code></p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="forceyviscous">
+<span class="sig-name descname"><span class="pre">forceyviscous</span></span><a class="headerlink" href="#forceyviscous" title="Link to this definition"></a></dt>
+<dd><p>Viscous component of force in y direction. Units: <code class="docutils literal notranslate"><span class="pre">Newton</span></code></p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="forcezviscous">
+<span class="sig-name descname"><span class="pre">forcezviscous</span></span><a class="headerlink" href="#forcezviscous" title="Link to this definition"></a></dt>
+<dd><p>Viscous component of force in z direction. Units: <code class="docutils literal notranslate"><span class="pre">Newton</span></code></p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="forcexmomentum">
+<span class="sig-name descname"><span class="pre">forcexmomentum</span></span><a class="headerlink" href="#forcexmomentum" title="Link to this definition"></a></dt>
+<dd><p>Momentum component of force in x direction. Units: <code class="docutils literal notranslate"><span class="pre">Newton</span></code></p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="forceymomentum">
+<span class="sig-name descname"><span class="pre">forceymomentum</span></span><a class="headerlink" href="#forceymomentum" title="Link to this definition"></a></dt>
+<dd><p>Momentum component of force in y direction. Units: <code class="docutils literal notranslate"><span class="pre">Newton</span></code></p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="forcezmomentum">
+<span class="sig-name descname"><span class="pre">forcezmomentum</span></span><a class="headerlink" href="#forcezmomentum" title="Link to this definition"></a></dt>
+<dd><p>Momentum component of force in z direction. Units: <code class="docutils literal notranslate"><span class="pre">Newton</span></code></p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="dragpressure">
+<span class="sig-name descname"><span class="pre">dragpressure</span></span><a class="headerlink" href="#dragpressure" title="Link to this definition"></a></dt>
+<dd><p>Pressure drag. Units: <code class="docutils literal notranslate"><span class="pre">Newton</span></code></p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="dragviscous">
+<span class="sig-name descname"><span class="pre">dragviscous</span></span><a class="headerlink" href="#dragviscous" title="Link to this definition"></a></dt>
+<dd><p>Viscous drag. Units: <code class="docutils literal notranslate"><span class="pre">Newton</span></code></p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="dragmomentum">
+<span class="sig-name descname"><span class="pre">dragmomentum</span></span><a class="headerlink" href="#dragmomentum" title="Link to this definition"></a></dt>
+<dd><p>Momentum drag from time rate of change of velocity (unsteady simulations). Dimensional <code class="docutils literal notranslate"><span class="pre">cdm</span></code> Units: <code class="docutils literal notranslate"><span class="pre">Newton</span></code></p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="liftpressure">
+<span class="sig-name descname"><span class="pre">liftpressure</span></span><a class="headerlink" href="#liftpressure" title="Link to this definition"></a></dt>
+<dd><p>Pressure component of lift. Units: <code class="docutils literal notranslate"><span class="pre">Newton</span></code></p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="liftviscous">
+<span class="sig-name descname"><span class="pre">liftviscous</span></span><a class="headerlink" href="#liftviscous" title="Link to this definition"></a></dt>
+<dd><p>Viscous component of lift. Units: <code class="docutils literal notranslate"><span class="pre">Newton</span></code></p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="liftmomentum">
+<span class="sig-name descname"><span class="pre">liftmomentum</span></span><a class="headerlink" href="#liftmomentum" title="Link to this definition"></a></dt>
+<dd><p>Momentum lift (due to changing momentum of flow in unsteady simulation). Units: <code class="docutils literal notranslate"><span class="pre">Newton</span></code></p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="mavgvx">
+<span class="sig-name descname"><span class="pre">mavgvx</span></span><a class="headerlink" href="#mavgvx" title="Link to this definition"></a></dt>
+<dd><p>Mass-averaged <span class="math notranslate nohighlight">\(x\)</span> velocity (i.e., <span class="math notranslate nohighlight">\(\Sigma \dot{m}_x / \Sigma \dot{m}\)</span>). Units: <code class="docutils literal notranslate"><span class="pre">m</span> <span class="pre">/</span> <span class="pre">s</span></code></p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="mavgvy">
+<span class="sig-name descname"><span class="pre">mavgvy</span></span><a class="headerlink" href="#mavgvy" title="Link to this definition"></a></dt>
+<dd><p>Mass-averaged <span class="math notranslate nohighlight">\(y\)</span> velocity. Units: <code class="docutils literal notranslate"><span class="pre">m</span> <span class="pre">/</span> <span class="pre">s</span></code></p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="mavgvz">
+<span class="sig-name descname"><span class="pre">mavgvz</span></span><a class="headerlink" href="#mavgvz" title="Link to this definition"></a></dt>
+<dd><p>Mass-averaged <span class="math notranslate nohighlight">\(z\)</span> velocity. Units: <code class="docutils literal notranslate"><span class="pre">m</span> <span class="pre">/</span> <span class="pre">s</span></code></p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="mavgvi">
+<span class="sig-name descname"><span class="pre">mavgvi</span></span><a class="headerlink" href="#mavgvi" title="Link to this definition"></a></dt>
+<dd><p>A derived velocity average.</p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="cperror2">
+<span class="sig-name descname"><span class="pre">cperror2</span></span><a class="headerlink" href="#cperror2" title="Link to this definition"></a></dt>
+<dd><p>The square of the difference between computed cp and target cp* for inverse design. See <code class="docutils literal notranslate"><span class="pre">setTargetCp()</span></code> call.</p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="cofxx">
+<span class="sig-name descname"><span class="pre">cofxx</span></span><a class="headerlink" href="#cofxx" title="Link to this definition"></a></dt>
+<dd><p>The following center of force cost functions first list the force component (e.g., Fx) and then the coordinate (e.g., x coordinate). These cost functions look at the sum of all forces. Center of <code class="docutils literal notranslate"><span class="pre">x</span></code> force, <code class="docutils literal notranslate"><span class="pre">x</span></code> coordinate. Units: <code class="docutils literal notranslate"><span class="pre">Meter</span></code></p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="cofxy">
+<span class="sig-name descname"><span class="pre">cofxy</span></span><a class="headerlink" href="#cofxy" title="Link to this definition"></a></dt>
+<dd><p>Center of <code class="docutils literal notranslate"><span class="pre">x</span></code> force, <code class="docutils literal notranslate"><span class="pre">y</span></code> coordinate. See <code class="docutils literal notranslate"><span class="pre">cofxx</span></code> description for more details. Units: <code class="docutils literal notranslate"><span class="pre">Meter</span></code></p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="cofxz">
+<span class="sig-name descname"><span class="pre">cofxz</span></span><a class="headerlink" href="#cofxz" title="Link to this definition"></a></dt>
+<dd><p>Center of <code class="docutils literal notranslate"><span class="pre">x</span></code> force, <code class="docutils literal notranslate"><span class="pre">z</span></code> coordinate. See <code class="docutils literal notranslate"><span class="pre">cofxx</span></code> description for more details. Units: <code class="docutils literal notranslate"><span class="pre">Meter</span></code></p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="cofyx">
+<span class="sig-name descname"><span class="pre">cofyx</span></span><a class="headerlink" href="#cofyx" title="Link to this definition"></a></dt>
+<dd><p>Center of <code class="docutils literal notranslate"><span class="pre">y</span></code> force, <code class="docutils literal notranslate"><span class="pre">x</span></code> coordinate. See <code class="docutils literal notranslate"><span class="pre">cofxx</span></code> description for more details. Units: <code class="docutils literal notranslate"><span class="pre">Meter</span></code></p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="cofyy">
+<span class="sig-name descname"><span class="pre">cofyy</span></span><a class="headerlink" href="#cofyy" title="Link to this definition"></a></dt>
+<dd><p>Center of <code class="docutils literal notranslate"><span class="pre">y</span></code> force, <code class="docutils literal notranslate"><span class="pre">y</span></code> coordinate. See <code class="docutils literal notranslate"><span class="pre">cofxx</span></code> description for more details. Units: <code class="docutils literal notranslate"><span class="pre">Meter</span></code></p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="cofyz">
+<span class="sig-name descname"><span class="pre">cofyz</span></span><a class="headerlink" href="#cofyz" title="Link to this definition"></a></dt>
+<dd><p>Center of <code class="docutils literal notranslate"><span class="pre">y</span></code> force, <code class="docutils literal notranslate"><span class="pre">z</span></code> coordinate. See <code class="docutils literal notranslate"><span class="pre">cofxx</span></code> description for more details. Units: <code class="docutils literal notranslate"><span class="pre">Meter</span></code></p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="cofzx">
+<span class="sig-name descname"><span class="pre">cofzx</span></span><a class="headerlink" href="#cofzx" title="Link to this definition"></a></dt>
+<dd><p>Center of <code class="docutils literal notranslate"><span class="pre">z</span></code> force, <code class="docutils literal notranslate"><span class="pre">x</span></code> coordinate. See <code class="docutils literal notranslate"><span class="pre">cofxx</span></code> description for more details. Units: <code class="docutils literal notranslate"><span class="pre">Meter</span></code></p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="cofzy">
+<span class="sig-name descname"><span class="pre">cofzy</span></span><a class="headerlink" href="#cofzy" title="Link to this definition"></a></dt>
+<dd><p>Center of <code class="docutils literal notranslate"><span class="pre">z</span></code> force, <code class="docutils literal notranslate"><span class="pre">y</span></code> coordinate. See <code class="docutils literal notranslate"><span class="pre">cofxx</span></code> description for more details. Units: <code class="docutils literal notranslate"><span class="pre">Meter</span></code></p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="cofzz">
+<span class="sig-name descname"><span class="pre">cofzz</span></span><a class="headerlink" href="#cofzz" title="Link to this definition"></a></dt>
+<dd><p>Center of <code class="docutils literal notranslate"><span class="pre">z</span></code> force, <code class="docutils literal notranslate"><span class="pre">z</span></code> coordinate. See <code class="docutils literal notranslate"><span class="pre">cofxx</span></code> description for more details. Units: <code class="docutils literal notranslate"><span class="pre">Meter</span></code></p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="colx">
+<span class="sig-name descname"><span class="pre">colx</span></span><a class="headerlink" href="#colx" title="Link to this definition"></a></dt>
+<dd><p>Center of lift force, <code class="docutils literal notranslate"><span class="pre">x</span></code> coordinate. Units: <code class="docutils literal notranslate"><span class="pre">Meter</span></code></p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="coly">
+<span class="sig-name descname"><span class="pre">coly</span></span><a class="headerlink" href="#coly" title="Link to this definition"></a></dt>
+<dd><p>Center of lift force, <code class="docutils literal notranslate"><span class="pre">y</span></code> coordinate. Units: <code class="docutils literal notranslate"><span class="pre">Meter</span></code></p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="colz">
+<span class="sig-name descname"><span class="pre">colz</span></span><a class="headerlink" href="#colz" title="Link to this definition"></a></dt>
+<dd><p>Center of lift force, <code class="docutils literal notranslate"><span class="pre">z</span></code> coordinate. Units: <code class="docutils literal notranslate"><span class="pre">Meter</span></code></p>
+</dd></dl>
+
+</section>
+<section id="references">
+<h1>References<a class="headerlink" href="#references" title="Link to this heading"></a></h1>
+<div class="docutils container" id="id7">
+<div role="list" class="citation-list">
+<div class="citation" id="id12" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id1">1</a><span class="fn-bracket">]</span></span>
+<p>Gaetan K. W. Kenway and Joaquim R. R. A. Martins. Buffet-onset constraint formulation for aerodynamic shape optimization. <em>AIAA Journal</em>, 55(6):1930–1947, June 2017. <a class="reference external" href="https://doi.org/10.2514/1.J055172">doi:10.2514/1.J055172</a>.</p>
+</div>
+<div class="citation" id="id13" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>2<span class="fn-bracket">]</span></span>
+<span class="backrefs">(<a role="doc-backlink" href="#id2">1</a>,<a role="doc-backlink" href="#id4">2</a>)</span>
+<p>Mohamed Arshath Saja Abdul-Kaiyoom, Anil Yildirim, Alasdair C. Gray, and Joaquim R. R. A. Martins. Airfoil separation constraint formulation for aerodynamic shape optimization. <em>Journal of Aircraft</em>, 2024. (In press). <a class="reference external" href="https://doi.org/10.2514/1.C037365">doi:10.2514/1.C037365</a>.</p>
+</div>
+<div class="citation" id="id14" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>3<span class="fn-bracket">]</span></span>
+<span class="backrefs">(<a role="doc-backlink" href="#id3">1</a>,<a role="doc-backlink" href="#id5">2</a>)</span>
+<p>Mohamed Arshath Saja Abdul-Kaiyoom. <em>Numerical Methods for Coupled Aeropropulsive Design Optimization</em>. PhD thesis, University of Michigan, Ann Arbor, MI, 2025. <a class="reference external" href="https://doi.org/">doi:</a>.</p>
+</div>
+<div class="citation" id="id11" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id6">4</a><span class="fn-bracket">]</span></span>
+<p>Yingqian Liao, Joaquim R. R. A. Martins, and Yin Lu Young. 3-D high-fidelity hydrostructural optimization of cavitation-free composite lifting surfaces. <em>Composite Structures</em>, 268:113937, July 2021. <a class="reference external" href="https://doi.org/10.1016/j.compstruct.2021.113937">doi:10.1016/j.compstruct.2021.113937</a>.</p>
+</div>
+<div class="citation" id="id8" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>5<span class="fn-bracket">]</span></span>
+<p>James G. Coder, Thomas H. Pulliam, David Hue, Gaetan K. W. Kenway, and Anthony J. Sclafani. Contributions to the 6th AIAA CFD Drag Prediction Workshop using structured grid methods. In <em>AIAA SciTech Forum</em>. American Institute of Aeronautics and Astronautics, January 2017. <a class="reference external" href="https://doi.org/10.2514/6.2017-0960">doi:10.2514/6.2017-0960</a>.</p>
+</div>
+<div class="citation" id="id9" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>6<span class="fn-bracket">]</span></span>
+<p>Nitin Garg, Gaetan K. W. Kenway, Joaquim R. R. A. Martins, and Yin Lu Young. High-fidelity multipoint hydrostructural optimization of a 3-D hydrofoil. <em>Journal of Fluids and Structures</em>, 71:15–39, May 2017. <a class="reference external" href="https://doi.org/10.1016/j.jfluidstructs.2017.02.001">doi:10.1016/j.jfluidstructs.2017.02.001</a>.</p>
+</div>
+<div class="citation" id="id10" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>7<span class="fn-bracket">]</span></span>
+<p>Mads H. Aa. Madsen, Frederik Zahle, Niels N. Sørensen, and Joaquim R. R. A. Martins. Multipoint high-fidelity CFD-based aerodynamic shape optimization of a 10 MW wind turbine. <em>Wind Energy Science</em>, 4:163–192, April 2019. <a class="reference external" href="https://doi.org/10.5194/wes-4-163-2019">doi:10.5194/wes-4-163-2019</a>.</p>
+</div>
+</div>
+</div>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="options.html" class="btn btn-neutral float-left" title="Options" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="API.html" class="btn btn-neutral float-right" title="pyADflow API" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2022, MDO Lab.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

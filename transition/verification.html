@@ -1,0 +1,569 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Verification &mdash; ADflow  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../_static/theme_overrides.css?v=f018f831" />
+      <link rel="stylesheet" type="text/css" href="../_static/transition_tables.css?v=3d67bfd3" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../_static/doctools.js?v=9a2dae69"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Developer notes" href="developer.html" />
+    <link rel="prev" title="Validation" href="validation.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            ADflow
+              <img src="../_static/MDO_Lab_logo_RTD.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../introduction.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../install.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tutorial.html">Tutorial</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../options.html">Options</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../costFunctions.html">Cost Functions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../costFunctions.html#references">References</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../API.html">pyADflow API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../solvers.html">Solvers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../performance.html">Performance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../devguide.html">Developers Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../verification.html">Verification and Validation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../citation.html">Citation</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Transition models: getting started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="index.html">ADflow with laminar–turbulent transition models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="start_here.html">Start here</a></li>
+<li class="toctree-l1"><a class="reference internal" href="solver_and_options.html">Solver and options</a></li>
+<li class="toctree-l1"><a class="reference internal" href="troubleshooting.html">Troubleshooting: why is my run not converging?</a></li>
+<li class="toctree-l1"><a class="reference internal" href="low_mach.html">Results: low Mach number and laminar bubbles</a></li>
+<li class="toctree-l1"><a class="reference internal" href="validation_overview.html">Does the model give the right answer?</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Transition models: reference</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="models.html">Transition models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="recipes.html">Validated solver recipes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="solver_tuning.html">Solver evidence: why the option set is what it is</a></li>
+<li class="toctree-l1"><a class="reference internal" href="options.html">Options added by this fork</a></li>
+<li class="toctree-l1"><a class="reference internal" href="validation.html">Validation</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Verification</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#the-derivative-ladder">1. The derivative ladder</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#rules-of-the-test-suite">Rules of the test suite</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#reading-a-failure">Reading a failure</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#running-the-tests">2. Running the tests</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#status-of-the-ladder">3. Status of the ladder</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#plain-sa-against-upstream">4. Plain SA against upstream</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#smoke-runs-of-the-examples-against-the-cluster-runs">5. Smoke runs of the examples against the cluster runs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#state-of-the-checks-on-this-code">6. State of the checks on this code</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#total-derivatives-adjoint-against-complex-step-earlier-revisions-of-the-code">7. Total derivatives: adjoint against complex step (earlier revisions of the code)</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="developer.html">Developer notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tried_and_rejected.html">Tried and rejected</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">ADflow</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Verification</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/transition/verification.md.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="verification">
+<h1>Verification<a class="headerlink" href="#verification" title="Link to this heading"></a></h1>
+<p>What proves that the derivatives are right, how to run those checks, and what was checked on this code.
+Section 6 lists the state of every check; read it before quoting anything on this page.</p>
+<p>The adjoint of every turbulence and transition model in this fork is generated by Tapenade; there is no
+hand-written derivative of the model equations. The hand-written part is the wiring (which routine is
+called in which sweep), see <a class="reference internal" href="developer.html"><span class="std std-doc">developer.md</span></a>.</p>
+<section id="the-derivative-ladder">
+<h2>1. The derivative ladder<a class="headerlink" href="#the-derivative-ladder" title="Link to this heading"></a></h2>
+<p>All derivative tests linearise about a stored state on the standard ADflow tutorial wing (Mach 0.15,
+α 1.8°). The steps are ordered from cheap to expensive; each one isolates a different kind of error.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Step</p></th>
+<th class="head"><p>Check</p></th>
+<th class="head"><p>Build</p></th>
+<th class="head"><p>What it proves</p></th>
+<th class="head"><p>What it cannot see</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>0</p></td>
+<td><p>Blockette residual = block residual (GR)</p></td>
+<td><p>real</p></td>
+<td><p>The cache-blocked residual kernels compute the same residual as the reference block routine for the same state</p></td>
+<td><p>Anything about derivatives</p></td>
+</tr>
+<tr class="row-odd"><td><p>1</p></td>
+<td><p>Dot product, forward against reverse: ⟨ψ, J·ẇ⟩ = ⟨Jᵀ·ψ, ẇ⟩</p></td>
+<td><p>real</p></td>
+<td><p>Forward (<code class="docutils literal notranslate"><span class="pre">_d</span></code>) and reverse (<code class="docutils literal notranslate"><span class="pre">_b</span></code>) code are transposes of each other, per coupling block</p></td>
+<td><p>An error present identically in both modes</p></td>
+</tr>
+<tr class="row-even"><td><p>2</p></td>
+<td><p>Reverse (<code class="docutils literal notranslate"><span class="pre">_b</span></code>) against fast reverse (<code class="docutils literal notranslate"><span class="pre">_fast_b</span></code>)</p></td>
+<td><p>real</p></td>
+<td><p>The post-processing that produces the state-only fast reverse code did not drop a value it needed; seeded one equation block at a time</p></td>
+<td><p>An error in the linearisation itself</p></td>
+</tr>
+<tr class="row-odd"><td><p>3a</p></td>
+<td><p>Forward AD against stored references and finite differences</p></td>
+<td><p>real</p></td>
+<td><p>Regression against trained reference values. The finite-difference comparison is context only (see below)</p></td>
+<td><p>—</p></td>
+</tr>
+<tr class="row-even"><td><p>3b</p></td>
+<td><p>Forward AD against complex step, partial derivatives</p></td>
+<td><p>complex</p></td>
+<td><p>The linearisation is the derivative of the residual: ∂R/∂w for all 16 coupling blocks, ∂R/∂x (mesh), ∂R/∂(α, Mach, P, T)</p></td>
+<td><p>Solver convergence effects</p></td>
+</tr>
+<tr class="row-odd"><td><p>4</p></td>
+<td><p>Total derivatives by the adjoint</p></td>
+<td><p>real</p></td>
+<td><p>The assembled adjoint gives df/dx for cl, cd, cmz with respect to α, Mach, twist, span and shape variables; compared with references</p></td>
+<td><p>—</p></td>
+</tr>
+<tr class="row-even"><td><p>5</p></td>
+<td><p>Total derivatives by complex step</p></td>
+<td><p>complex</p></td>
+<td><p>The adjoint totals equal the totals of a complex solve re-converged for each design variable</p></td>
+<td><p>—</p></td>
+</tr>
+</tbody>
+</table>
+<p>Steps 0–3b evaluate matrix–vector products at the stored state and take seconds to minutes. Steps 4–5
+converge real and complex solves and are the expensive part; they can fail for solver reasons (convergence
+floor) with exact partial derivatives. Validated partial derivatives are not a validated gradient.</p>
+<section id="rules-of-the-test-suite">
+<h3>Rules of the test suite<a class="headerlink" href="#rules-of-the-test-suite" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Rule</p></th>
+<th class="head"><p>Reason</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>The finite-difference residual tests are marked expected failure</p></td>
+<td><p>The transition residual spans about 13 orders of magnitude; element-wise finite differences cannot meet a tolerance at any step (cancellation on near-zero cells). The test sweeps the step and reports the best one. Complex step is the enforced reference. An unexpected success means the marker should be removed; tolerances are never loosened to force a pass.</p></td>
+</tr>
+<tr class="row-odd"><td><p>The complex-step block tests re-seat the real state before each column</p></td>
+<td><p>Consecutive complex-step calls share a work buffer; without the re-seat an imaginary residue of about 2e-8 appears in the structurally zero mean-flow rows of the next column.</p></td>
+</tr>
+<tr class="row-even"><td><p>The complex solves use the finite-difference preconditioner, segregated turbulence</p></td>
+<td><p>The complex build has no AD preconditioner. The complex re-converge stalls near 1e-8, so the total-derivative comparison uses relative and absolute tolerances of 5e-8; Mach and <code class="docutils literal notranslate"><span class="pre">drag</span></code> are reported, not asserted (the Mach complex solve does not settle; <code class="docutils literal notranslate"><span class="pre">drag</span></code> duplicates cd).</p></td>
+</tr>
+<tr class="row-odd"><td><p>Run the complex step with the rank count used to train the references</p></td>
+<td><p>A different partition linearises about a slightly different discrete state (about 1e-10).</p></td>
+</tr>
+<tr class="row-even"><td><p>Stored states and references belong together</p></td>
+<td><p>After any change to differentiated code: regenerate the Tapenade code, rebuild real and complex, reinstall, retrain the references, then run the ladder.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="reading-a-failure">
+<h3>Reading a failure<a class="headerlink" href="#reading-a-failure" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Symptom</p></th>
+<th class="head"><p>Look at</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Step 0 fails</p></td>
+<td><p>The blockette kernel (maintained by hand in <code class="docutils literal notranslate"><span class="pre">blockette.F90</span></code>) has drifted from the model file</p></td>
+</tr>
+<tr class="row-odd"><td><p>Step 1 fails</p></td>
+<td><p>Forward / reverse wiring: Tapenade routine list, dispatch in <code class="docutils literal notranslate"><span class="pre">masterRoutines.F90</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Step 2 fails on transition-row seeds only</p></td>
+<td><p>An active variable overwritten in place (see the Tapenade traps in <a class="reference internal" href="developer.html"><span class="std std-doc">developer.md</span></a>)</p></td>
+</tr>
+<tr class="row-odd"><td><p>Step 3b fails, steps 1–2 pass</p></td>
+<td><p>Generated code out of date with respect to the source, or an active input missing from a Tapenade routine head</p></td>
+</tr>
+<tr class="row-even"><td><p>Step 3b fails on the transition rows of ∂R/∂(Mach, P, T) only</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">uInf</span></code> / <code class="docutils literal notranslate"><span class="pre">muInf</span></code> not declared as inputs of the source routine (vorticity-limiter path)</p></td>
+</tr>
+<tr class="row-odd"><td><p>Finite differences fail, complex step passes</p></td>
+<td><p>Finite-difference noise, not an AD error</p></td>
+</tr>
+<tr class="row-even"><td><p>Steps 4–5 fail, step 3b passes</p></td>
+<td><p>Convergence depth of the primal or adjoint solve, or the floor of the complex re-converge</p></td>
+</tr>
+<tr class="row-odd"><td><p>SA-BCM: one of the two forms fails</p></td>
+<td><p>The branch selected by <code class="docutils literal notranslate"><span class="pre">SABCMSmooth</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="running-the-tests">
+<h2>2. Running the tests<a class="headerlink" href="#running-the-tests" title="Link to this heading"></a></h2>
+<p>The tests are testflo suites in <code class="docutils literal notranslate"><span class="pre">tests/reg_tests/</span></code>. They are being reorganised: <strong>the exact file names and
+commands are in <code class="docutils literal notranslate"><span class="pre">tests/reg_tests/README_transition.md</span></code></strong>; this section describes them by purpose and may
+lag behind that file.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Model</p></th>
+<th class="head"><p>What exists</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>GR</p></td>
+<td><p>A configuration module (mesh, stored state, flow condition, options, helpers that split a vector into mean-flow / ν̃ / γ / R̅eθt blocks, assert helpers); forward-product tests (references, finite differences, complex step); reverse / fast-reverse and dot-product tests; adjoint totals against references and against complex step; blockette test</p></td>
+</tr>
+<tr class="row-odd"><td><p>SA-γ</p></td>
+<td><p>The same set without the blockette test (the blockette path is switched off for this model)</p></td>
+</tr>
+<tr class="row-even"><td><p>SA-BCM</p></td>
+<td><p>Forward and reverse product tests, run for the smooth and the original form at two states (the turbulent SA solution, and the same solution with ν̃ scaled by 0.01 and Tu 2 % so that Term1 is active): residual and forward products against references and against complex step, reverse dot product. No total-derivative test and no stored state of its own</p></td>
+</tr>
+</tbody>
+</table>
+<p>A convenience driver in the same folder wraps the testflo commands. It takes the model and a stage:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Stage</p></th>
+<th class="head"><p>Runs</p></th>
+<th class="head"><p>Build</p></th>
+<th class="head"><p>Cost</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>fixed state, real</p></td>
+<td><p>steps 1, 2, 3a (and step 0 for GR)</p></td>
+<td><p>real</p></td>
+<td><p>minutes; workstation</p></td>
+</tr>
+<tr class="row-odd"><td><p>fixed state, complex step</p></td>
+<td><p>step 3b</p></td>
+<td><p>complex</p></td>
+<td><p>minutes; workstation</p></td>
+</tr>
+<tr class="row-even"><td><p>retrain fixed-state references</p></td>
+<td><p>rewrites the reference JSON files</p></td>
+<td><p>real</p></td>
+<td><p>minutes</p></td>
+</tr>
+<tr class="row-odd"><td><p>adjoint totals</p></td>
+<td><p>step 4</p></td>
+<td><p>real</p></td>
+<td><p>solves the adjoint; cluster</p></td>
+</tr>
+<tr class="row-even"><td><p>adjoint totals by complex step</p></td>
+<td><p>step 5</p></td>
+<td><p>complex</p></td>
+<td><p>one converged complex solve per design variable; cluster</p></td>
+</tr>
+<tr class="row-odd"><td><p>retrain adjoint reference</p></td>
+<td><p>rewrites the adjoint reference</p></td>
+<td><p>real</p></td>
+<td><p>cluster</p></td>
+</tr>
+<tr class="row-even"><td><p>regenerate the stored state</p></td>
+<td><p>converges the flow and writes the restart file</p></td>
+<td><p>real</p></td>
+<td><p>cluster</p></td>
+</tr>
+</tbody>
+</table>
+<p>Practical points:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Point</p></th>
+<th class="head"><p>Detail</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Stored states are not in git</p></td>
+<td><p>The restart CGNS files of the GR and SA-γ suites are not tracked and have no download server. A fresh checkout must regenerate the state first, then retrain the references.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Installed package</p></td>
+<td><p>The tests import <code class="docutils literal notranslate"><span class="pre">adflow</span></code> from the installed package, not from the source tree. Reinstall after every rebuild; the banner at the top of the log shows what is installed.</p></td>
+</tr>
+<tr class="row-even"><td><p>Complex build</p></td>
+<td><p>Must be compiled against a complex PETSc architecture; object and module files of a real-architecture attempt must be removed first (<code class="docutils literal notranslate"><span class="pre">src_cs/</span></code> is not tracked, so <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">clean</span></code> needs <code class="docutils literal notranslate"><span class="pre">-x</span></code>).</p></td>
+</tr>
+<tr class="row-odd"><td><p>One thread per rank</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">OMP_NUM_THREADS=1</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p>Single test</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">testflo</span> <span class="pre">&lt;file&gt;.py:&lt;Class&gt;.&lt;test&gt;</span></code>; <code class="docutils literal notranslate"><span class="pre">testflo</span> <span class="pre">--dryrun</span></code> lists the names.</p></td>
+</tr>
+</tbody>
+</table>
+<p>The crossflow term is covered at fixed state: the GR suites run a second parameter set
+(<code class="docutils literal notranslate"><span class="pre">sagr_crossflow_tut_wing</span></code>, <code class="docutils literal notranslate"><span class="pre">transitionCrossflow=True</span></code>) about the same stored state, where the term is active
+(it changes the R̅eθt rows of the Jacobian). Not covered by the standing suites: total derivatives with
+crossflow (the stored state was converged without it) and rotating frames.</p>
+</section>
+<section id="status-of-the-ladder">
+<h2>3. Status of the ladder<a class="headerlink" href="#status-of-the-ladder" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Model</p></th>
+<th class="head"><p>Status on the development branch (campaign <code class="docutils literal notranslate"><span class="pre">24_minmodel_2d</span></code>, item 24-J; tutorial wing, 72 shape variables)</p></th>
+<th class="head"><p>Status on this code</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>GR</p></td>
+<td><p>Full ladder passed (steps 0–5). In the regression test (span, twist, shape), totals of cl, cd, cmz agree with complex step to better than 5e-8; dcl/dα to 8e-7 relative. Over all variables see Section 7.</p></td>
+<td><p>Steps 0–3 pass (Section 6).</p></td>
+</tr>
+<tr class="row-odd"><td><p>SA-γ</p></td>
+<td><p>Ladder passed; the total-derivative check needs a warm start and a tight Newton solve for the complex re-converge (largest error 5e-9 % over the 72 shape variables). An intermediate build of 2026-10-29 failed the dot product in one block (ν̃ → R[γ], 1.2e-5 relative) after two options were added; those options are removed (see <a class="reference internal" href="tried_and_rejected.html"><span class="std std-doc">tried_and_rejected.md</span></a>).</p></td>
+<td><p>Steps 0–3 pass (Section 6).</p></td>
+</tr>
+<tr class="row-even"><td><p>SA-BCM</p></td>
+<td><p>Residual, forward products against complex step and reverse dot product, both forms. Adjoint totals against complex step with a tight Newton solve: 4e-10 … 1e-7 (job 1962419). Open: an intermittent crash at SA-BCM start-up under testflo (about 40 % of the tests) was not resolved.</p></td>
+<td><p>Steps 0–3 pass (Section 6).</p></td>
+</tr>
+</tbody>
+</table>
+<p>On this code the fixed-state steps (0 to 3) pass for the three models. The total-derivative runs (steps 4
+and 5) were made with earlier revisions of the same routines and are listed in Section 7.</p>
+</section>
+<section id="plain-sa-against-upstream">
+<h2>4. Plain SA against upstream<a class="headerlink" href="#plain-sa-against-upstream" title="Link to this heading"></a></h2>
+<p>Residual, derivative products and a few solver iterations of this code compared with a build of upstream
+<code class="docutils literal notranslate"><span class="pre">main</span></code> (revision 9638c0f5, clean tree) on the tutorial wing. With strict IEEE arithmetic in both builds the two
+are identical in every value; with the production (fast-math) builds:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Case</p></th>
+<th class="head text-right"><p>Largest relative difference</p></th>
+<th class="head"><p>Note</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Fixed state: residual, forward and reverse products</p></td>
+<td class="text-right"><p>1.8e-16</p></td>
+<td><p>every recorded number</p></td>
+</tr>
+<tr class="row-odd"><td><p>After 5 ANK iterations: state, residual, cl, cd, cmz, drag</p></td>
+<td class="text-right"><p>6.5e-14</p></td>
+<td><p>drag included</p></td>
+</tr>
+</tbody>
+</table>
+<p>With <code class="docutils literal notranslate"><span class="pre">turbulenceModel=&quot;SA&quot;</span></code> and <code class="docutils literal notranslate"><span class="pre">useSABCM=False</span></code> the fork therefore behaves as upstream on this case.
+The comparison covers the scalar-dissipation tutorial wing with segregated ANK; other paths (multigrid,
+overset, time-spectral, coupled ANK, NK) were not compared. The one deliberate difference in coupled
+ANK is described in <a class="reference internal" href="developer.html"><span class="std std-doc">developer.md</span></a>.</p>
+</section>
+<section id="smoke-runs-of-the-examples-against-the-cluster-runs">
+<h2>5. Smoke runs of the examples against the cluster runs<a class="headerlink" href="#smoke-runs-of-the-examples-against-the-cluster-runs" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">examples/transition/smoke_all.sh</span></code> runs every example for 2 iterations from free stream on 6 ranks and
+<code class="docutils literal notranslate"><span class="pre">smoke_compare.py</span></code> compares each log with the first iterations of the cluster run of the same case.
+Report: <code class="docutils literal notranslate"><span class="pre">showcase/smoke_runs/SMOKE_REPORT.md</span></code> (run of 2026-11-13 with the final code, installed from a clean tree;
+30 of 30 cases without error).</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Item</p></th>
+<th class="head"><p>Result</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Cases run</p></td>
+<td><p>30 (15 airfoil, 2 swept wing, sickle wing, 4 3D wing, 8 optimisation set-ups with the baseline solve only); 64 800 to 4.40 M cells</p></td>
+</tr>
+<tr class="row-odd"><td><p>Cases with a cluster twin</p></td>
+<td><p>29 (the 3D optimisation set-up was run on a coarser mesh of the same family, for which no cluster run exists)</p></td>
+</tr>
+<tr class="row-even"><td><p>Iteration 0 (free-stream residual)</p></td>
+<td><p>29 of 29 agree: total residual to between 0 and 3.3e-12 (most to 1e-14), cl and cd to 1e-15 where the cluster log prints them</p></td>
+</tr>
+<tr class="row-odd"><td><p>Largest iteration-0 difference</p></td>
+<td><p>3.3e-12, 3D wing with SA-BCM: the cluster run went through a zero-deformation mesh warp, the example reads the mesh directly; the optimisation example, which warps the mesh as the cluster run did, agrees to 9e-15</p></td>
+</tr>
+<tr class="row-even"><td><p>Iterations 1 and 2</p></td>
+<td><p>agree to 5e-5 … 1e-3 and 2e-4 … 3e-2: the rank count differs (per-rank preconditioner, inexact linear solves). The differences are the same for GR, SA-γ and SA-BCM on one mesh and change with the local rank count</p></td>
+</tr>
+<tr class="row-odd"><td><p>Not run</p></td>
+<td><p>13.68 M-cell optimisation mesh and 7.42 M-cell 3D wing mesh (too large for the workstation)</p></td>
+</tr>
+<tr class="row-even"><td><p>Cluster builds on the other side</p></td>
+<td><p>seven different revisions of the development branches</p></td>
+</tr>
+</tbody>
+</table>
+<p>What this shows: for the three models, plain SA, scalar and matrix dissipation, crossflow, the periodic
+mesh and the FFD-embedded meshes, the cleaned branch evaluates the same free-stream residual as the builds
+that produced the results in <a class="reference internal" href="validation.html"><span class="std std-doc">validation.md</span></a>, and the example scripts set up the same
+problem as the cluster runs. What it does not show: anything below a residual reduction of one order —
+no switch level of the ladders is reached in two iterations, and optimiser iterations, adjoint solves,
+restarts and the NK phase are not exercised. It was not possible to separate the rank-count effect from a
+code effect at iterations 1–2 by running the cluster rank count locally.</p>
+<p>The run was first made on 2026-11-12 with an earlier build of the cleaned branch and repeated on 2026-11-13
+with the final code on the same 6 ranks: the iteration rows of all 30 cases are identical in every printed
+digit between the two runs (logs of the first run in <code class="docutils literal notranslate"><span class="pre">showcase/smoke_runs/previous_build_2026-11-12/</span></code>).</p>
+</section>
+<section id="state-of-the-checks-on-this-code">
+<h2>6. State of the checks on this code<a class="headerlink" href="#state-of-the-checks-on-this-code" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Item</p></th>
+<th class="head"><p>State</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Derivative ladder, real-build steps (0, 1, 2, 3a)</p></td>
+<td><p>Pass: GR 27 of 27 including the crossflow set (2026-11-17); SA-γ 26 of 26 and SA-BCM 20 of 20 (2026-11-13).</p></td>
+</tr>
+<tr class="row-odd"><td><p>Complex-step partial derivatives (step 3b)</p></td>
+<td><p>Pass with a complex library built from this code: GR 15/15 including the crossflow set (2026-11-17); SA-γ 15/15, SA-BCM 10/10 (2026-11-13).</p></td>
+</tr>
+<tr class="row-even"><td><p>Total derivatives, adjoint against complex step (steps 4, 5)</p></td>
+<td><p>Made with earlier revisions of the code (Section 7); not repeated on this revision. No such test exists for SA-BCM in the suite.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Upstream’s own fixed-state tests</p></td>
+<td><p>Pass unchanged against upstream’s references (forward products 6/6, reverse-fast 2/2, functionals 63/63, centre of force 1/1, basics 4/4, restart 2/2).</p></td>
+</tr>
+<tr class="row-even"><td><p>Examples, two iterations from free stream</p></td>
+<td><p>30 of 30 run without error and agree with the cluster runs at iteration 0 (Section 5).</p></td>
+</tr>
+<tr class="row-odd"><td><p>Converged solves, adjoint solves, optimisation iterations</p></td>
+<td><p>None with this revision. Every number in <a class="reference internal" href="validation.html"><span class="std std-doc">validation.md</span></a> comes from earlier revisions; the revision is in each log.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="total-derivatives-adjoint-against-complex-step-earlier-revisions-of-the-code">
+<h2>7. Total derivatives: adjoint against complex step (earlier revisions of the code)<a class="headerlink" href="#total-derivatives-adjoint-against-complex-step-earlier-revisions-of-the-code" title="Link to this heading"></a></h2>
+<p>Evidence: <code class="docutils literal notranslate"><span class="pre">showcase/derivative_verification/{gr,sgamma,sabcm}/</span></code>, one README per model with the numbers and
+the file each one comes from. Relative difference between the adjoint and the complex-step derivative.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Model</p></th>
+<th class="head"><p>Case</p></th>
+<th class="head"><p>Result</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>GR</p></td>
+<td><p>tutorial wing, all design variables (332 rows)</p></td>
+<td><p>α 2e-7; span 1e-8; twist ≤ 1.7e-5; shape median 6e-8, largest 7.2e-4; Mach 1e-3 to 5e-3 (open)</p></td>
+</tr>
+<tr class="row-odd"><td><p>GR</p></td>
+<td><p>tutorial wing, regression test on the cluster</p></td>
+<td><p>span, twist and shape pass at 5e-8; dcl/dα differs by 8.3e-7 and fails that tolerance</p></td>
+</tr>
+<tr class="row-even"><td><p>GR</p></td>
+<td><p>NACA 0012, α and three shape variables</p></td>
+<td><p>dcl ≤ 4.3e-6; dcd 1.5e-6 to 1.2e-4</p></td>
+</tr>
+<tr class="row-odd"><td><p>SA-γ</p></td>
+<td><p>tutorial wing, α, Mach, span, twist, shape</p></td>
+<td><p>≤ 1.7e-11</p></td>
+</tr>
+<tr class="row-even"><td><p>SA-γ</p></td>
+<td><p>tutorial wing, all 72 shape variables</p></td>
+<td><p>dcd ≤ 4.7e-11, dcl ≤ 8.6e-12</p></td>
+</tr>
+<tr class="row-odd"><td><p>SA-BCM</p></td>
+<td><p>tutorial wing, smooth form, four shape variables</p></td>
+<td><p>dcd 3.9e-10 to 1.1e-7 with a fully converged complex solve</p></td>
+</tr>
+<tr class="row-even"><td><p>SA-BCM</p></td>
+<td><p>NACA 0012, smooth and original form, 21 rows</p></td>
+<td><p>4 120 cells: dcd ≤ 2.8e-7 (smooth), ≤ 9.0e-8 (original); 16 195 cells: ≤ 3.3e-5 and ≤ 2.0e-5 where the solve converged</p></td>
+</tr>
+</tbody>
+</table>
+<p>Not covered: total derivatives with crossflow (its partial derivatives are checked at fixed state,
+section 2) and matrix dissipation (GR); any wing other than the tutorial wing; the final SA-γ
+form with <code class="docutils literal notranslate"><span class="pre">sgammaArtVisc</span></code>; the original SA-BCM form in 3D; SA-BCM on the 64 780-cell airfoil mesh, where
+the complex solve diverged. The GR accuracy is limited by the depth of the complex-step solve, not by the
+adjoint: the cases that reach a deep complex solve agree to 1e-7 or better. The derivative section of the
+SA-BCM article is superseded by the SA-BCM rows above.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="validation.html" class="btn btn-neutral float-left" title="Validation" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="developer.html" class="btn btn-neutral float-right" title="Developer notes" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2022, MDO Lab.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

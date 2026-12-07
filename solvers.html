@@ -1,0 +1,646 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Solvers &mdash; ADflow  documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="_static/theme_overrides.css?v=f018f831" />
+      <link rel="stylesheet" type="text/css" href="_static/transition_tables.css?v=3d67bfd3" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="_static/doctools.js?v=9a2dae69"></script>
+      <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="_static/copybutton.js?v=f281be69"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Performance" href="performance.html" />
+    <link rel="prev" title="pyADflow API" href="API.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            ADflow
+              <img src="_static/MDO_Lab_logo_RTD.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="introduction.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="install.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tutorial.html">Tutorial</a></li>
+<li class="toctree-l1"><a class="reference internal" href="options.html">Options</a></li>
+<li class="toctree-l1"><a class="reference internal" href="costFunctions.html">Cost Functions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="costFunctions.html#references">References</a></li>
+<li class="toctree-l1"><a class="reference internal" href="API.html">pyADflow API</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Solvers</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#multigrid">Multigrid</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#approximate-newton-krylov">Approximate Newton–Krylov</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#solver-algorithm">Solver Algorithm</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#matrix-free-operations">Matrix-Free Operations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#turbulence-coupling">Turbulence Coupling</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#interpreting-the-output">Interpreting the Output</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#expected-performance">Expected Performance</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#troubleshooting">Troubleshooting</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#very-small-step-sizes">Very Small Step Sizes</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#high-linear-residuals">High Linear Residuals</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#large-number-of-nonlinear-iterations">Large Number of Nonlinear Iterations</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#turbulence-residuals-not-converging">Turbulence Residuals not Converging</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#transition-models-at-low-mach-number">Transition Models at Low Mach Number</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#special-cases">Special Cases</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#newton-krylov">Newton–Krylov</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id2">Solver Algorithm</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#selecting-the-linear-solver-tolerance">Selecting the Linear Solver Tolerance</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#linear-solver-performance">Linear Solver Performance</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id4">Troubleshooting</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#failed-linear-solutions">Failed Linear Solutions</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id5">Very Small Step Sizes</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#ew-algorithm-stalling">EW Algorithm Stalling</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="performance.html">Performance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="devguide.html">Developers Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="verification.html">Verification and Validation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="citation.html">Citation</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Transition models: getting started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="transition/index.html">ADflow with laminar–turbulent transition models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transition/start_here.html">Start here</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transition/solver_and_options.html">Solver and options</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transition/troubleshooting.html">Troubleshooting: why is my run not converging?</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transition/low_mach.html">Results: low Mach number and laminar bubbles</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transition/validation_overview.html">Does the model give the right answer?</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Transition models: reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="transition/models.html">Transition models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transition/recipes.html">Validated solver recipes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transition/solver_tuning.html">Solver evidence: why the option set is what it is</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transition/options.html">Options added by this fork</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transition/validation.html">Validation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transition/verification.html">Verification</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transition/developer.html">Developer notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transition/tried_and_rejected.html">Tried and rejected</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">ADflow</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Solvers</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/solvers.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="solvers">
+<span id="adflow-solvers"></span><h1>Solvers<a class="headerlink" href="#solvers" title="Link to this heading"></a></h1>
+<p>This section contains some practical information about the available solver algorithms in ADflow, along with best practices.
+Here, we assume that users started experimenting with ADflow, following the <a class="reference internal" href="tutorial.html#adflow-tutorial"><span class="std std-ref">tutorial</span></a> section.
+The additional options we mention here can be added to the baseline runscripts users have to improve performance.</p>
+<p>ADflow is capable of switching between solver algorithms during a solution procedure.
+This process is controlled with the <em>relative convergence</em> metric, which is the ratio of current residual norm and the initial residual norm.
+A 2 orders of magnitude relative convergence in this sense refers to converging the simulations such that the L2 norm of the current residual vector is two orders of magnitude lower the initial norm.
+Technically, all three solver algorithms can be used in a single simulation, however, users will typically use either the multigrid or approximate Newton–Krylov (ANK) for the startup, combined with the Newton–Krylov (NK) for the final stages of convergence.</p>
+<p>If all three solvers are used, ADflow uses the multigrid method until the relative convergence reaches <a class="reference internal" href="options.html#ANKSwitchTol" title="ANKSwitchTol"><code class="xref py py-data docutils literal notranslate"><span class="pre">ANKSwitchTol</span></code></a>.
+Then the ANK method is used to reach <a class="reference internal" href="options.html#NKSwitchTol" title="NKSwitchTol"><code class="xref py py-data docutils literal notranslate"><span class="pre">NKSwitchTol</span></code></a>, and after this relative convergence is reached, the solver switches to the NK solver.
+Besides setting the <em>switch tolerances</em> for the ANK and NK solvers, users need to set the options <a class="reference internal" href="options.html#useANKSolver" title="useANKSolver"><code class="xref py py-data docutils literal notranslate"><span class="pre">useANKSolver</span></code></a>, and <a class="reference internal" href="options.html#useNKSolver" title="useNKSolver"><code class="xref py py-data docutils literal notranslate"><span class="pre">useNKSolver</span></code></a> respectively to <code class="docutils literal notranslate"><span class="pre">True</span></code> in their runscripts.</p>
+<p>With RANS simulations, the startup stage can be defined as the initial 4-6 orders of magnitude of convergence, while the terminal stage is the rest of the convergence until <a class="reference internal" href="options.html#L2Convergence" title="L2Convergence"><code class="xref py py-data docutils literal notranslate"><span class="pre">L2Convergence</span></code></a> is reached.
+For a RANS simulation, reaching steady state is equivalent to reducing the residual norm by 6-12 orders of magnitude.
+The final relative convergence users prescribe is case dependent, however tighter tolerances (i.e. <code class="docutils literal notranslate"><span class="pre">'L2Convergence':</span> <span class="pre">1e-12</span></code>) will yield more accurate solutions and gradients, at the cost of higher computational effort.</p>
+<section id="multigrid">
+<h2>Multigrid<a class="headerlink" href="#multigrid" title="Link to this heading"></a></h2>
+<p>Multigrid is the baseline solver algorithm available in ADflow.
+This method uses either the Runge–Kutta (RK), or the Diagonalized Diagonally-Dominant Alternating Direction Implicit (D3ADI) algorithm as the smoother.
+The smoother algorithms only update the flow variables (i.e. density, momentum components, energy), and a Diagonalized Alternating Direction Implicit (DADI) method is used to update the turbulence model with RANS simulations.</p>
+<p>Within a full multigrid solution process, the solution is initialized on the coarsest grid level, and the smoothers are used to reach the prescribed <a class="reference internal" href="options.html#L2ConvergenceCoarse" title="L2ConvergenceCoarse"><code class="xref py py-data docutils literal notranslate"><span class="pre">L2ConvergenceCoarse</span></code></a> relative convergence is reached.
+Once this target is reached, the solver moves to the next finer level, and repeats this process until the finest grid level is reached.
+When the solver reaches to the finest grid level, it performs the prescribed multigrid cycle, that is set with the option <a class="reference internal" href="options.html#MGCycle" title="MGCycle"><code class="xref py py-data docutils literal notranslate"><span class="pre">MGCycle</span></code></a>.</p>
+<p>Performance of the multigrid algorithm depends on a few critical options.
+First of all, as the number of coarse grid levels are increased, the solver performance will generally improve.
+However for practical cases, this is typically around 3-5, and coarser levels than these might not be available.
+The number of grid levels is represented by the leading number with the <a class="reference internal" href="options.html#MGCycle" title="MGCycle"><code class="xref py py-data docutils literal notranslate"><span class="pre">MGCycle</span></code></a> option (e.g. <code class="docutils literal notranslate"><span class="pre">'3w'</span></code> means performing a <em>w</em> multigrid cycle with 3 grid levels).</p>
+<p>The second critical parameter is the CFL numbers selected.
+CFL number is representative of the time-step size used with the smoother methods.
+Larger CFL numbers translate into larger time steps, which in turn yield faster convergence to steady state.
+However, both of the smoother algorithms are <em>conditionally stable</em>, meaning that there is a limit CFL number that can be used before the solution goes unstable.
+A more stable solver can be achieved by reducing the CFL number, at the cost of higher computational effort, as the solver will take more iterations to reach the steady state.</p>
+<p>The user can prescribe two different CFL numbers within ADflow.
+The option <a class="reference internal" href="options.html#CFL" title="CFL"><code class="xref py py-data docutils literal notranslate"><span class="pre">CFL</span></code></a> sets the CFL number used for operations on the finest grid level, while <a class="reference internal" href="options.html#CFLCoarse" title="CFLCoarse"><code class="xref py py-data docutils literal notranslate"><span class="pre">CFLCoarse</span></code></a> is used to set the CFL number used with the coarser grid levels.
+The RK smoother is a fully explicit method, and the default values of <code class="docutils literal notranslate"><span class="pre">'CFL':</span> <span class="pre">1.7</span></code> and <code class="docutils literal notranslate"><span class="pre">'CFLCoarse':</span> <span class="pre">1.0</span></code> should be reasonable.
+When the D3ADI method is used by setting <code class="docutils literal notranslate"><span class="pre">'smoother':</span> <span class="pre">'DADI'</span></code>, the solver will benefit from a higher <a class="reference internal" href="options.html#CFL" title="CFL"><code class="xref py py-data docutils literal notranslate"><span class="pre">CFL</span></code></a> value.
+Even though the D3ADI smoother is an implicit method, the performance does not generally improve with higher CFL numbers, as the underlying factorization breaks down as the CFL number is increased.
+Therefore, for practical cases, the CFL number used with the D3ADI implementation in ADflow is around 3-5.</p>
+<p>Multigrid startup works well with multiblock meshes, as coarser levels of the grid is usually available.
+However with overset meshes, coarser levels might not be available, and we recommend using the ANK solver for startup instead.
+Furthermore, if the flowfield contains separated regions, the multigrid solver will likely stall, and not be able to complete the startup stage.
+With these cases, we again recommend using the ANK solver.</p>
+</section>
+<section id="approximate-newton-krylov">
+<h2>Approximate Newton–Krylov<a class="headerlink" href="#approximate-newton-krylov" title="Link to this heading"></a></h2>
+<p>The approximate Newton–Krylov (ANK) solver is one of the fully implicit methods within ADflow.
+It was developed based on the need for an efficient startup method for overset meshes, and it can also be used to converge difficult cases with heavy separation.
+To use the ANK solver, users need to set <code class="docutils literal notranslate"><span class="pre">'useANKSolver':</span> <span class="pre">True</span></code> in their scripts.
+The default switch tolerance for the ANK solver (i.e. <code class="docutils literal notranslate"><span class="pre">'ANKSwitchTol'</span></code>) is set to <code class="docutils literal notranslate"><span class="pre">1.0</span></code>, therefore ADflow will start the simulations with the ANK solver if the solver is enabled.
+However, if the coarser levels of the grid is available, and the <cite>:py:data:`MGCycle</cite> option is not set to <code class="docutils literal notranslate"><span class="pre">'sg'</span></code> (which stands for <em>single grid</em>), the solver might start with a full multigrid startup, and the ANK solver will only be activated once the finest grid level is reached.
+This behavior can also be controlled with the <a class="reference internal" href="options.html#MGStartLevel" title="MGStartLevel"><code class="xref py py-data docutils literal notranslate"><span class="pre">MGStartLevel</span></code></a> option, which controls the grid level that is used to initialize the simulations.
+The default value for this option is set to <code class="docutils literal notranslate"><span class="pre">-1</span></code>, which means that the solver will start with the coarsest grid level available.
+See <a class="reference internal" href="options.html#adflow-options"><span class="std std-ref">ADflow options</span></a> for a more detailed explanation of these parameters.
+The ANK method can also be used after the multigrid method.
+For example, if the user wants to obtain 2 orders of magnitude convergence with the multigrid, then switch to the ANK solver, the option <a class="reference internal" href="options.html#ANKSwitchTol" title="ANKSwitchTol"><code class="xref py py-data docutils literal notranslate"><span class="pre">ANKSwitchTol</span></code></a> can be set to <code class="docutils literal notranslate"><span class="pre">1e-2</span></code>, and the solver will switch to the ANK solver after this relative convergence value is reached.</p>
+<p>The ANK solver has a large number of tunable parameters, and a few different modes.
+The default set of tunings works well for a typical aeronautical application with transonic conditions, but there is always room for improvement.
+For a quick solution, simply include <code class="docutils literal notranslate"><span class="pre">'useANKSolver':</span> <span class="pre">True</span></code> option in the runscripts.
+Furthermore, we recommend setting a relatively high turbulence sub-iteration number for RANS simulations, i.e. set <a class="reference internal" href="options.html#nSubiterTurb" title="nSubiterTurb"><code class="xref py py-data docutils literal notranslate"><span class="pre">nSubiterTurb</span></code></a> to somewhere between <code class="docutils literal notranslate"><span class="pre">3</span></code> and <code class="docutils literal notranslate"><span class="pre">7</span></code>.
+However, there will be cases where the default set of parameters will not yield good performance, and some tuning might be required.
+To be able to understand why the solver is not working well, or even failing, the users need to understand the underlying algorithm to some level.
+In the following subsections, we describe the main components within the ANK solver algorithm, and lay down the best practices for troubleshooting.</p>
+<section id="solver-algorithm">
+<h3>Solver Algorithm<a class="headerlink" href="#solver-algorithm" title="Link to this heading"></a></h3>
+<p>The ANK solver uses the backward Euler method to iteratively solve the system of equations.
+As the method is fully implicit, the solver is unconditionally stable, meaning that there is not a stability limit for the CFL number.
+In the context of backward Euler scheme, the CFL number used in the solver has very important outcomes.
+Relatively small CFL numbers (around 1-10) translate into small time steps, and the solver yields very favorable stability properties.
+However, convergence with low CFL numbers stagnate quickly after the first few orders of magnitude relative convergence.
+At high CFL numbers (around 100-1e5), the solver approaches the Newton’s method, and yields very favorable nonlinear convergence properties.
+However, if the current state is far away from the solution, high CFL numbers might cause the solver to stagnate.
+Keeping these outcomes in mind, we start the solver algorithm with a relatively small CFL number (<code class="docutils literal notranslate"><span class="pre">'ANKCFL0':</span> <span class="pre">5.0</span></code>), and adaptively ramp the CFL number to higher values as the simulation converges to steady state.
+This process is called pseudo-transient continuation.
+This continuation process is what enables the ANK solver to be used as a startup strategy, while yielding favorable convergence rates later on in the simulation.</p>
+<p>During each nonlinear iteration, we determine the updates to the state variables by <em>inexactly</em> solving a large linear system.
+In this context, inexactly solving the linear system refers to reducing the linear residual norm by a factor of <a class="reference internal" href="options.html#ANKLinearSolveTol" title="ANKLinearSolveTol"><code class="xref py py-data docutils literal notranslate"><span class="pre">ANKLinearSolveTol</span></code></a>, and the default value we use is <code class="docutils literal notranslate"><span class="pre">0.05</span></code>.
+We avoid exactly solving the linear system because it is often more beneficial to take a large number of cheaper nonlinear iterations, because the startup of RANS simulations often require tens or sometimes hundreds of nonlinear iterations.
+Prescribing a higher linear solution tolerance on the other hand might destabilize the solver, because in this case the solution vector is too far from the actual solution.
+The linear systems we solve with the ANK solver contains two components: the Jacobian and a time-stepping term.
+This is simply a result of using the backward Euler method.
+The time stepping term is calculated by selecting a global CFL number that is applied to each cell in the domain, while the Jacobian matrix contains the partial derivatives of residuals with respect to states in each cell.</p>
+<p>The linear solver algorithm we use is called generalized minimal residual method (GMRES).
+We use a matrix-based preconditioner to improve the convergence rate of the GMRES algorithm, while the actualy linear system we solve is never formed; instead we use a matrix-free approach.
+This is enabled by the fact that the GMRES algorithm only requires matrix-vector products, rather than the full matrix itself.
+The preconditioner we use is based on a <em>first order</em> Jacobian, that contains some approximations that are useful in reducing the memory requirements while storing the matrix.
+Compared to the 33-cell stencil of the second order accurate scheme, this first order accurate Jacobian only requires a 7-cell stencil.
+The matrix-free operations themselves also contain some approximations.
+The resulting Jacobian we obtain with the matrix-free operations is somewhere between the full second, and first order accurate schemes.
+We call the solver <em>approximate</em> Newton–Krylov because of this reason; the matrix-free operations contain some approximations.</p>
+<p>The use of matrix-free operations enable the approximate Jacobian used in the solution process to be up to date on every nonlinear iteration.
+However, keeping an up to date preconditioner for every nonlinear iteration is not a practical approach.
+This is because forming and factorizing the preconditioner matrix is very expensive.
+To alleviate this cost, we lag the preconditioner between nonlinear iterations.
+The lagging process is done automatically, and user input is not required.
+However, users should be aware that the CFL number for the ANK solver is only updated during iterations where we update the preconditioners.
+These iterations are marked with a <code class="docutils literal notranslate"><span class="pre">*</span></code> leading the iteration type output.</p>
+<p>After inexactly solving the linear system, we obtain an update vector for the state variables, however we usually do not take the full update vector.
+Instead, we relax the update by a certain factor between 0 and 1.
+This is similar to taking full or partial steps within an optimization.
+A full step is equivalent to taking the update vector as it is, and a limited step is equivalent to multiplying each entry of the update vector with a relaxation parameter.</p>
+<p>To determine this relaxation parameter, we first check the total physical change that the update yields.
+We limit the step size such that the density and energy of each cell do not change more than <a class="reference internal" href="options.html#ANKPhysicalLSTol" title="ANKPhysicalLSTol"><code class="xref py py-data docutils literal notranslate"><span class="pre">ANKPhysicalLSTol</span></code></a> fraction of the original value.
+The default value is <code class="docutils literal notranslate"><span class="pre">0.2</span></code>, which translates to limiting the physical change in these variables to 20% of the original value.
+For the turbulence model, we follow a similar approach, however we only check the updates that reduce the value of the turbulence model variable, and limit the change to 99%, by using <code class="docutils literal notranslate"><span class="pre">'ANKPhysicalLSTolTurb':</span> <span class="pre">0.99</span></code>.
+We refer to to this process as the physicality check.</p>
+<p>After the physicality check, we go into a backtracking line search, where the goal is to find a step size that yields a reduction in the unsteady residual norm.
+This unsteady residual norm is different from the steady residual norm printed in the output.
+As a result, the steady (or total) residual norm can actually increase, while the unsteady residual norm decreases.
+This backtracking search starts with the step size calculated with the physicality check, and then traces this step back until it finds a step size that gives a reduction in the unsteady residual norm.
+After the backtracking line search, the solver multiplies the update vector with the step size and updates the state vector.
+We repeat this process until the simulation converges, or we reach <a class="reference internal" href="options.html#NKSwitchTol" title="NKSwitchTol"><code class="xref py py-data docutils literal notranslate"><span class="pre">NKSwitchTol</span></code></a> relative convergence.</p>
+</section>
+<section id="matrix-free-operations">
+<h3>Matrix-Free Operations<a class="headerlink" href="#matrix-free-operations" title="Link to this heading"></a></h3>
+<p>The use of matrix-free operations for the actual linear system gives us the flexibility to be able to modify the Jacobian formulation on the go without any increased memory cost.
+The default matrix-free operations contain some approximations compared to the exact residual routines.
+However, users can switch to an exact Jacobian during runtime to improve nonlinear convergence.
+This is achieved by using the <a class="reference internal" href="options.html#ANKSecondOrdSwitchTol" title="ANKSecondOrdSwitchTol"><code class="xref py py-data docutils literal notranslate"><span class="pre">ANKSecondOrdSwitchTol</span></code></a> option.
+This option prescribes a relative convergence limit, above which the solver uses the default approximate Jacobian.
+However, this relative convergence value is reached, the solver switches to using an exact Jacobian formulation for the matrix-free operations.
+For example, setting <code class="docutils literal notranslate"><span class="pre">'ANKSecondOrdSwitchTol':</span> <span class="pre">1e-2</span></code> would cause the solver to use the approximate formulation for the initial 2 orders of magnitude convergence, and then switch to the exact formulation for the rest of convergence.
+Note that this modification only changes how the implicit system is handled, and does not alter the baseline residual formulations.
+Therefore the only effect will be in nonlinear convergence rate, and cost of each nonlinear iteration.</p>
+<p>The approximate Jacobian is designed to have better conditioning properties, i.e. it is easier to solve numerically.
+However, these approximations reduce the accuracy of the update vector, and nonlinear convergence rate suffers from this.
+On the other hand, the exact Jacobian would be more difficult to solve compared to the approximate one, however the update vector obtained this way is expected to yield better nonlinear convergence.
+As a result, the tradeoff is between cost of each nonlinear iteration, and rate of nonlinear convergence.</p>
+<p>The second order switch is set to <code class="docutils literal notranslate"><span class="pre">1e-16</span></code> by default, meaning it is disabled.
+However it can be manually set to improve performance.
+For many practical cases, default approximate Jacobian is faster in the first 3-4 orders of magnitude convergence.
+The solver can benefit from switching to second order formulation after this point.
+However, the users should keep an eye on the linear residual during each nonlinear iteration.
+As the second order Jacobian creates a more difficult linear system, the linear solver might fail and this might cause the solver to go unstable.
+In cases where the prescribed linear solution tolerance cannot be met (e.g. linear residual above the <code class="docutils literal notranslate"><span class="pre">0.05</span></code> default value), the users are better off with just using the approximate formulation and disabling the second order switch.
+The optimal switching point is case dependent, and users are encouraged to experiment with it.
+Finally, the solver will print an <code class="docutils literal notranslate"><span class="pre">S</span></code> before the <code class="docutils literal notranslate"><span class="pre">ANK</span></code> identifier to state that it is using the second order Jacobian formulation.</p>
+</section>
+<section id="turbulence-coupling">
+<span id="id1"></span><h3>Turbulence Coupling<a class="headerlink" href="#turbulence-coupling" title="Link to this heading"></a></h3>
+<p>The turbulence models used with RANS equations can be notoriously difficult to converge.
+To prevent issues in convergence, we solve the turbulence model separately from the flow variables.
+In this context, the flow variables refer to the density, momentum components and energy, while the turbulence variable is typically the SA model working variable.
+A decoupled algorithm updates the flow variables with the algorithms described above, and after updating the flow variables in each nonlinear iteration, we perform sub-iterations for the turbulence model before moving onto the next iteration.
+Best way to diagnose if the turbulence model is causing problems with convergence is to print the turbulence residual norm with the output.
+This can be done with including <code class="docutils literal notranslate"><span class="pre">'resturb'</span></code> in the list passed with the option <a class="reference internal" href="options.html#monitorVariables" title="monitorVariables"><code class="xref py py-data docutils literal notranslate"><span class="pre">monitorVariables</span></code></a>.</p>
+<p>In the decoupled mode, the ANK solver has two turbulence solvers available.
+The first one is the DADI based solver, which we refer to as <code class="docutils literal notranslate"><span class="pre">turbDADI</span></code>.
+This solver algorithm calculates the update vector for the turbulence model by using the diagonalized alternating direction implicit algorithm.
+We typically use this algorithm with a large number of sub iterations.
+The option <a class="reference internal" href="options.html#nSubiterTurb" title="nSubiterTurb"><code class="xref py py-data docutils literal notranslate"><span class="pre">nSubiterTurb</span></code></a> can be used to set the number of sub-iterations for the turbulence model to be performed after each flow update.
+We typically recommend a value between 3 and 7, however more difficult cases might require up to 10 sub-iterations for the turbulence model.</p>
+<p>The second turbulence solver available is called <code class="docutils literal notranslate"><span class="pre">turbKSP</span></code>.
+This is practically an isolated ANK algorithm just for the turbulence model.
+We use the exact same options, and algorithms with the ANK solver, however the <code class="docutils literal notranslate"><span class="pre">turbKSP</span></code> solver has its own matrices, and linear system.
+After each flow update, we repeat the similar ANK process for the turbulence model, and compute an update vector just for the turbulence model variable.
+To use the <code class="docutils literal notranslate"><span class="pre">turbKSP</span></code> solver with ANK, users can set <code class="docutils literal notranslate"><span class="pre">'ANKUseTurbDADI':</span> <span class="pre">False</span></code>, which implies that the solver will use the <code class="docutils literal notranslate"><span class="pre">turbKSP</span></code> solver instead of the default <code class="docutils literal notranslate"><span class="pre">turbDADI</span></code> solver.
+To print useful debugging information about the turbulence solver, users can include <code class="docutils literal notranslate"><span class="pre">'ANKTurbKSPDebug':</span> <span class="pre">True</span></code> in their runscripts.
+The solver will then print some diagnostics about the turbulence solver in each iteration, such as linear convergence, step size, number of iterations GMRES algorithm takes etc.
+This output will not look pretty but can be very useful while debugging.
+We recommend using only 1 sub-iteration for this solver, as it is much more expensive, but more powerful at the same time compared to the <code class="docutils literal notranslate"><span class="pre">turbDADI</span></code> solver.
+To use larger number of sub-iterations, users can set <a class="reference internal" href="options.html#ANKNSubiterTurb" title="ANKNSubiterTurb"><code class="xref py py-data docutils literal notranslate"><span class="pre">ANKNSubiterTurb</span></code></a> option to any integer larger than 1.</p>
+<p>For smaller cases (&lt;1M Cells) with multiblock meshes, we recommend using the turbDADI solver.
+However, the performance of the <code class="docutils literal notranslate"><span class="pre">turbDADI</span></code> solver will deteriorate with overset meshes, therefore users can get better performance by switching to the <code class="docutils literal notranslate"><span class="pre">turbKSP</span></code> solver with more realistic cases (&gt;1M Cells) with overset meshes.</p>
+<p>Instead of the decoupled mode, the ANK solver is also capable of coupling the turbulence model to the flow variables.
+We call this coupled ANK, and iterations in this mode is denoted with a <code class="docutils literal notranslate"><span class="pre">C</span></code> character before the <code class="docutils literal notranslate"><span class="pre">ANK</span></code> identifier.
+The coupled mode can be beneficial because the solver now considers the coupling between the turbulence model and the flow variables, and this mode is expected to yield better convergence during the final stages of startup.
+However, running in decoupled mode for the initial 4-5 orders of magnitude convergence is almost always going to yield better performance.
+To start with the decoupled algorithm, and switch to the coupled algorithm, users can set a target relative convergence value with the <a class="reference internal" href="options.html#ANKCoupledSwitchTol" title="ANKCoupledSwitchTol"><code class="xref py py-data docutils literal notranslate"><span class="pre">ANKCoupledSwitchTol</span></code></a> option.
+Similar to the second order switch, the default for coupled switch tolerance is set to <code class="docutils literal notranslate"><span class="pre">1e-16</span></code>.
+To enable the coupled solver, users can pick a relative convergence value, e.g. setting <code class="docutils literal notranslate"><span class="pre">'ankcoupledswitchtol':</span> <span class="pre">1e-4</span></code> will cause the solver to switch to the coupled formulation after 4 orders of magnitude of relative convergence is reached.
+In this mode, the turbulence model and the flow variables are updated together with the ANK algorithm described above, and no sub-iterations for the turbulence model is performed.</p>
+<p>There are two important aspects of converging the SA turbulence model.
+First of all, with almost every case, the turbulence model residual norm will drop a few orders of magnitude within the initial 1-2 orders of magnitude relative convergence.
+After this, the turbulence model residual will start increasing, until about 4 orders of magnitude relative convergence.
+After this <em>hill</em>, the turbulence model residuals usually goes down monotonically.
+Users should be aware that if coupled switch happens before the turbulence model goes over the hill, the solver might stall, or yield very bad performance.
+It is usually better to use a decoupled method before this hill, and a coupled method after.</p>
+<p>Second important aspect is related to the scaling of the turbulence model residuals.
+The flow variables in ADflow are normalized with respect to the free stream reference values.
+For example, density and velocity values of 1 represent the values that would be obtained in the free stream.
+This is done to prevent precision loss with numerical algorithms, and with this normalization, the residuals of density, momentum and energy are typically around similar orders of magnitude.
+However, performing the same normalization for the turbulence model is not straightforward, as the turbulence model variable can span a few orders of magnitude even after normalization.
+As a result, the turbulence model variable is not normalized in the same way, and the turbulence residual norm is usually 4-5 orders of magnitude lower than the flow variables’ residual norms.
+To prevent numerical difficulties with the coupled ANK (and the NK) solver, we scale the turbulence model residual norm by ‘’1e4``.
+This scaling has implications with the coupled solvers.
+The coupled solvers will only yield good performance when the printed turbulence model residual norm is about 3-5 orders of magnitude lower than the flow variable residual norms (e.g. density).
+When the difference is between 3-5 orders of mangitude, the scaling works as expected, and we can successfully solve the coupled linear systems.
+However, if the difference is much larger, or smaller than <code class="docutils literal notranslate"><span class="pre">1e4</span></code>, the scaling will be off, and the solver will encounter difficulties while solving the coupled linear systems.
+In cases where the scaling differs greatly, users can manually set the turbulence scaling constant by setting the <a class="reference internal" href="options.html#turbResScale" title="turbResScale"><code class="xref py py-data docutils literal notranslate"><span class="pre">turbResScale</span></code></a> option in their runscripts.
+However, we recommend not modifying this variable, and using the decoupled ANK mode further, as the solver will eventually achieve this scaling where the default parameters work as expected.</p>
+</section>
+<section id="interpreting-the-output">
+<span id="interpreting-output"></span><h3>Interpreting the Output<a class="headerlink" href="#interpreting-the-output" title="Link to this heading"></a></h3>
+<p>ADflow prints a number of useful metrics for every nonlinear iteration within a simulation.
+Understanding what these mean can be critical, especially with the ANK and NK solvers.
+Here, we describe each relevant output with the ANK solver.</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">Iter</span> <span class="pre">Tot</span></code>: The cumulative number of linear iterations, and residual evaluations. With the ANK solver, this number is calculated with the total number of GMRES iterations with the linear system for the flow variables in the decoupled mode (or the coupled linear system in the coupled mode), plus the residual evaluations required for the line search algorithm during each nonlinear iteration.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Iter</span> <span class="pre">Type</span></code>: Solver type used. With the ANK solver, last three characters will always read <code class="docutils literal notranslate"><span class="pre">ANK</span></code>. The leading characters determine what exactly the solver is doing. A <code class="docutils literal notranslate"><span class="pre">*</span></code> indicates that the solver updated the preconditioner during that nonlinear iteration. The additional characters <code class="docutils literal notranslate"><span class="pre">C</span></code> and <code class="docutils literal notranslate"><span class="pre">S</span></code> stand for coupled and second order modes respectively.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">CFL</span></code>: CFL number used for this nonlinear iteration. This parameter is only updated with the iterations where we update the preconditioner.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Step</span></code>: The relaxation factor used. A step of <code class="docutils literal notranslate"><span class="pre">1.0</span></code> means the full update is taken, and any number less than this means that the update was relaxed using that factor.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Lin</span> <span class="pre">Res</span></code>: The relative convergence achieved with the linear solver. The default linear convergence desired is <code class="docutils literal notranslate"><span class="pre">0.05</span></code>. However, we limit the number of GMRES iterations for the sake of computational cost, and if the solver runs out of iterations, this number will go above the default value. This means that the linear solution failed, however as long as we solve the linear system to some degree, we can still use the update.</p></li>
+</ul>
+<p>Furthermore, users can print some useful information if they are using the <code class="docutils literal notranslate"><span class="pre">turbKSP</span></code> solver with the decoupled ANK solver.
+To enable this output, users can use the option <code class="docutils literal notranslate"><span class="pre">'ANKTurbKSPDebug':</span> <span class="pre">True</span></code>.
+When enabled, the solver will print information related to the turbulence solver between nonlinear iteration outputs.
+The turbulence information is printed first, then ADflow prints the default output.
+So the turbulence output, and the following default output belong to the same nonlinear iteration.
+The turbulence output will print <code class="docutils literal notranslate"><span class="pre">LIN</span> <span class="pre">RES,</span> <span class="pre">ITER,</span> <span class="pre">INITRES,</span> <span class="pre">REASON,</span> <span class="pre">STEP</span></code>, followed by 5 numbers.
+The numbers correspond to these variables at each <code class="docutils literal notranslate"><span class="pre">turbKSP</span></code> iteration.</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">LIN</span> <span class="pre">RES</span></code>: Relative convergence of the linear solver. Note this is only the convergence of the linear system for the turbulence.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ITER</span></code>: Number of iterations the linear solver took to reach the prescribed tolerance.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">INITRES</span></code>: Initial norm of the linear residual. This is only useful for developers.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">REASON</span></code>: The reason for terminating the linear solver. <code class="docutils literal notranslate"><span class="pre">2</span></code> means the desired relative convergence is reached, <code class="docutils literal notranslate"><span class="pre">-3</span></code> means the solver ran out of iterations. See <a class="reference external" href="http://www.mcs.anl.gov/petsc/petsc-current/docs/manualpages/KSP/KSPConvergedReason.html">KSPConvergedReason</a> for more details.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">STEP</span></code>: Relaxation factor used for the update. Similar to the value printed with the default output. Note that this is only the relaxation for the turbulence update, and has nothing to do with the flow update.</p></li>
+</ul>
+</section>
+<section id="expected-performance">
+<h3>Expected Performance<a class="headerlink" href="#expected-performance" title="Link to this heading"></a></h3>
+<p>Here, we give a few rules of thumb that users can use to determine if the ANK solver is performing at sub-optimal levels.
+The metrics we are concerned are nonlinear convergence, number of nonlinear iterations, and cumulative number of linear iterations, along with the step size and linear residual during each nonlinear iteration.</p>
+<p>The ANK solver should be able to reduce the total residual norm by 4-5 orders of magnitude in about 100 iterations for simple cases, such as a wing-only, or even a wing-body geometry.
+More complex geometries such as a wing-body-tail, or even geometries with nacelles, the ANK solver might take quite a few more nonlinear iterations, reaching 200 levels.
+If the ANK solver is taking more than a few hundred nonlinear iterations to achieve 4-5 orders of magnitude relative convergence, users should try to diagnose the reason and consult to the next section for troubleshooting.</p>
+<p>Similarly, the cumulative number of linear iterations at 4-5 orders of magnitude relative convergence should be around a few thousand.
+If the solver is maxing out of linear iterations at each nonlinear iteration, this will possibly cause an additional computational load.
+Simple cases can achieve 4-5 orders of magnitude convergence with 2-3 thousand linear iterations, while more complex cases can go up to 5 thousands.</p>
+<p>The last two metrics we are concerned with are the step size, and the linear residual.
+If the ANK solver is repeatedly taking very small steps (&lt;0.1), the nonlinear convergence will suffer greatly.
+It is okay for the solver to start with small step sizes, or even go through transients where it takes a few nonlinear iterations with limited steps.
+However, the solver taking tens of nonlinear iterations with small step sizes usually indicates a problem with the solver.</p>
+<p>The target linear residual at each nonlinear iteration is 0.05, however the solver might not achieve this level of linear convergence due to many reasons.
+Similar to the step size, it is okay if the solver is not matching this tolerance, or even getting stuck at 0.1 relative tolerance for the most of the nonlinear iterations.
+However, if the linear residual during iterations are repeatedly above 0.5 levels, then this indicates that either the linear system is too stiff, the preconditioner and the linear solver is not strong enough, or both.
+Successive iterations with high linear residuals usually indicate a problem with the solver algorithm that the users can usually fix.</p>
+</section>
+<section id="troubleshooting">
+<h3>Troubleshooting<a class="headerlink" href="#troubleshooting" title="Link to this heading"></a></h3>
+<p>The ANK solver is tuned for a typical aeronautical application with transonic conditions.
+However, for many cases the solver performance can be improved.
+Besides performance improvements, the solver might fail for a range of critical cases, and some troubleshooting might be required.
+In this section, we talk about the common failure modes and how to fix them.
+Before reading here, users should be familiar with the content presented in <a class="reference internal" href="#interpreting-output"><span class="std std-ref">Interpreting the Output</span></a>, as this will be the main source of information for our decisions.</p>
+<p>It is practically impossible for us to write fixes for every failure mode, therefore, we will keep this section updated as we encounter new issues and respective fixes.
+Below, we list a number of failure modes that we have encountered so far.</p>
+<section id="very-small-step-sizes">
+<h4>Very Small Step Sizes<a class="headerlink" href="#very-small-step-sizes" title="Link to this heading"></a></h4>
+<p>This case usually happens when the coupled ANK solver is used.
+If this is the case, simply reduce the coupled switch tolerance so that the solver can converge tighter before it switches to the coupled algorithm.</p>
+<p>If the step size is small even with the default ANK solver (de-coupled mode for turbulence), and the CFL number has reached the upper limit, then a quick fix can be reducing the <a class="reference internal" href="options.html#ANKCFLLimit" title="ANKCFLLimit"><code class="xref py py-data docutils literal notranslate"><span class="pre">ANKCFLLimit</span></code></a> option from its default value of <code class="docutils literal notranslate"><span class="pre">1e5</span></code>.
+Lower CFL limits will yield a slower convergence, however the solver is usually more stable.
+Try not to set the CFL limit below a few hundreds, otherwise convergence may be very slow.</p>
+<p>If this solution still does not help, the users can try switching to the second order implicit formulation right before the solver starts taking small steps by modifying <a class="reference internal" href="options.html#ANKSecondOrdSwitchTol" title="ANKSecondOrdSwitchTol"><code class="xref py py-data docutils literal notranslate"><span class="pre">ANKSecondOrdSwitchTol</span></code></a>.
+This mode will use an exact implicit formulation, and therefore the updates will be more accurate.</p>
+<p>If the problem occurs before the maximum CFL number is reached, and switching to the second order implicit formulation does not help, users can try relaxing the algorithms that determine the step size.
+To do this, the users can either increase the <a class="reference internal" href="options.html#ANKUnsteadyLSTol" title="ANKUnsteadyLSTol"><code class="xref py py-data docutils literal notranslate"><span class="pre">ANKUnsteadyLSTol</span></code></a> from its default value of <code class="docutils literal notranslate"><span class="pre">1.0</span></code>, e.g. <code class="docutils literal notranslate"><span class="pre">1.5</span></code>, or set a larger <a class="reference internal" href="options.html#ANKPhysicalLSTol" title="ANKPhysicalLSTol"><code class="xref py py-data docutils literal notranslate"><span class="pre">ANKPhysicalLSTol</span></code></a> from its default value <code class="docutils literal notranslate"><span class="pre">0.2</span></code> to a value between 0 and 1.
+The first modification will allow the unsteady residual norm to increase during the line search algorithm.
+This could potentially cause the solver the diverge, however it might also help it go over the <em>hills</em> easier.
+The second modification is related to the fraction of the change that is allowed for density and energy to change within a nonlinear update.
+Setting a higher value will enable more aggressive updates, however this might reduce robustness.
+Users should not set this value greater than 1, as this would enable updates to obtain negative density or energy values in some cells.</p>
+<p>If the problem continues, congratulations, you have found a problem that we have not solved yet.
+Reporting this case to the developers will be greatly appreciated, so that we can develop a fix for it.</p>
+</section>
+<section id="high-linear-residuals">
+<h4>High Linear Residuals<a class="headerlink" href="#high-linear-residuals" title="Link to this heading"></a></h4>
+<p>The solver might not reach the target linear convergence of 0.05, and as stated above, this is usually okay.
+Problems tend to occur when this value goes above 0.5, and above 0.9 relative convergence levels, the solver will practically stall.
+However, we have added an automatic way to avoid this problem.
+If the linear residual goes above the <a class="reference internal" href="options.html#ANKLinResMax" title="ANKLinResMax"><code class="xref py py-data docutils literal notranslate"><span class="pre">ANKLinResMax</span></code></a> value, the solver will reduce the CFL until the linear solver convergence goes below this value.</p>
+</section>
+<section id="large-number-of-nonlinear-iterations">
+<h4>Large Number of Nonlinear Iterations<a class="headerlink" href="#large-number-of-nonlinear-iterations" title="Link to this heading"></a></h4>
+<p>With some cases, the solver converges the linear systems to the target value of 0.05, and takes full steps at each nonlinear iteration.
+However, despite these <em>healthy</em> signs, the nonlinear convergence either is very slow or has completely stalled.
+To solve this problem, users can try activating either second order, coupled, or both modes of the solver, to modify the implicit formulation.
+The point where nonlinear convergence starts to stall is a good initial guess.
+Simply record the relative convergence where the solver stalls and use a bit higher value to use for the second order or coupled switches.</p>
+</section>
+<section id="turbulence-residuals-not-converging">
+<h4>Turbulence Residuals not Converging<a class="headerlink" href="#turbulence-residuals-not-converging" title="Link to this heading"></a></h4>
+<p>In some cases, the flow variables may be converging well, while the turbulence residual norm stalls at a high value.
+As previously mentioned, we typically want the turbulence residual norm to be around 4 orders of magnitude lower than the residual norms of the mean flow variables.
+Because there are multiple solver algorithms available to solve the turbulence model, this problem can be caused by different reasons, and the typical solution would be switching between turbulence solver methods, or increasing the number of sub iterations for the turbulence model if not running in coupled mode.</p>
+<p>If the <code class="docutils literal notranslate"><span class="pre">turbKSP</span></code> solver is being used, the users can set <code class="docutils literal notranslate"><span class="pre">'ANKTurbKSPDebug'</span></code> to <code class="docutils literal notranslate"><span class="pre">True</span></code>, and monitor the information printed for each nonlinear turbulence iteration.
+All the fixes mentioned in this section will apply to the standalone <code class="docutils literal notranslate"><span class="pre">turbKSP</span></code> solver as it uses the same default algorithm with the ANK solver.</p>
+</section>
+<section id="transition-models-at-low-mach-number">
+<h4>Transition Models at Low Mach Number<a class="headerlink" href="#transition-models-at-low-mach-number" title="Link to this heading"></a></h4>
+<p>This applies to the <code class="docutils literal notranslate"><span class="pre">SA-noft2-Gamma-Retheta</span></code> model at low Mach number, low free-stream turbulence intensity, or with a laminar separation bubble.
+Three failure modes were identified, and each has its own option.
+The complete guide, with the tested values, log excerpts and worked examples, is <code class="docutils literal notranslate"><span class="pre">docs/solver_tuning.md</span></code>.</p>
+<p>The first failure mode is a stall just above a switch threshold.
+The total residual norm is dominated by the mean flow, so the transition equations can cycle while the total residual sits flat slightly above <a class="reference internal" href="options.html#ANKCoupledSwitchTol" title="ANKCoupledSwitchTol"><code class="xref py py-data docutils literal notranslate"><span class="pre">ANKCoupledSwitchTol</span></code></a> or <a class="reference internal" href="options.html#ANKSecondOrdSwitchTol" title="ANKSecondOrdSwitchTol"><code class="xref py py-data docutils literal notranslate"><span class="pre">ANKSecondOrdSwitchTol</span></code></a>, and the stronger formulation never starts.
+The log shows the segregated or first-order coupled solver at the CFL limit with full steps and no progress.
+Set <a class="reference internal" href="options.html#ANKStallSwitchIters" title="ANKStallSwitchIters"><code class="xref py py-data docutils literal notranslate"><span class="pre">ANKStallSwitchIters</span></code></a> to <code class="docutils literal notranslate"><span class="pre">40</span></code>: the solver then advances to the coupled, and then to the second-order formulation, when the residual has not halved in 40 iterations.
+Moving the two thresholds by hand to a higher value did not work on these cases, and a wait of 10 iterations left the solver on a wrong state.</p>
+<p>The second failure mode is a floor at 7-8 orders of magnitude with a laminar separation bubble.
+The log shows the second-order coupled solver at the CFL limit, full steps, a linear residual at its target, and a density residual that wanders around a fixed level.
+The cause is the characteristic time step (<a class="reference internal" href="options.html#ANKCharTimeStepType" title="ANKCharTimeStepType"><code class="xref py py-data docutils literal notranslate"><span class="pre">ANKCharTimeStepType</span></code></a>), which does not vanish in cells with near-zero velocity.
+Set <a class="reference internal" href="options.html#ANKStallSwitchCharOff" title="ANKStallSwitchCharOff"><code class="xref py py-data docutils literal notranslate"><span class="pre">ANKStallSwitchCharOff</span></code></a> to <code class="docutils literal notranslate"><span class="pre">True</span></code>, so that a stall in this phase switches the characteristic time step off.
+A run that already sits on the floor can be restarted with <a class="reference internal" href="options.html#ANKCharTimeStepType" title="ANKCharTimeStepType"><code class="xref py py-data docutils literal notranslate"><span class="pre">ANKCharTimeStepType</span></code></a> set to <code class="docutils literal notranslate"><span class="pre">None</span></code>.
+After the switch, a three-dimensional case can stay on a plateau at 4-6 orders for more than a hundred iterations before it converges; this is not a stall.
+Starting without the characteristic time step is not an alternative, because the start-up transient then fails in half of the bubble cases.</p>
+<p>The third failure mode is a solve that reports convergence while the transition equations are only 4-5 orders below their own peaks.
+Set <a class="reference internal" href="options.html#turbL2Convergence" title="turbL2Convergence"><code class="xref py py-data docutils literal notranslate"><span class="pre">turbL2Convergence</span></code></a> to ask each turbulence and transition equation for its own reduction; <code class="docutils literal notranslate"><span class="pre">1e-7</span></code> to <code class="docutils literal notranslate"><span class="pre">1e-8</span></code> are reached in two dimensions at a cost of 9-16 % more linear iterations.
+In three dimensions <code class="docutils literal notranslate"><span class="pre">1e-8</span></code> was never met, so use zero or about <code class="docutils literal notranslate"><span class="pre">1e-4</span></code> there, and zero for restarts.</p>
+<p>Two existing options complete the set-up: <a class="reference internal" href="options.html#ANKTransitionGlobalLambda" title="ANKTransitionGlobalLambda"><code class="xref py py-data docutils literal notranslate"><span class="pre">ANKTransitionGlobalLambda</span></code></a> set to <code class="docutils literal notranslate"><span class="pre">False</span></code>, which turns the drag oscillations of bubble cases into fixed values, and <a class="reference internal" href="options.html#ANKLinResMax" title="ANKLinResMax"><code class="xref py py-data docutils literal notranslate"><span class="pre">ANKLinResMax</span></code></a> set to <code class="docutils literal notranslate"><span class="pre">0.9</span></code>, which stops the CFL from collapsing when a linear solve is inexact deep in the convergence.
+<a class="reference internal" href="options.html#ANKCharMachFloor" title="ANKCharMachFloor"><code class="xref py py-data docutils literal notranslate"><span class="pre">ANKCharMachFloor</span></code></a> and <a class="reference internal" href="options.html#ANKCharPresCutoff" title="ANKCharPresCutoff"><code class="xref py py-data docutils literal notranslate"><span class="pre">ANKCharPresCutoff</span></code></a> modify the characteristic time step itself; they converged fewer cases than the stall switch and are kept for restarts.</p>
+</section>
+<section id="special-cases">
+<h4>Special Cases<a class="headerlink" href="#special-cases" title="Link to this heading"></a></h4>
+<p>Even though there are a number of failure modes of the solver, these problems usually occur in a coupled manner, where there is a fundamental problem with the case itself.
+Here, we will share our experience with cases that are different than the default transonic application we tuned our code for.</p>
+<p>Complex configurations such as a full aircraft geometry with a full tail, nacelle, and pylon are usually difficult to converge.
+This is due to the fact that to achieve a grid for such a geometry, overset meshes must be heavily utilized.
+This introduces inter-block couplings in the global Jacobian matrices, as the overset connectivities between blocks must be represented.
+Furthermore, the overset grids may introduce large-small cell volume couplings, and this will further worsen the conditioning of the linear systems.
+Another problem with complex configurations such as the strut braced wing, or configurations with nacelles usually contain separation in the early stages of the optimization.
+In all these cases, the solver will take more nonlinear iterations to converge, and each linear solution is expected to be more expensive.</p>
+<p>Cases that utilize actuator regions to simulate the momentum gains due to a powered fan can have difficulties converging in the initial stages of convergence.
+To avoid these issues, users should use the feature in ADflow that gradually ramps up the momentum source terms as the solver converges, as the problem is usually caused by introducing a lot of momentum in a uniform flow field, which is far from a converged solution.</p>
+<p>Cases with massive separation should employ a higher turbulence sub-iteration number, and always start with either the <code class="docutils literal notranslate"><span class="pre">turbDADI</span></code> or the <code class="docutils literal notranslate"><span class="pre">turbKSP</span></code> solvers.
+We have converged three dimensional wing-body configurations at 90 degrees angle of attack, therefore users should be aware that the solver will be able to overcome the difficulties introduced by massive separation, if tuned properly.</p>
+<p>Supersonic cases introduce new challenges due to the increased strength of the shock waves present in the solution.
+One critical observation that we have made in the past is that, increasing <a class="reference internal" href="options.html#ANKPhysicalLSTol" title="ANKPhysicalLSTol"><code class="xref py py-data docutils literal notranslate"><span class="pre">ANKPhysicalLSTol</span></code></a> value from its default value of 0.2 to 0.4-0.6 greatly helps with supersonic cases where the solver is taking very small steps.
+This is due to the moving shocks within the solution domain, and larger changes in the physical state allows the shock wave positions to settle with fewer nonlinear iterations.</p>
+<p>Cases with very low Mach numbers should ideally be simulated with an incompressible CFD code.
+However, we have some experience with simulating wind turbines, or automobile geometries with very low Mach numbers.
+The typical problem with these cases is that the solver takes a lot of nonlinear iterations due to the very sub-optimal nonlinear convergence rate.
+To solve this problem, users should experiment with the second order switch, as this will greatly influence the convergence rate.
+Furthermore, the users can try prescribing a lower linear solver tolerance, again for the same goal.</p>
+</section>
+</section>
+</section>
+<section id="newton-krylov">
+<h2>Newton–Krylov<a class="headerlink" href="#newton-krylov" title="Link to this heading"></a></h2>
+<p>The Newton–Krylov (NK) solver is the solver we recommend for using the final stages of convergence.
+It yields the best nonlinear convergence if the initial guess is close to the <em>basin of attraction</em>.
+With well behaving cases, it is typical to see the NK solver drop the residual norm by 2–3 orders of magnitude in one nonlinear iteration.
+However, if the NK solver is used when the state is away from the solution, the solver will either stall or yield bad performance.
+To use the NK solver, users can include <code class="docutils literal notranslate"><span class="pre">'useNKSolver`':</span> <span class="pre">True</span></code> in their runscrips.
+We also recommend prescribing the relative convergence when ADflow will switch to the NK solver by setting <a class="reference internal" href="options.html#NKSwitchTol" title="NKSwitchTol"><code class="xref py py-data docutils literal notranslate"><span class="pre">NKSwitchTol</span></code></a> option.
+This is a case dependent parameter, for RANS simulations, a relative convergence of <code class="docutils literal notranslate"><span class="pre">1e-4</span></code> would be a good case scenario.
+For very difficult cases, this switch can be reduced down to <code class="docutils literal notranslate"><span class="pre">1e-8</span></code> levels to achieve reasonable performance with the NK solver.
+Typically, a setting around <code class="docutils literal notranslate"><span class="pre">1e-5</span></code> and <code class="docutils literal notranslate"><span class="pre">1e-6</span></code> will yield good results.
+The NK solver does not have as many tunable parameters as the ANK solver, however performance can still be improved.
+Most of these parameters are related to the linear solver used with the NK solver, and we will describe these options under <a class="reference internal" href="#linear-solver-performance"><span class="std std-ref">Linear Solver Performance</span></a>.
+However, we first give a quick description of the solver algorithm, along with the important aspects that enable high nonlinear convergence rates.</p>
+<section id="id2">
+<h3>Solver Algorithm<a class="headerlink" href="#id2" title="Link to this heading"></a></h3>
+<p>The NK solver solves the nonlinear system of governing equations by simply using the Newton’s method.
+This involves solving a large linear system at each iteration to calculate the update to the state vector.
+To solve this linear system, we use the GMRES algorithm, which is a Krylov subspace based solver; hence the name Newton–<em>Krylov</em>.
+All state variables are handled in a coupled way, and we use the default scaling described in the <a class="reference internal" href="#turbulence-coupling"><span class="std std-ref">Turbulence Coupling</span></a> section.
+The method is equivalent to using Euler’s method with an infinite time step, and as a result, we do not have a time step in our linear sytems; the implicit component is only composed of the Jacobian.
+We still use a matrix-based preconditioner based on an approximate Jacobian, however the main driver for the linear solver is the exact matrix-free residual operations.
+As a result, we always solve for the exact Jacobian.
+After solving for the update, we use a cubic line search by default to guaranee a reduction in the total residual norm.
+A number of line search algorithms are available and can be specified with the option <a class="reference internal" href="options.html#NKLS" title="NKLS"><code class="xref py py-data docutils literal notranslate"><span class="pre">NKLS</span></code></a>.
+We recommend the default <code class="docutils literal notranslate"><span class="pre">'cubic'</span></code> line search, however setting this option to <code class="docutils literal notranslate"><span class="pre">'non-monotone'</span></code> can help by relaxing the criteria to achieve a decrease in the residual norm, and users can even select <code class="docutils literal notranslate"><span class="pre">'none'</span></code> to default the solver to take the full step at each iteration.</p>
+</section>
+<section id="selecting-the-linear-solver-tolerance">
+<h3>Selecting the Linear Solver Tolerance<a class="headerlink" href="#selecting-the-linear-solver-tolerance" title="Link to this heading"></a></h3>
+<p>One of the most important aspects of the NK implementation in ADflow is how the linear solver tolerance is selected.
+To do this, we use a method called Eisenstat–Walker (EW) algorithm (<a class="reference external" href="http://epubs.siam.org/doi/10.1137/0917003">Eisenstat and Walker, 1996</a>).
+In simple words, the main idea is to avoid <em>over-solving</em> the linear system at each nonlinear iteration.
+The Newton update is calculated using a linearization about the current state.
+Therefore, if the state is away from the solution, the nonlinear convergence obtained with the update will be limited.
+However, as the state approaches the solution, the Newton update can yield a few orders of magnitude of relative convergence in one iteration.
+Besides these, the linear solutions are very expensive, and tighter linear convergence tolerances require large computational efforts due to the size of the problems.
+Therefore, we face a trade-off: over-solving the linear system will yield better convergence, however the linear solution will be expensive.
+Under-solving the linear system on the other hand will require lower computational effort, however the update vector will not be as accurate, and nonlinear convergence will suffer.</p>
+<p>Keeping these outcomes in mind, Eisenstat and Walker developed an algorithm that monitors the linear and nonlinear convergence rates between iterations, and picks the optimal linear solution tolerance for the next nonlinear iteration.
+When linear solver performance is not a limiting factor, the algorithm picks large linear solver tolerances that yield fast but inaccurate updates when the state is far from the solution, i.e. nonlinear convergence is not satisfactory.
+However, as the nonlinear convergence rates improve, the algorithm picks a lower linear solver tolerance, in turn yielding a more expensive iteration, but a more accurate one at the same time.</p>
+<p>The practical outcomes for users is as follows:
+The solver will start with the default <a class="reference internal" href="options.html#NKLinearSolveTol" title="NKLinearSolveTol"><code class="xref py py-data docutils literal notranslate"><span class="pre">NKLinearSolveTol</span></code></a> of <code class="docutils literal notranslate"><span class="pre">0.3</span></code>.
+This is an option in ADflow, however if users want to prescribe a constant linear solution tolerance for each iteration, besides setting this option, they need to disable the EW algorithm by setting <code class="docutils literal notranslate"><span class="pre">'NKUseEW':</span> <span class="pre">False</span></code>.
+If the default <code class="docutils literal notranslate"><span class="pre">'NKUseEW':</span> <span class="pre">True</span></code> is preserved, the solver will only solve the linear system in the first NK iteration to 0.3 relative convergence.
+After this step, the solver will monitor nonlinear convergence, and determine the linear solver tolerance for the next nonlinear iteration.
+Users can monitor the linear convergence by reading the number under <code class="docutils literal notranslate"><span class="pre">Lin</span> <span class="pre">Res</span></code> that is printed with the default ADflow output.
+The solver picking a lower linear solver tolerance means that the nonlinear convergence was satisfactory, and the performance can be improved with a tighter linear convergence.
+This is the desired behavior, and the NK solver will gradually lower the linear solver tolerance.
+As the linear solver tolerance gets lower values, each iteration will take more time, but nonlinear convergence between nonlinear iterations will improve.
+When this happens, it is typical to see 2–3 orders of magnitude relative nonlinear convergence at each nonlinear iteration.</p>
+<p>On the other hand, if the nonlinear convergence is not satisfactory, the solver will pick a larger linear solver tolerance, to avoid over-solving the linear system.
+In this case, the solver will pick a linear convergence higher than the previous iteration, for example, the second iteration after the first 0.3 linear convergence will have a higher linear convergence tolerance.
+This means that the state is not close to the solution, and the solver prefers to take more low-cost iterations, rather than taking fewer but more expensive ones.
+This behavior is usually okay, as the solver will eventually start picking lower linear solver tolerances.
+If the solver does not pick a lower linear solution tolerance after a handful of iterations, it is usually better to lower the <a class="reference internal" href="options.html#NKSwitchTol" title="NKSwitchTol"><code class="xref py py-data docutils literal notranslate"><span class="pre">NKSwitchTol</span></code></a> and try again.
+The ANK solver will handle these <em>transients</em> better, and switching to the NK solver later on will help avoiding these issues.</p>
+<p>There is a hard coded upper limit for the linear solver tolerance, which is set to <code class="docutils literal notranslate"><span class="pre">0.8</span></code>.
+This means that if the solver is consistently solving the linear system to 0.8 relative convergence, the state is far away from the solution, and the users should try again with a lower <a class="reference internal" href="options.html#NKSwitchTol" title="NKSwitchTol"><code class="xref py py-data docutils literal notranslate"><span class="pre">NKSwitchTol</span></code></a>.</p>
+</section>
+<section id="linear-solver-performance">
+<span id="id3"></span><h3>Linear Solver Performance<a class="headerlink" href="#linear-solver-performance" title="Link to this heading"></a></h3>
+<p>All the scenarios described in the previous subsection assumes that the linear solver performance is not a limiting factor, i.e. the prescribed linear solution tolerance is reached on every nonlinear iteration.
+However, this is usually not the outcome with difficult cases.
+Especially with large overset meshes, the default linear solver might fail to meet the prescribed linear solver tolerances.
+This can happen due to a weak or outdated preconditioner, accompanied with the solver running out of GMRES iterations.
+To prevent these, users can tweak a number of ADflow options to obtain a stronger linear solver for the NK solver.</p>
+<p>As stated in the previous subsection, there is a hard coded upper limit on linear solver tolerance, which is 0.8.
+If the <code class="docutils literal notranslate"><span class="pre">Lin</span> <span class="pre">Res</span></code> outputs go above this value, it means that the linear solver is failing to meet the tolerances.
+On the other hand, the linear solver can fail as the EW algorithm picks lower linear tolerances.
+This case is usually okay, however users can monitor the health of the linear solver by observing the change under <code class="docutils literal notranslate"><span class="pre">Iter</span> <span class="pre">Tot</span></code> output.
+This output prints the cumulative number of linear iterations.
+If the change in <code class="docutils literal notranslate"><span class="pre">Iter</span> <span class="pre">Tot</span></code> between nonlinear iterations are larger than the specified linear iteration limit for the NK solver, i.e. <a class="reference internal" href="options.html#NKSubspaceSize" title="NKSubspaceSize"><code class="xref py py-data docutils literal notranslate"><span class="pre">NKSubspaceSize</span></code></a>, the solver linear solver is failing to reach the prescribed tolerance.</p>
+<p>To obtain a stronger linear solver, there are a number of options.
+Each option either increases memory requirements, CPU usage (more operations), or both.
+Most likely, the adjoint solver will be the bottleneck in terms of memory usage, and users can read the <a class="reference internal" href="performance.html#adflow-performance"><span class="std std-ref">Performance</span></a> section to get some estimates.
+As a result, users will have bit of room to improve the linear solver used with the NK solver, as the default memory usage will be less than the adjoint solver.</p>
+<p>One way to improve the preconditioner is setting a higher value for <a class="reference internal" href="options.html#NKPCILUFill" title="NKPCILUFill"><code class="xref py py-data docutils literal notranslate"><span class="pre">NKPCILUFill</span></code></a>.
+This option will increase the fill level of the ILU preconditioner, at the cost of more memory, and more computations per iteration.
+The option <a class="reference internal" href="options.html#NKASMOverlap" title="NKASMOverlap"><code class="xref py py-data docutils literal notranslate"><span class="pre">NKASMOverlap</span></code></a> can be increased to increase the overlap between parallel subdomains, at the cost of more communication and memory costs.
+This option can be useful if very large number of processors are used, and the linear solver is failing due to the aggressive domain decomposition.
+The users can increase <a class="reference internal" href="options.html#NKOuterPreconIts" title="NKOuterPreconIts"><code class="xref py py-data docutils literal notranslate"><span class="pre">NKOuterPreconIts</span></code></a> and <a class="reference internal" href="options.html#NKInnerPreconIts" title="NKInnerPreconIts"><code class="xref py py-data docutils literal notranslate"><span class="pre">NKInnerPreconIts</span></code></a> values to perform more iterations with the global and local preconditioners within the NK solver.
+These options improve the preconditioner strength at no memory cost, however, each iteration will require more computations.
+All the options mentioned so far should be handled with care, as small changes in the parameter tuning will cause large changes in the resulting linear solver.
+Users should avoid going past a value of 3-4 for all the parameters mentioned in this paragraph so far.
+Finally, the users can increase the subpsace size used for the GMRES solver by modifying <a class="reference internal" href="options.html#NKSubspaceSize" title="NKSubspaceSize"><code class="xref py py-data docutils literal notranslate"><span class="pre">NKSubspaceSize</span></code></a>.
+The default subspace size is set to 60, and increasing this value will require more memory, along with increasingly more computational effort since each iteration of the GMRES solver uses an orthogonalization with respect to the previous vectors.</p>
+<p>By default, the preconditioner used with the NK solver is lagged by 20 nonlinear iterations.
+This value can be set with modifying <a class="reference internal" href="options.html#NKJacobianLag" title="NKJacobianLag"><code class="xref py py-data docutils literal notranslate"><span class="pre">NKJacobianLag</span></code></a>.
+If the solver is performing well in the first nonlinear iteration, however if linear solver performance degrades after a few iterations, users may benefit from reducing this number.
+However, forming and factorizing these preconditioners are expensive,  therefore some lag is usually recommended.</p>
+<p>The basis matrix for the preconditioner is an approximate Jacobian that is fully formed by using finite-differences and an efficient coloring algorithm.
+However, the finite-difference calculations might be inaccurate, resulting in a preconditioner that is unable to improve the linear solver performance even with a very strong tuning.
+In these cases, users can try setting the <a class="reference internal" href="options.html#NKADPC" title="NKADPC"><code class="xref py py-data docutils literal notranslate"><span class="pre">NKADPC</span></code></a> option to <code class="docutils literal notranslate"><span class="pre">True</span></code>, which will default the solver to using forward mode algorithmic differentiation to calculate the basis matrix for the preconditioner.
+This will result in the code obtaining analytical partial derivatives in the approximate Jacobian matrix, however cost of forming each preconditioner will increase considerably.</p>
+</section>
+<section id="id4">
+<h3>Troubleshooting<a class="headerlink" href="#id4" title="Link to this heading"></a></h3>
+<p>There are three main modes of failure of the NK solver.
+Here, we will address how each failure mode can be avoided.
+However, in most cases, the users can simply reduce the NK switch tolerance, and converge further with the ANK solver.
+The problems may persist even with the ANK solver, however because it has more tunable parameters, it is more likely to fix the problems using ANK rather than NK.
+Furthermore, these failure modes will occur in coupled manners, and this makes troubleshooting more difficult with the NK solver.</p>
+<section id="failed-linear-solutions">
+<h4>Failed Linear Solutions<a class="headerlink" href="#failed-linear-solutions" title="Link to this heading"></a></h4>
+<p>The linear solver may fail to achieve the prescribed tolerance with the NK solver.
+Because the target linear convergence tolerance is varied using the EW algorithm, diagnosing failed linear solutions is usually not straightforward.
+To determine if the linear solver failed in a nonlinear iteration, the users can check the number of linear iterations within that nonlinear iteration.
+This can be calculated by looking at the difference in the total iteration number between the current and previous iterations.
+If this value has reached the upper limit set by <a class="reference internal" href="options.html#NKSubspaceSize" title="NKSubspaceSize"><code class="xref py py-data docutils literal notranslate"><span class="pre">NKSubspaceSize</span></code></a>, then the linear solver possibly failed to reach the prescribed tolerance.
+The default subspace size is 60, and we use the GMRES algorithm in the NK solver without restarts.
+The users should note that due to the line search algorithm after the linear solution, the reported total iteration change might be greater than 60.
+This is due to ADflow counting each line search iteration as a linear iteration, because the costs are similar (i.e. approximately one residual evaluation).</p>
+</section>
+<section id="id5">
+<h4>Very Small Step Sizes<a class="headerlink" href="#id5" title="Link to this heading"></a></h4>
+<p>This is a very common failure mode with the NK solver, where the solver practically cannot take any meaningful step.
+This prevents any progress, as the changes to the state vector become very small with small step sizes.
+The ideal way to avoid this problem is to reduce the NK switch tolerance and try again.
+This problem occurs if the NK solver is initiated before the transients has settled in the domain, or the flow and turbulence residual norms are not scaled properly.
+The ANK solver can handle both of these cases better, and therefore it is the recommended solution.
+However, users can relax line search criteria by setting the <a class="reference internal" href="options.html#NKLS" title="NKLS"><code class="xref py py-data docutils literal notranslate"><span class="pre">NKLS</span></code></a> option to <code class="docutils literal notranslate"><span class="pre">'non-monotone'</span></code>, or can even completely disable the line search by picking <code class="docutils literal notranslate"><span class="pre">'none'</span></code>.
+This is not advised as it will usually cause the solver to either diverge, or get NaNs in the solution vector.
+Even if this method works, it will usually be slower than converging a few orders of magnitude more with the ANK solver and trying the NK solver again.</p>
+</section>
+<section id="ew-algorithm-stalling">
+<h4>EW Algorithm Stalling<a class="headerlink" href="#ew-algorithm-stalling" title="Link to this heading"></a></h4>
+<p>In some cases, the EW algorithm might consistently pick very large linear convergence tolerances, and this will prevent the NK solver to achieve its full potential.
+This will happen due to the nonlinear convergence between nonlinear iterations being unsatisfactory.
+This outcome itself can occur due to different reasons, therefore it is easier to go back to the ANK solver and try to switch to the NK solver at a later point.
+If users just want to prescribe a constant linear convergence for each nonlinear NK iteration, they can set <a class="reference internal" href="options.html#NKUseEW" title="NKUseEW"><code class="xref py py-data docutils literal notranslate"><span class="pre">NKUseEW</span></code></a> to <code class="docutils literal notranslate"><span class="pre">False</span></code>, and use the option <a class="reference internal" href="options.html#NKLinearSolveTol" title="NKLinearSolveTol"><code class="xref py py-data docutils literal notranslate"><span class="pre">NKLinearSolveTol</span></code></a> to prescribe the new linear convergence target.
+However, this approach may introduce unnecessary costs in the solver algorithm, as the lack of nonlinear convergence might be caused by small step sizes, but the solver will repeatedly try to solve linear systems to tight tolerances until the maximum iteration limit is reached.</p>
+</section>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="API.html" class="btn btn-neutral float-left" title="pyADflow API" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="performance.html" class="btn btn-neutral float-right" title="Performance" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2022, MDO Lab.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

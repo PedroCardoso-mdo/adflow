@@ -1,0 +1,980 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Solver evidence: why the option set is what it is &mdash; ADflow  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../_static/theme_overrides.css?v=f018f831" />
+      <link rel="stylesheet" type="text/css" href="../_static/transition_tables.css?v=3d67bfd3" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../_static/doctools.js?v=9a2dae69"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Options added by this fork" href="options.html" />
+    <link rel="prev" title="Validated solver recipes" href="recipes.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            ADflow
+              <img src="../_static/MDO_Lab_logo_RTD.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../introduction.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../install.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tutorial.html">Tutorial</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../options.html">Options</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../costFunctions.html">Cost Functions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../costFunctions.html#references">References</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../API.html">pyADflow API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../solvers.html">Solvers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../performance.html">Performance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../devguide.html">Developers Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../verification.html">Verification and Validation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../citation.html">Citation</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Transition models: getting started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="index.html">ADflow with laminar–turbulent transition models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="start_here.html">Start here</a></li>
+<li class="toctree-l1"><a class="reference internal" href="solver_and_options.html">Solver and options</a></li>
+<li class="toctree-l1"><a class="reference internal" href="troubleshooting.html">Troubleshooting: why is my run not converging?</a></li>
+<li class="toctree-l1"><a class="reference internal" href="low_mach.html">Results: low Mach number and laminar bubbles</a></li>
+<li class="toctree-l1"><a class="reference internal" href="validation_overview.html">Does the model give the right answer?</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Transition models: reference</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="models.html">Transition models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="recipes.html">Validated solver recipes</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Solver evidence: why the option set is what it is</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#what-was-tested">1. What was tested</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#solver-details-behind-the-options">2. Solver details behind the options</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#the-total-residual-is-a-mean-flow-norm">2.1 The total residual is a mean-flow norm</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#the-low-mach-time-step">2.2 The low-Mach time step</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#options-added-for-low-mach-number">3. Options added for low Mach number</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#ankstallswitchiters">3.1 <code class="docutils literal notranslate"><span class="pre">ANKStallSwitchIters</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#ankstallswitchcharoff">3.2 <code class="docutils literal notranslate"><span class="pre">ANKStallSwitchCharOff</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#turbl2convergence">3.3 <code class="docutils literal notranslate"><span class="pre">turbL2Convergence</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#ankcharmachfloor">3.4 <code class="docutils literal notranslate"><span class="pre">ANKCharMachFloor</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#ankcharprescutoff">3.5 <code class="docutils literal notranslate"><span class="pre">ANKCharPresCutoff</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#evidence-for-the-other-options-of-the-set">4. Evidence for the other options of the set</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#from-the-log-to-the-action">5. From the log to the action</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#worked-examples">6. Worked examples</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#a-natural-transition-no-bubble-naca-0012-mach-0-089-tu-0-03-re-2-9e6">A. Natural transition, no bubble: NACA 0012, Mach 0.089, Tu 0.03 %, Re 2.9e6</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#b-laminar-separation-bubble-naca-0012-mach-0-089-tu-0-03-re-5e5-6">B. Laminar separation bubble: NACA 0012, Mach 0.089, Tu 0.03 %, Re 5e5, α 6°</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#c-a-run-that-is-already-stuck">C. A run that is already stuck</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#d-3d-wing-and-wing-body-cases">D. 3D wing and wing-body cases</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#e-a-case-no-option-converges-a-wing-body-case-at-tu-2">E. A case no option converges: a wing-body case at Tu 2 %</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#tested-with-existing-options-and-not-recommended">7. Tested with existing options, and not recommended</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#limits-of-this-evidence">8. Limits of this evidence</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="options.html">Options added by this fork</a></li>
+<li class="toctree-l1"><a class="reference internal" href="validation.html">Validation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="verification.html">Verification</a></li>
+<li class="toctree-l1"><a class="reference internal" href="developer.html">Developer notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tried_and_rejected.html">Tried and rejected</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">ADflow</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Solver evidence: why the option set is what it is</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/transition/solver_tuning.md.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="solver-evidence-why-the-option-set-is-what-it-is">
+<h1>Solver evidence: why the option set is what it is<a class="headerlink" href="#solver-evidence-why-the-option-set-is-what-it-is" title="Link to this heading"></a></h1>
+<p><a class="reference internal" href="solver_and_options.html"><span class="std std-doc">solver_and_options.md</span></a> gives the recommended option set and what each option does.
+<a class="reference internal" href="troubleshooting.html"><span class="std std-doc">troubleshooting.md</span></a> maps log symptoms to fixes. This page holds the evidence behind
+both:</p>
+<ul class="simple">
+<li><p>the runs that justify each value;</p></li>
+<li><p>the values that were tried and failed;</p></li>
+<li><p>the log excerpts;</p></li>
+<li><p>worked examples.</p></li>
+</ul>
+<p>Every number names the cases it comes from. Options that were removed from the code are in
+<a class="reference internal" href="tried_and_rejected.html"><span class="std std-doc">tried_and_rejected.md</span></a>.</p>
+<p><strong>Where the numbers come from</strong></p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Set</p></th>
+<th class="head"><p>Cases</p></th>
+<th class="head"><p>Campaign</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>2D, attached</p></td>
+<td><p>NACA 0012, 193 224 cells, α 2.7°, Re 2.9e6, Mach 0.05 / 0.089 / 0.125 / 0.2, Tu 0.5 / 0.3 / 0.1 / 0.03 % (16 cases)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">29_solver_lowmach</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>2D, bubble</p></td>
+<td><p>same mesh, Mach 0.089, Tu 0.03 %, Re 1e6 / 5e5 / 2e5, α 2.7 / 4 / 6° (7 cases with a laminar separation bubble)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">29_solver_lowmach</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>3D</p></td>
+<td><p>wing and wing-body configurations at low Mach number (0.05–0.1), Tu 0.1–2 %, meshes of several million cells</p></td>
+<td><p>not public</p></td>
+</tr>
+</tbody>
+</table>
+<p>All of them use the GR model (<code class="docutils literal notranslate"><span class="pre">SA-noft2-Gamma-Retheta</span></code>) with matrix dissipation and crossflow off.
+“its” is the number of nonlinear ANK iterations; “lin” is the <code class="docutils literal notranslate"><span class="pre">Iter</span> <span class="pre">Tot</span></code> column of the log (linear
+iterations plus residual evaluations), which is the fair measure of cost. Wall times are not compared:
+the 2D runs shared a workstation, and the same run took 997 s and 630 s on two occasions.</p>
+<section id="what-was-tested">
+<h2>1. What was tested<a class="headerlink" href="#what-was-tested" title="Link to this heading"></a></h2>
+<p>The option set was tested on two ladders, and only on these:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Base recipe</p></th>
+<th class="head"><p>Ladder</p></th>
+<th class="head"><p>Tested on</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">gr_2d_scalar</span></code> ladder</p></td>
+<td><p>couple at 1e-5, second order at 1e-6, no NK, matrix dissipation</p></td>
+<td><p>all 23 cases in 2D</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">gr_3d_wing_matrix</span></code></p></td>
+<td><p>couple at 1e-2, second order at 1e-4, no NK, <code class="docutils literal notranslate"><span class="pre">srcDtDeactivateIters</span></code> 200</p></td>
+<td><p>3D wing and wing-body</p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>What the set buys.</strong> Nonlinear iterations on the 16 attached cases, previous option set → recommended set. “n.c.” means not converged, with the iterations spent before the run was stopped.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Mach</p></th>
+<th class="head"><p>Tu 0.5 %</p></th>
+<th class="head"><p>Tu 0.3 %</p></th>
+<th class="head"><p>Tu 0.1 %</p></th>
+<th class="head"><p>Tu 0.03 %</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>0.05</p></td>
+<td><p>140 → 184</p></td>
+<td><p>— → 185</p></td>
+<td><p>1129 → 202</p></td>
+<td><p>n.c. (1381) → 229</p></td>
+</tr>
+<tr class="row-odd"><td><p>0.089</p></td>
+<td><p>119 → 134</p></td>
+<td><p>159 → 171</p></td>
+<td><p>482 → 166</p></td>
+<td><p>n.c. (707) → 196</p></td>
+</tr>
+<tr class="row-even"><td><p>0.125</p></td>
+<td><p>109 → 119</p></td>
+<td><p>116 → 125</p></td>
+<td><p>191 → 162</p></td>
+<td><p>n.c. (1342) → 193</p></td>
+</tr>
+<tr class="row-odd"><td><p>0.2</p></td>
+<td><p>111 → 117</p></td>
+<td><p>— → 135</p></td>
+<td><p>116 → 150</p></td>
+<td><p>294 → 162</p></td>
+</tr>
+</tbody>
+</table>
+<ul class="simple">
+<li><p>The three cases that did not converge stalled at 4.6–4.9 orders; all three converge with the recommended set.</p></li>
+<li><p>Where the previous set already converged, cd, cdp and cdv are the same to 0.01 count.</p></li>
+<li><p>The 10–40 extra iterations at Tu ≥ 0.3 % are the price of the per-equation gate, which makes the run go
+to 9–11 orders of the total residual instead of 8. The stall switch itself does not fire at Tu 0.5 %
+at any Mach number.</p></li>
+<li><p>The Tu 0.1 % and 0.3 % columns ran with the stall switch, the gate and <code class="docutils literal notranslate"><span class="pre">ANKLinResMax</span></code> only
+(runs <code class="docutils literal notranslate"><span class="pre">11_proof_matrix</span></code>); the Tu 0.5 % and 0.03 % columns ran the whole set (<code class="docutils literal notranslate"><span class="pre">21_stall_charoff</span></code>).</p></li>
+</ul>
+<p>On the seven bubble cases the previous set converges none (limit cycles in cd, or a floor at 7–8
+orders); the recommended set converges all seven (table in 3.2).</p>
+</section>
+<section id="solver-details-behind-the-options">
+<h2>2. Solver details behind the options<a class="headerlink" href="#solver-details-behind-the-options" title="Link to this heading"></a></h2>
+<p>The phases are explained in <a class="reference internal" href="solver_and_options.html"><span class="std std-doc">solver_and_options.md</span></a>. Two details matter for tuning:</p>
+<ul class="simple">
+<li><p>Coupling is permanent. The second-order phase is not: if the residual climbs back above
+<code class="docutils literal notranslate"><span class="pre">ANKSecondOrdSwitchTol</span></code>, the solver returns to first order, and a run can bounce between the two.</p></li>
+<li><p>The first two phases use an approximate (first-order) Jacobian. On the cases of this page they do
+not finish the job: a run that sits for hundreds of iterations in <code class="docutils literal notranslate"><span class="pre">ANK</span></code> or <code class="docutils literal notranslate"><span class="pre">CANK</span></code> with the CFL at
+its limit is waiting for a phase switch that is not coming.</p></li>
+</ul>
+<section id="the-total-residual-is-a-mean-flow-norm">
+<h3>2.1 The total residual is a mean-flow norm<a class="headerlink" href="#the-total-residual-is-a-mean-flow-norm" title="Link to this heading"></a></h3>
+<p>Every decision of the solver reads one number, the total residual relative to the free-stream state:
+the stop test (<code class="docutils literal notranslate"><span class="pre">L2Convergence</span></code>), the CFL ramp and the two phase thresholds. That number is dominated by
+the mean flow. Its reference is the free-stream flow residual, and the transition residuals enter
+scaled by <code class="docutils literal notranslate"><span class="pre">turbResScale</span></code> (R̅eθt with a weight of 1e-4).</p>
+<p>The consequence, measured on a run that reported convergence (Mach 0.089, Tu 0.5 %, validated recipe):</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Equation</p></th>
+<th class="head text-right"><p>Orders below its own peak at “8 orders converged”</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>ρ</p></td>
+<td class="text-right"><p>8.1</p></td>
+</tr>
+<tr class="row-odd"><td><p>ν̃</p></td>
+<td class="text-right"><p>5.8</p></td>
+</tr>
+<tr class="row-even"><td><p>γ</p></td>
+<td class="text-right"><p>5.1</p></td>
+</tr>
+<tr class="row-odd"><td><p>R̅eθt</p></td>
+<td class="text-right"><p>4.7</p></td>
+</tr>
+</tbody>
+</table>
+<p>So a transition equation can cycle or stall while the total residual looks fine or sits just above a
+threshold. This is the origin of two of the three failure modes below.</p>
+</section>
+<section id="the-low-mach-time-step">
+<h3>2.2 The low-Mach time step<a class="headerlink" href="#the-low-mach-time-step" title="Link to this heading"></a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">ANKCharTimeStepType=&quot;VLR&quot;</span></code> (in every GR recipe) replaces the scalar pseudo-time term of the five flow
+equations by a preconditioned block, which makes the start-up transient at low Mach number much easier.
+Two facts about it:</p>
+<ul class="simple">
+<li><p>It is blended in with the factor CFL / <code class="docutils literal notranslate"><span class="pre">ANKCFLLimit</span></code>: weak while the CFL is low, full when the CFL
+reaches the limit. Raising <code class="docutils literal notranslate"><span class="pre">ANKCFLLimit</span></code> far above the CFL that the run reaches (1e13) is the same as
+switching it off.</p></li>
+<li><p>The block contains 1/M² on the continuity row, with the local Mach number cut off from below at
+M² ≥ K·M∞² (K = <code class="docutils literal notranslate"><span class="pre">ANKCharMachFloor</span></code>, 1e-4). In cells where the velocity goes to zero (wall cells,
+separation point, reversed flow) this term stays large at any CFL, so the pseudo-time term never
+becomes negligible there and that row is never solved exactly. This is the floor of section 3.2.</p></li>
+</ul>
+</section>
+</section>
+<section id="options-added-for-low-mach-number">
+<h2>3. Options added for low Mach number<a class="headerlink" href="#options-added-for-low-mach-number" title="Link to this heading"></a></h2>
+<p>3.1–3.3 are in the recommended set. 3.4 and 3.5 are alternatives that are <strong>not</strong> in it: they are kept for
+the cases noted in their sections. All five default to the previous behaviour. With the defaults the code reproduces the code before
+they were added in every printed digit of every iteration (three cases, 120 to 207 log lines each).
+None of them changes the residual, so none changes the converged solution.</p>
+<section id="ankstallswitchiters">
+<h3>3.1 <code class="docutils literal notranslate"><span class="pre">ANKStallSwitchIters</span></code><a class="headerlink" href="#ankstallswitchiters" title="Link to this heading"></a></h3>
+<p><strong>What it does.</strong> The solver keeps a reference residual and a counter. In every ANK iteration:</p>
+<ul class="simple">
+<li><p>if the total residual is below half of the reference, or the relative residual is still above 1e-3,
+or the last step was shorter than 0.5, the reference is set to the current residual and the counter
+to zero;</p></li>
+<li><p>otherwise the counter goes up by one.</p></li>
+</ul>
+<p>When the counter reaches <code class="docutils literal notranslate"><span class="pre">ANKStallSwitchIters</span></code>, the solver advances one stage and the counter restarts:</p>
+<ol class="arabic simple">
+<li><p>not coupled yet → couple (unless <code class="docutils literal notranslate"><span class="pre">ANKCoupledSwitchTol</span></code> is below 1e-12, the “never couple” setting of
+the SA-γ recipes, which is respected);</p></li>
+<li><p>coupled, first order → second order;</p></li>
+<li><p>coupled, second order → stage 3, only with <code class="docutils literal notranslate"><span class="pre">ANKStallSwitchCharOff</span></code> (section 3.2).</p></li>
+</ol>
+<p>A phase entered through the switch is kept for the rest of the solve (its threshold is set to 1e30, so
+there is no fall-back to first order). Every new solve starts from the user’s thresholds again, so in a
+polar or an optimisation each point decides for itself. The factor 0.5 and the level 1e-3 are constants.</p>
+<p>The log says when it fires:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span> <span class="n">ANK</span> <span class="n">stall</span> <span class="n">switch</span><span class="p">:</span> <span class="n">no</span> <span class="n">progress</span> <span class="ow">in</span>    <span class="mi">40</span> <span class="n">iterations</span> <span class="n">at</span> <span class="n">rel</span>  <span class="mf">1.33E-05</span> <span class="o">-&gt;</span> <span class="n">coupled</span> <span class="n">ANK</span>
+ <span class="n">ANK</span> <span class="n">stall</span> <span class="n">switch</span><span class="p">:</span> <span class="n">no</span> <span class="n">progress</span> <span class="ow">in</span>    <span class="mi">40</span> <span class="n">iterations</span> <span class="n">at</span> <span class="n">rel</span>  <span class="mf">2.29E-05</span> <span class="o">-&gt;</span> <span class="n">second</span><span class="o">-</span><span class="n">order</span> <span class="n">ANK</span>
+</pre></div>
+</div>
+<p><strong>Why it is needed.</strong> The natural-transition cases stall exactly on a threshold. Mach 0.089, Tu 0.03 %,
+validated recipe: segregated ANK at CFL 1e8, relative residual 1.4e-5 and flat for 400 iterations, cd
+moving between 49.6 and 50.9 counts from one iteration to the next. The coupling threshold is 1e-5 and
+is never reached. At Tu 0.1 % the run crawls in first-order coupled ANK at 2e-6 with the second-order
+threshold at 1e-6. The transition equations cycle, the mean-flow norm does not see it, and the phase
+that could fix it never starts.</p>
+<p><strong>Why not move the thresholds by hand.</strong> Coupling and second order from 1e-4 is the remedy for S809
+(recipe <code class="docutils literal notranslate"><span class="pre">gr_2d_matrix</span></code> in <a class="reference internal" href="recipes.html"><span class="std std-doc">recipes.md</span></a>, section 3). On these cases it fails:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Case (Mach 0.089)</p></th>
+<th class="head"><p>Thresholds at 1e-4</p></th>
+<th class="head"><p>Stall switch, 40</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Tu 0.03 %</p></td>
+<td><p>step pinned at 0.01, 4.4 orders</p></td>
+<td><p>converged, 173 its, 4314 lin</p></td>
+</tr>
+<tr class="row-odd"><td><p>Tu 0.1 %</p></td>
+<td><p>5.2 orders, cd 56.37</p></td>
+<td><p>converged, 167 its, 3662 lin (validated recipe: 482 its, 6733 lin)</p></td>
+</tr>
+</tbody>
+</table>
+<p>A fixed threshold is right for one case and wrong for the next; the stall test adapts.</p>
+<p><strong>Values.</strong> Tu 0.03 %, with <code class="docutils literal notranslate"><span class="pre">ANKLinResMax=0.9</span></code> and no gate (the Mach 0.05 run with 40 had the gate at
+1e-8, so the penalty of 20 there is at least the figure shown):</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-right"><p><code class="docutils literal notranslate"><span class="pre">ANKStallSwitchIters</span></code></p></th>
+<th class="head"><p>Mach 0.089</p></th>
+<th class="head"><p>Mach 0.05</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-right"><p>40</p></td>
+<td><p>converged, 4096 lin</p></td>
+<td><p>converged, 5818 lin</p></td>
+</tr>
+<tr class="row-odd"><td class="text-right"><p>20</p></td>
+<td><p>converged, 3302 lin (−19 %)</p></td>
+<td><p>converged, 8976 lin (+54 %)</p></td>
+</tr>
+<tr class="row-even"><td class="text-right"><p>10</p></td>
+<td><p><strong>fails</strong>: 3.8 orders, cd 41.24 instead of 50.85</p></td>
+<td><p>not run</p></td>
+</tr>
+</tbody>
+</table>
+<p>Use 40. A shorter wait advances the solver to the second-order operator too early and can leave it on
+a wrong state. 40 was never the cause of a failure in the 23 cases in 2D or in the 3D runs.</p>
+<p><strong>When it does not fire.</strong> At Tu 0.5 % it stays silent at every Mach number: the thresholds are reached
+before 40 flat iterations accumulate. At Tu 0.03 % stages 1 and 2 fire at relative residuals of 1e-5
+to 2.3e-5 on the attached cases. It also stays silent while the steps are short (below 0.5): a stall
+with small steps is a different problem, see <a class="reference internal" href="troubleshooting.html"><span class="std std-doc">troubleshooting.md</span></a>, section 2.</p>
+</section>
+<section id="ankstallswitchcharoff">
+<h3>3.2 <code class="docutils literal notranslate"><span class="pre">ANKStallSwitchCharOff</span></code><a class="headerlink" href="#ankstallswitchcharoff" title="Link to this heading"></a></h3>
+<p><strong>What it does.</strong> Third stage of the stall switch: a stall in the coupled second-order phase switches
+the low-Mach time step (section 2.2) off for the rest of the solve and rebuilds the preconditioner at
+once. It needs <code class="docutils literal notranslate"><span class="pre">ANKStallSwitchIters</span></code> &gt; 0, a coupled solve, and <code class="docutils literal notranslate"><span class="pre">ANKCharTimeStepType</span></code> other than <code class="docutils literal notranslate"><span class="pre">&quot;None&quot;</span></code>.</p>
+<p><strong>The problem it removes.</strong> With a laminar separation bubble, the runs stop on a floor at 7–8 orders
+of the total residual: second-order ANK at CFL 1e8, full steps, linear residual 0.04, and the ρ
+residual does not fall. The cells that hold the residual are the reversed-flow cells (44 % of the ρ
+norm in the 2 % of cells with u &lt; 0) and the wall cell at the separation point. It is not
+finite-difference noise in the matrix-free product (an exact product gives the same floor), not a
+loose linear solve (tolerances of 1e-3 and 1e-6 do not move it), not a clipped γ cell, and the
+residual is smooth there. It is the 1/M² term of the low-Mach time step in cells with no velocity.</p>
+<p>The proof is one restart of a stuck state (Re 1e6, α 4°) with <code class="docutils literal notranslate"><span class="pre">ANKCharTimeStepType=&quot;None&quot;</span></code> and nothing
+else changed: ρ residual 1.2e-5 → 3.6e-7 in one step and → 3.7e-12 in 84 iterations, γ 1.8e-6 →
+4.9e-11, R̅eθt 2.5e-3 → 4.9e-8, cd unchanged.</p>
+<p>In the log, with <code class="docutils literal notranslate"><span class="pre">ANKStallSwitchCharOff</span></code> (Re 5e5, α 6°; columns trimmed and rounded):</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span> <span class="n">Iter</span>  <span class="n">Type</span>     <span class="n">CFL</span>       <span class="n">Step</span>  <span class="n">LinRes</span>  <span class="n">Res</span> <span class="n">rho</span>    <span class="n">Res</span> <span class="n">gamma</span>  <span class="n">Res</span> <span class="n">retheta</span>
+  <span class="mi">390</span>  <span class="n">CSANK</span>   <span class="mf">1.00E+08</span>  <span class="mf">1.00</span>  <span class="mf">0.038</span>   <span class="mf">1.76E-05</span>   <span class="mf">4.79E-06</span>   <span class="mf">4.74E-03</span>
+  <span class="mi">391</span>  <span class="n">CSANK</span>   <span class="mf">1.00E+08</span>  <span class="mf">1.00</span>  <span class="mf">0.050</span>   <span class="mf">1.26E-05</span>   <span class="mf">2.16E-06</span>   <span class="mf">4.03E-03</span>
+  <span class="mi">392</span>  <span class="n">CSANK</span>   <span class="mf">1.00E+08</span>  <span class="mf">1.00</span>  <span class="mf">0.049</span>   <span class="mf">5.43E-05</span>   <span class="mf">1.57E-05</span>   <span class="mf">2.83E-03</span>
+  <span class="mi">393</span>  <span class="n">CSANK</span>   <span class="mf">1.00E+08</span>  <span class="mf">1.00</span>  <span class="mf">0.029</span>   <span class="mf">1.26E-05</span>   <span class="mf">5.56E-06</span>   <span class="mf">9.76E-03</span>
+ <span class="n">ANK</span> <span class="n">stall</span> <span class="n">switch</span><span class="p">:</span> <span class="n">no</span> <span class="n">progress</span> <span class="ow">in</span>    <span class="mi">40</span> <span class="n">iterations</span> <span class="n">at</span> <span class="n">rel</span>  <span class="mf">2.23E-08</span> <span class="o">-&gt;</span> <span class="n">characteristic</span> <span class="n">time</span> <span class="n">step</span> <span class="n">off</span>
+  <span class="mi">394</span> <span class="o">*</span><span class="n">CSANK</span>   <span class="mf">1.00E+08</span>  <span class="mf">1.00</span>  <span class="mf">0.050</span>   <span class="mf">5.76E-07</span>   <span class="mf">2.23E-06</span>   <span class="mf">1.78E-03</span>
+  <span class="mi">395</span> <span class="o">*</span><span class="n">CSANK</span>   <span class="mf">1.00E+08</span>  <span class="mf">1.00</span>  <span class="mf">0.066</span>   <span class="mf">3.57E-08</span>   <span class="mf">2.45E-07</span>   <span class="mf">4.82E-04</span>
+  <span class="mi">396</span> <span class="o">*</span><span class="n">CSANK</span>   <span class="mf">1.00E+08</span>  <span class="mf">1.00</span>  <span class="mf">0.570</span>   <span class="mf">1.87E-08</span>   <span class="mf">1.22E-07</span>   <span class="mf">4.29E-04</span>
+</pre></div>
+</div>
+<p>The signature of the floor is the first four lines: everything looks healthy (CFL at the limit, full
+steps, linear residual at its target) and the ρ residual wanders around 1e-5.</p>
+<p><strong>Why a switch and not a different default.</strong> Each fixed setting is good in one part of the solve only.
+Bubble cases, from free stream; every row also has stages 1–2 of the stall switch, the gate at 1e-8,
+<code class="docutils literal notranslate"><span class="pre">ANKLinResMax=0.9</span></code> and <code class="docutils literal notranslate"><span class="pre">ANKTransitionGlobalLambda=False</span></code>:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Setting, fixed for the whole solve</p></th>
+<th class="head"><p>Start-up transient</p></th>
+<th class="head"><p>Floor</p></th>
+<th class="head"><p>Bubble cases converged</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>VLR, default cut-off</p></td>
+<td><p>easy</p></td>
+<td><p>at 7–8 orders</p></td>
+<td><p>0 of 7</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ANKCharTimeStepType=&quot;None&quot;</span></code></p></td>
+<td><p>fails in 3 cases: step 0.01, linear residual 0.5–0.9, 4.6–5.4 orders, one of them on a wrong state (cd 176.7 instead of 111.1)</p></td>
+<td><p>none</p></td>
+<td><p>2 of 6 (one stopped early)</p></td>
+</tr>
+<tr class="row-even"><td><p>VLR with <code class="docutils literal notranslate"><span class="pre">ANKCharMachFloor=1.0</span></code></p></td>
+<td><p>fails in 2 cases (5.2 and 5.7 orders, cd cycling)</p></td>
+<td><p>none</p></td>
+<td><p>5 of 7</p></td>
+</tr>
+<tr class="row-odd"><td><p>VLR with <code class="docutils literal notranslate"><span class="pre">ANKCharPresCutoff=1.0</span></code></p></td>
+<td><p>fails in 1 case</p></td>
+<td><p>none</p></td>
+<td><p>6 of 7</p></td>
+</tr>
+<tr class="row-even"><td><p>VLR until the stall, then off (<code class="docutils literal notranslate"><span class="pre">ANKStallSwitchCharOff</span></code>)</p></td>
+<td><p>easy</p></td>
+<td><p>none</p></td>
+<td><p><strong>7 of 7</strong></p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Results</strong> on the seven bubble cases, from free stream, with the recommended set:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Case</p></th>
+<th class="head"><p>Orders: total / γ / R̅eθt</p></th>
+<th class="head text-right"><p>lin</p></th>
+<th class="head"><p>cd / cdp / cdv [counts]</p></th>
+<th class="head"><p>Same case without stage 3</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Re 1e6, α 4°</p></td>
+<td><p>12.2 / 8.8 / 8.0</p></td>
+<td class="text-right"><p>18409</p></td>
+<td><p>66.75 / 26.38 / 40.36</p></td>
+<td><p>floor at 7.7 / 5.9 / 5.7 after 15008</p></td>
+</tr>
+<tr class="row-odd"><td><p>Re 5e5, α 2.7°</p></td>
+<td><p>11.9 / 8.7 / 8.0</p></td>
+<td class="text-right"><p>10826</p></td>
+<td><p>77.07 / 36.81 / 40.26</p></td>
+<td><p>floor at 7.5 / 5.4 / 5.1</p></td>
+</tr>
+<tr class="row-even"><td><p>Re 5e5, α 4°</p></td>
+<td><p>11.2 / 8.0 / 7.6</p></td>
+<td class="text-right"><p>13208</p></td>
+<td><p>85.96 / 40.18 / 45.77</p></td>
+<td><p>floor at 7.5 / 5.5 / 4.9</p></td>
+</tr>
+<tr class="row-odd"><td><p>Re 5e5, α 6°</p></td>
+<td><p>11.5 / 8.3 / 7.6</p></td>
+<td class="text-right"><p>13039</p></td>
+<td><p>111.09 / 55.60 / 55.49</p></td>
+<td><p>floor at 6.9 / 6.2 / 6.0</p></td>
+</tr>
+<tr class="row-even"><td><p>Re 2e5, α 2.7°</p></td>
+<td><p>11.8 / 8.2 / 8.1</p></td>
+<td class="text-right"><p>8379</p></td>
+<td><p>109.19 / 59.93 / 49.26</p></td>
+<td><p>floor at 7.4 / 5.2 / 5.5</p></td>
+</tr>
+<tr class="row-odd"><td><p>Re 2e5, α 4°</p></td>
+<td><p>11.8 / 7.7 / 8.0</p></td>
+<td class="text-right"><p>8048</p></td>
+<td><p>116.83 / 63.68 / 53.14</p></td>
+<td><p>8.0 / 5.8 / 6.0 after 15005</p></td>
+</tr>
+<tr class="row-even"><td><p>Re 2e5, α 6°</p></td>
+<td><p>11.9 / 8.6 / 8.1</p></td>
+<td class="text-right"><p>16919</p></td>
+<td><p>154.35 / 95.32 / 59.03</p></td>
+<td><p>cd cycling by ± 265 counts, 4.2 orders</p></td>
+</tr>
+</tbody>
+</table>
+<p>cd, cdp and cdv agree to 0.01 count with every earlier steady value of the same case. Stage 3 fired at
+the floor (relative residual 1.7e-8 to 4.2e-8) in five cases and earlier in two (2.7e-5 and 2.6e-4),
+where the stall was the bubble cycle itself. On the 8 attached cases run with it (Re 2.9e6) it never
+fired.</p>
+<p><strong>After the switch, wait.</strong> With the low-Mach time step off the linear systems are harder and a bubble
+case can sit on a plateau before it falls. In 2D the solves above need 8000–18000 linear iterations in
+total. In 3D (a wing of about 11 M cells) stage 3 fired with the residual cycling at 4–5 orders, and the
+run was stopped as “stalled” 72 iterations later. It was not: restarted with the low-Mach time step off,
+it wandered between 4 and 5.5 orders for 165 iterations with full steps while the CFL climbed to 1e8,
+then gained 7 orders in 140 iterations.
+Before stopping a run in this state, check that the CFL is still rising or that γ and R̅eθt still change.</p>
+<p><strong>A run that already sits on the floor.</strong> Restart it from its volume file (written in double
+precision) with <code class="docutils literal notranslate"><span class="pre">ANKCharTimeStepType=&quot;None&quot;</span></code>. Re 1e6, α 4°: +6.6 orders (ρ +7.3), cd unchanged.</p>
+</section>
+<section id="turbl2convergence">
+<h3>3.3 <code class="docutils literal notranslate"><span class="pre">turbL2Convergence</span></code><a class="headerlink" href="#turbl2convergence" title="Link to this heading"></a></h3>
+<p><strong>What it does.</strong> With a value above zero the solve is converged only when the total residual meets
+<code class="docutils literal notranslate"><span class="pre">L2Convergence</span></code> <strong>and</strong> the residual norm of every turbulence and transition equation is below
+<code class="docutils literal notranslate"><span class="pre">turbL2Convergence</span></code> times its own largest value of this solve. It has one side effect, which is the
+reason it works: the absolute tolerance of the ANK linear solver is removed (the solve becomes purely
+relative). That tolerance is tied to <code class="docutils literal notranslate"><span class="pre">L2Convergence</span></code>; once the total residual is below it, the Krylov
+solver returns almost at once (linear residual 0.4–0.7) and nothing converges further.</p>
+<p><strong>Values in 2D</strong> (Mach 0.089, Tu 0.03 %, stall switch 40):</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-right"><p><code class="docutils literal notranslate"><span class="pre">turbL2Convergence</span></code></p></th>
+<th class="head text-right"><p>lin</p></th>
+<th class="head"><p>Orders: total / ν̃ / γ / R̅eθt</p></th>
+<th class="head text-right"><p>cd [counts]</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-right"><p>0 (off)</p></td>
+<td class="text-right"><p>4096</p></td>
+<td><p>7.7 / 5.9 / 5.7 / 4.9</p></td>
+<td class="text-right"><p>50.85</p></td>
+</tr>
+<tr class="row-odd"><td class="text-right"><p>1e-6</p></td>
+<td class="text-right"><p>4096</p></td>
+<td><p>7.7 / 5.9 / 5.7 / 4.9</p></td>
+<td class="text-right"><p>50.85</p></td>
+</tr>
+<tr class="row-even"><td class="text-right"><p>1e-7</p></td>
+<td class="text-right"><p>4457</p></td>
+<td><p>9.9 / 7.7 / 7.3 / 6.7</p></td>
+<td class="text-right"><p>50.85</p></td>
+</tr>
+<tr class="row-odd"><td class="text-right"><p>1e-8</p></td>
+<td class="text-right"><p>4732</p></td>
+<td><p>11.0 / 8.7 / 8.2 / 7.8</p></td>
+<td class="text-right"><p>50.85</p></td>
+</tr>
+</tbody>
+</table>
+<p>1e-6 is met as soon as the total residual reaches 8 orders, so it changes nothing; 1e-8 costs 16 % more
+linear iterations and takes every equation to about 8 orders. The drag is the same in all four.</p>
+<p><strong>Recommendation.</strong></p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Use</p></th>
+<th class="head"><p>Value</p></th>
+<th class="head"><p>Reason</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Optimisation solves</p></td>
+<td><p>0</p></td>
+<td><p>cd does not change; the extra iterations are paid at every function evaluation</p></td>
+</tr>
+<tr class="row-odd"><td><p>2D validation, reference results</p></td>
+<td><p>1e-7 or 1e-8</p></td>
+<td><p>every equation demonstrably converged</p></td>
+</tr>
+<tr class="row-even"><td><p>3D</p></td>
+<td><p>0, or about 1e-4</p></td>
+<td><p>1e-8 is never met (below)</p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>3D.</strong> On a 3D wing and a wing-body case at Tu 0.1 %, with the gate at 1e-8, the total residual reached
+about 8 orders while the transition equations were 4.5 to 5.5 orders below their peaks, and both runs had
+to be stopped by hand with the forces constant to six digits. From these two runs a gate of 1e-4 would
+have stopped both where the total residual did. That value was read from the logs; no run was made with it.</p>
+<p><strong>Two traps.</strong></p>
+<ul class="simple">
+<li><p>The reference is the peak of the current solve. A restart from a nearly converged state has a small
+peak, so the same factor asks for much more than in a cold start, and the run ends on <code class="docutils literal notranslate"><span class="pre">nCycles</span></code>
+instead (the restart of example C ran to its cap of 10000 with the gate at 1e-8). Set the gate to 0
+on restarts.</p></li>
+<li><p>A run stopped by a signal or by <code class="docutils literal notranslate"><span class="pre">nCycles</span></code> may report 8 orders of the total residual without having
+met the gate. Read the per-equation columns, not only the final message.</p></li>
+</ul>
+</section>
+<section id="ankcharmachfloor">
+<h3>3.4 <code class="docutils literal notranslate"><span class="pre">ANKCharMachFloor</span></code><a class="headerlink" href="#ankcharmachfloor" title="Link to this heading"></a></h3>
+<p><strong>What it does.</strong> K in the cut-off of the local Mach number in the low-Mach time step, M² ≥ K·M∞²
+(section 2.2). The default 1e-4 is the value hard-coded upstream; K = 1 puts the cut-off at the
+free-stream Mach number, K ≈ 1–3 is the classical global cut-off. The cut-off is capped at M² = 0.5.
+Any value other than 1e-4 also makes the two off-diagonal 1/M terms of the block use the cut-off Mach
+number; with the default they use the raw local value, as upstream.</p>
+<p><strong>Results</strong> (bubble cases, no <code class="docutils literal notranslate"><span class="pre">ANKStallSwitchCharOff</span></code>):</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Value</p></th>
+<th class="head"><p>From free stream</p></th>
+<th class="head"><p>Restart of a state stuck on the floor</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>1e-4</p></td>
+<td><p>floor at 7–8 orders</p></td>
+<td><p>—</p></td>
+</tr>
+<tr class="row-odd"><td><p>1.0</p></td>
+<td><p>5 of 7 converge (11.4–12.0 orders), including Re 2e5 α 6°, which cycled by ± 265 counts; Re 1e6 α 4° and Re 2e5 α 4° fail (5.7 and 5.2 orders, cd ± 11 and ± 211 counts)</p></td>
+<td><p>not run</p></td>
+</tr>
+<tr class="row-even"><td><p>1.001e-4</p></td>
+<td><p>Re 1e6 α 4°: stuck at 5.9 orders after 20022 lin, γ residual flat</p></td>
+<td><p>+6.4 orders in 7915 lin, linear residual 0.05</p></td>
+</tr>
+</tbody>
+</table>
+<p>The last row changes only the off-diagonal terms. On the attached cases at Mach 0.05 and 0.089
+(Tu 0.03 %), K = 1 converges with unchanged cd.</p>
+<p><strong>When to use it.</strong> It is not part of the recommended set-up, because stage 3 of the stall switch
+converges all seven cases and K = 1 converges five. Keep it for a case where stage 3 does not help:
+K = 1 was the only setting, before stage 3 existed, that converged the hardest case (Re 2e5, α 6°).</p>
+</section>
+<section id="ankcharprescutoff">
+<h3>3.5 <code class="docutils literal notranslate"><span class="pre">ANKCharPresCutoff</span></code><a class="headerlink" href="#ankcharprescutoff" title="Link to this heading"></a></h3>
+<p><strong>What it does.</strong> A second, local cut-off of the Mach number in the low-Mach time step:
+M² ≥ ε²·Δp / (ρa²), with Δp the largest pressure difference to a neighbouring cell. It acts where
+the pressure varies and the velocity vanishes (stagnation point, bubble, wall cells) and leaves the
+rest of the field with the default cut-off. 0 switches it off.</p>
+<p><strong>Results</strong> with ε = 1 (bubble cases):</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Use</p></th>
+<th class="head"><p>Outcome</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Restart of a state stuck on the floor (Re 1e6, α 4°)</p></td>
+<td><p>+6.6 orders (ρ +6.8) in 5860 lin, cd unchanged</p></td>
+</tr>
+<tr class="row-odd"><td><p>From free stream, with stages 1–2 of the stall switch</p></td>
+<td><p>6 of 7; Re 5e5 α 6° does <strong>not</strong> converge (4.1 orders, cd 133.6 instead of 111.09); +10 % lin on the other six</p></td>
+</tr>
+<tr class="row-even"><td><p>From free stream, with all three stages</p></td>
+<td><p>6 of 7; stage 3 now fires in the start-up transient (1e-4 to 2e-5) instead of at the floor</p></td>
+</tr>
+<tr class="row-odd"><td><p>From free stream, alone (<code class="docutils literal notranslate"><span class="pre">ANKStallSwitchIters=0</span></code>)</p></td>
+<td><p>0 of 3: stays in segregated ANK at 4.1–4.7 orders, the coupling threshold is never reached</p></td>
+</tr>
+</tbody>
+</table>
+<p>ε = 10 was run for six iterations only (+2.7 orders on the restart); there is no result for it.</p>
+<p><strong>When to use it.</strong> Default off, and not together with <code class="docutils literal notranslate"><span class="pre">ANKStallSwitchCharOff</span></code>. Its one good use is the
+restart of a state that sits on the floor when you want to keep the low-Mach time step on. It does not
+replace the stall switch.</p>
+</section>
+</section>
+<section id="evidence-for-the-other-options-of-the-set">
+<h2>4. Evidence for the other options of the set<a class="headerlink" href="#evidence-for-the-other-options-of-the-set" title="Link to this heading"></a></h2>
+<p>What each option does, and the main number behind it, is in <a class="reference internal" href="solver_and_options.html"><span class="std std-doc">solver_and_options.md</span></a>.
+This table adds only what is not there.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Option</p></th>
+<th class="head"><p>Value</p></th>
+<th class="head"><p>Additional evidence</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ANKTransitionGlobalLambda</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">False</span></code></p></td>
+<td><p>Fixed cd on three bubble cases: Re 1e6 α 4° 66.75, Re 5e5 α 6° 111.09, Re 2e5 α 2.7° 109.19 counts, constant to 0.01 count. The runs then stop on the floor of 3.2 instead of cycling. No effect on the attached cases</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ANKLinResMax</span></code></p></td>
+<td><p>0.9</p></td>
+<td><p>The CFL cut fired at a linear residual of 0.137, at CFL 1e8. 0.5 was also tried; 0.9 is the value that keeps the CFL at the limit</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ANKCFLLimit</span></code></p></td>
+<td><p>1e8</p></td>
+<td><p>1e3 was much slower on earlier campaigns. 1e13 is the same as switching the low-Mach time step off (section 2.2)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ANKCharTimeStepType</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;VLR&quot;</span></code></p></td>
+<td><p>Table of 3.2. <code class="docutils literal notranslate"><span class="pre">&quot;Turkel&quot;</span></code> was not tested</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ANKUnsteadyLSTol</span></code></p></td>
+<td><p>2.0</p></td>
+<td><p>On a 3D wing-body case, 1.0 removed the residual kick-backs but not the plateau (example E)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">solutionPrecision</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;double&quot;</span></code></p></td>
+<td><p>A restart from a single-precision volume: γ residual 1.3e-5 after the restart against 1.0e-6 before</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ANKMaxIter</span></code></p></td>
+<td><p>40</p></td>
+<td><p>A linear residual of 0.5–0.9 with the cap reached is normal on a 3D plateau (example D) and does not need a larger cap by itself</p></td>
+</tr>
+</tbody>
+</table>
+<p>Dissipation is part of the answer at low Mach number, not only of the convergence. With the matrix
+scheme the transition location and the viscous drag do not depend on the Mach number (Tu 0.03 %:
+x_tr 0.33 / 0.83 and cdv 39.2 counts from Mach 0.05 to 0.2; only cdp drifts, 11.26 → 12.48 counts).
+With the scalar scheme they do, and the cost grows as the Mach number falls (Tu 0.5 %, validated recipe):</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-right"><p>Mach</p></th>
+<th class="head text-right"><p>cd [counts]</p></th>
+<th class="head text-right"><p>cdp</p></th>
+<th class="head text-right"><p>cdv</p></th>
+<th class="head text-right"><p>x_tr upper</p></th>
+<th class="head text-right"><p>x_tr lower</p></th>
+<th class="head text-right"><p>lin</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-right"><p>0.2</p></td>
+<td class="text-right"><p>62.49</p></td>
+<td class="text-right"><p>13.56</p></td>
+<td class="text-right"><p>48.93</p></td>
+<td class="text-right"><p>0.239</p></td>
+<td class="text-right"><p>0.634</p></td>
+<td class="text-right"><p>4020</p></td>
+</tr>
+<tr class="row-odd"><td class="text-right"><p>0.125</p></td>
+<td class="text-right"><p>62.19</p></td>
+<td class="text-right"><p>14.24</p></td>
+<td class="text-right"><p>47.95</p></td>
+<td class="text-right"><p>0.248</p></td>
+<td class="text-right"><p>0.654</p></td>
+<td class="text-right"><p>5657</p></td>
+</tr>
+<tr class="row-even"><td class="text-right"><p>0.089</p></td>
+<td class="text-right"><p>62.21</p></td>
+<td class="text-right"><p>15.18</p></td>
+<td class="text-right"><p>47.04</p></td>
+<td class="text-right"><p>0.254</p></td>
+<td class="text-right"><p>0.671</p></td>
+<td class="text-right"><p>6618</p></td>
+</tr>
+<tr class="row-odd"><td class="text-right"><p>0.05</p></td>
+<td class="text-right"><p>62.81</p></td>
+<td class="text-right"><p>17.77</p></td>
+<td class="text-right"><p>45.04</p></td>
+<td class="text-right"><p>0.265</p></td>
+<td class="text-right"><p>0.702</p></td>
+<td class="text-right"><p>11243</p></td>
+</tr>
+</tbody>
+</table>
+<p>Use matrix dissipation at low Mach number. Raising the Mach number at fixed Reynolds number is not a
+substitute with the scalar scheme.</p>
+</section>
+<section id="from-the-log-to-the-action">
+<h2>5. From the log to the action<a class="headerlink" href="#from-the-log-to-the-action" title="Link to this heading"></a></h2>
+<p>Moved to <a class="reference internal" href="troubleshooting.html"><span class="std std-doc">troubleshooting.md</span></a>.</p>
+</section>
+<section id="worked-examples">
+<h2>6. Worked examples<a class="headerlink" href="#worked-examples" title="Link to this heading"></a></h2>
+<section id="a-natural-transition-no-bubble-naca-0012-mach-0-089-tu-0-03-re-2-9e6">
+<h3>A. Natural transition, no bubble: NACA 0012, Mach 0.089, Tu 0.03 %, Re 2.9e6<a class="headerlink" href="#a-natural-transition-no-bubble-naca-0012-mach-0-089-tu-0-03-re-2-9e6" title="Link to this heading"></a></h3>
+<p>Validated recipe: 707 iterations in segregated ANK, stopped at 4.9 orders with R̅eθt 1.6 orders below
+its peak and cd between 49.6 and 50.9 counts. With the recommended set: stage 1 fires at 1.33e-5, stage 2 at
+2.29e-5, stage 3 never; 196 iterations, 4817 lin, total 10.4 orders, γ 8.2, R̅eθt 7.7; cd 50.85
+(cdp 11.63, cdv 39.22).</p>
+<p>The example script runs the same case at Mach 0.125 (validated recipe: not converged after 1342
+iterations; with the recommended set: 193 iterations, cd 50.54, cdp 11.36, cdv 39.18). Those numbers are from
+the campaign runner with the same options; the command was not run as written here.</p>
+<p>Options: the 2D matrix set with <code class="docutils literal notranslate"><span class="pre">ANKCoupledSwitchTol</span></code> 1e-5 and <code class="docutils literal notranslate"><span class="pre">ANKSecondOrdSwitchTol</span></code> 1e-6
+(recipe <code class="docutils literal notranslate"><span class="pre">gr_2d_scalar</span></code> with matrix dissipation), <code class="docutils literal notranslate"><span class="pre">turbIntensityInf</span></code> 0.0003, plus the rest of the recommended set.</p>
+</section>
+<section id="b-laminar-separation-bubble-naca-0012-mach-0-089-tu-0-03-re-5e5-6">
+<h3>B. Laminar separation bubble: NACA 0012, Mach 0.089, Tu 0.03 %, Re 5e5, α 6°<a class="headerlink" href="#b-laminar-separation-bubble-naca-0012-mach-0-089-tu-0-03-re-5e5-6" title="Link to this heading"></a></h3>
+<p>Three stages of the stall switch, each one visible in the log.</p>
+<ol class="arabic simple">
+<li><p>Stages 1 and 2 fire at 8.39e-5 and 9.25e-5 and take the run to second-order coupled ANK. With
+<code class="docutils literal notranslate"><span class="pre">ANKTransitionGlobalLambda=False</span></code> cd settles at 111.09 counts and stays constant to 0.01 count.</p></li>
+<li><p>Without stage 3 the run ends there: a floor at 6.9 orders (γ 6.2, R̅eθt 6.0) for as long as it is
+left running.</p></li>
+<li><p>With stage 3, the switch fires after iteration 393 at 2.23e-8 (the log excerpt of 3.2). The ρ
+residual falls by 20× in the next step, and the run converges at iteration 405: total 11.5 orders,
+γ 8.3, R̅eθt 7.6, 13039 lin, cd 111.09 / 55.60 / 55.49.</p></li>
+</ol>
+</section>
+<section id="c-a-run-that-is-already-stuck">
+<h3>C. A run that is already stuck<a class="headerlink" href="#c-a-run-that-is-already-stuck" title="Link to this heading"></a></h3>
+<p>Re 1e6, α 4°, stopped on the floor at 7.7 orders with its volume written in double precision. Three
+restarts that work, all with unchanged cd (66.75 / 26.38 / 40.36):</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Restart with</p></th>
+<th class="head"><p>Gain</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>the recommended set (stage 3 fires at 1.85e-8)</p></td>
+<td><p>+6.6 orders in 10004 lin</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ANKCharTimeStepType=&quot;None&quot;</span></code></p></td>
+<td><p>ρ 1.2e-5 → 3.7e-12 in 84 its</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ANKCharPresCutoff=1.0</span></code></p></td>
+<td><p>+6.6 orders in 5860 lin</p></td>
+</tr>
+</tbody>
+</table>
+<p>Set <code class="docutils literal notranslate"><span class="pre">turbL2Convergence=0</span></code> on a restart (3.3). The value is the string <code class="docutils literal notranslate"><span class="pre">&quot;None&quot;</span></code> (<code class="docutils literal notranslate"><span class="pre">options[&quot;ANKCharTimeStepType&quot;]</span> <span class="pre">=</span> <span class="pre">&quot;None&quot;</span></code>), not Python’s <code class="docutils literal notranslate"><span class="pre">None</span></code>, which
+makes the run fail at start-up.</p>
+</section>
+<section id="d-3d-wing-and-wing-body-cases">
+<h3>D. 3D wing and wing-body cases<a class="headerlink" href="#d-3d-wing-and-wing-body-cases" title="Link to this heading"></a></h3>
+<p>The 3D cases used recipe <code class="docutils literal notranslate"><span class="pre">gr_3d_wing_matrix</span></code> with the recommended set (<code class="docutils literal notranslate"><span class="pre">turbL2Convergence=0</span></code>).
+Wings converged 8–12 orders from the free stream; a wing-body case at Tu 0.1 % converged 8 orders.
+Two observations:</p>
+<ul class="simple">
+<li><p><strong>The plateau.</strong> For about 40 iterations the total residual did not move and R̅eθt went up; then the
+CFL opened by a factor of ten and R̅eθt fell three orders in about 24 iterations. The forces were
+already fixed to four digits on the plateau, which is why it is tempting to stop there.</p></li>
+<li><p><strong>Memory</strong> with these options is that of the recipe: about 34 kB per cell plus 0.1 GB per rank.</p></li>
+</ul>
+</section>
+<section id="e-a-case-no-option-converges-a-wing-body-case-at-tu-2">
+<h3>E. A case no option converges: a wing-body case at Tu 2 %<a class="headerlink" href="#e-a-case-no-option-converges-a-wing-body-case-at-tu-2" title="Link to this heading"></a></h3>
+<p>The residual cycles between 4.0 and 5.4 orders; cl and cd are constant to ± 0.16 count over 450
+iterations. Fully turbulent SA converges on the same mesh in 74 iterations.</p>
+<p>What was changed, one at a time, without curing it: the stall switch and stage 3; no fall-back to
+first order (<code class="docutils literal notranslate"><span class="pre">ANKCoupledSwitchTol</span></code> = <code class="docutils literal notranslate"><span class="pre">ANKSecondOrdSwitchTol</span></code> = 1e3) with the low-Mach time step off
+and <code class="docutils literal notranslate"><span class="pre">ANKMaxIter=80</span></code>, so that every linear solve reached 0.05; <code class="docutils literal notranslate"><span class="pre">ANKUnsteadyLSTol=1.0</span></code>.</p>
+<p>What identifies it:</p>
+<ul class="simple">
+<li><p>the period is 12–15 iterations at every CFL from 1.5e3 to 1e8, so it is a cycle of the iteration and
+not of the flow;</p></li>
+<li><p>no cell has γ below 1e-4;</p></li>
+<li><p>between two states 87 minutes apart, the skin friction differs only on about 150 wall faces, at the edge
+of the turbulent region behind a lower-surface bubble.</p></li>
+</ul>
+<p>The cause is the chordwise mesh spacing in that bubble, about 8 cells along it: the model’s decision to
+trigger turbulence sits on its threshold. On a wing mesh with 2.5 times finer spacing there, the same kind
+of turbulent region converged to 12.6 orders. The wing-body mesh was rebuilt with the finer spacing, but the
+Tu 2 % case has not been rerun on it, so the mesh explanation is supported and not proven.</p>
+</section>
+</section>
+<section id="tested-with-existing-options-and-not-recommended">
+<h2>7. Tested with existing options, and not recommended<a class="headerlink" href="#tested-with-existing-options-and-not-recommended" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Setting</p></th>
+<th class="head"><p>Case</p></th>
+<th class="head"><p>Outcome</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ANKCoupledSwitchTol</span></code> = <code class="docutils literal notranslate"><span class="pre">ANKSecondOrdSwitchTol</span></code> = 1e-4</p></td>
+<td><p>Mach 0.089, Tu 0.03 % and 0.1 %</p></td>
+<td><p>4.4 and 5.2 orders (3.1)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ANKStallSwitchIters=10</span></code></p></td>
+<td><p>Mach 0.089, Tu 0.03 %</p></td>
+<td><p>3.8 orders, wrong state (cd 41.24)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ANKStallSwitchIters=20</span></code></p></td>
+<td><p>Mach 0.05, Tu 0.03 %</p></td>
+<td><p>converges, +54 % linear iterations</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ANKCharTimeStepType=&quot;None&quot;</span></code> from free stream</p></td>
+<td><p>bubble cases</p></td>
+<td><p>2 of 6 converge (3.2)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ANKCFLLimit=1e13</span></code></p></td>
+<td><p>bubble cases</p></td>
+<td><p>same as the line above</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ANKCFLLimit=1e4</span></code></p></td>
+<td><p>bubble cases</p></td>
+<td><p>diverged</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ANKCharPresCutoff=1.0</span></code> without the stall switch</p></td>
+<td><p>3 bubble cases</p></td>
+<td><p>0 of 3 (3.5)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ANKColScaleUnit=True</span></code></p></td>
+<td><p>Mach 0.089, Tu 0.03 %</p></td>
+<td><p>2.3 orders after 3.5 h</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">MFFDType=&quot;wp&quot;</span></code> with <code class="docutils literal notranslate"><span class="pre">MFFDFunctionError=1e-12</span></code></p></td>
+<td><p>Mach 0.089, Tu 0.03 %</p></td>
+<td><p>3.7 orders after 3.5 h</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ANKLinearSolveTol</span></code> 1e-3 and 1e-6 on the floor</p></td>
+<td><p>Re 1e6, α 4°</p></td>
+<td><p>reached in 40–170 Krylov iterations, floor unchanged</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">transitionGammaFloor</span></code> 1e-2 and 1e-4</p></td>
+<td><p>3D wing, clipped γ cells</p></td>
+<td><p>No better than a control restart without it: the restart re-arms the source-term restriction, and that releases the cells. The cause was a bug in that restriction, fixed in commit 4379375d</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ANKUnsteadyLSTol=1.0</span></code></p></td>
+<td><p>3D wing-body</p></td>
+<td><p>no kick-backs, same plateau (example E)</p></td>
+</tr>
+<tr class="row-even"><td><p>Scalar dissipation with <code class="docutils literal notranslate"><span class="pre">acousticScaleFactor</span></code> = Mach</p></td>
+<td><p>Mach 0.05 and 0.089, Tu 0.5 %</p></td>
+<td><p>converges every equation and gives Mach-independent answers (cd 62.91 / 12.07 / 50.85), but 8012 lin against 4732 for matrix</p></td>
+</tr>
+<tr class="row-odd"><td><p>Time-accurate run from a cycling state</p></td>
+<td><p>Re 1e6, α 4°</p></td>
+<td><p>no result: the dual-time coupled ANK never accepts a step (linear residual 1.000, CFL halved to 5e-22)</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="limits-of-this-evidence">
+<h2>8. Limits of this evidence<a class="headerlink" href="#limits-of-this-evidence" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>2D: one airfoil and one mesh (NACA 0012, 193 224 cells). 3D: one wing family and one wing-body configuration.</p></li>
+<li><p>GR only. The floor of 3.2 does not carry over to SA-BCM: a solve stalled at 1.3e-7 did not move in
+3000 iterations with <code class="docutils literal notranslate"><span class="pre">ANKCharTimeStepType=&quot;None&quot;</span></code>. SA-γ was not run with these options; its recipes
+never couple, so stage 3 of the stall switch cannot fire for it.</p></li>
+<li><p>Matrix dissipation only, except where the scalar scheme is named.</p></li>
+<li><p>Crossflow off in every run of this page.</p></li>
+<li><p>The recommended set was not used in an optimisation. The stall switch resets at every solve, so nothing
+prevents it, but the cost per function evaluation was not measured.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">turbL2Convergence=1e-4</span></code> in 3D and <code class="docutils literal notranslate"><span class="pre">ANKCharPresCutoff=10</span></code> are untested values.</p></li>
+<li><p>One 3D wing-body case at Tu 2 % is not converged on any mesh so far (example E).</p></li>
+</ul>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="recipes.html" class="btn btn-neutral float-left" title="Validated solver recipes" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="options.html" class="btn btn-neutral float-right" title="Options added by this fork" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2022, MDO Lab.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

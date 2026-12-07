@@ -1,0 +1,705 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tried and rejected &mdash; ADflow  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../_static/theme_overrides.css?v=f018f831" />
+      <link rel="stylesheet" type="text/css" href="../_static/transition_tables.css?v=3d67bfd3" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../_static/doctools.js?v=9a2dae69"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="prev" title="Developer notes" href="developer.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            ADflow
+              <img src="../_static/MDO_Lab_logo_RTD.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../introduction.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../install.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tutorial.html">Tutorial</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../options.html">Options</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../costFunctions.html">Cost Functions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../costFunctions.html#references">References</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../API.html">pyADflow API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../solvers.html">Solvers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../performance.html">Performance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../devguide.html">Developers Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../verification.html">Verification and Validation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../citation.html">Citation</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Transition models: getting started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="index.html">ADflow with laminar–turbulent transition models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="start_here.html">Start here</a></li>
+<li class="toctree-l1"><a class="reference internal" href="solver_and_options.html">Solver and options</a></li>
+<li class="toctree-l1"><a class="reference internal" href="troubleshooting.html">Troubleshooting: why is my run not converging?</a></li>
+<li class="toctree-l1"><a class="reference internal" href="low_mach.html">Results: low Mach number and laminar bubbles</a></li>
+<li class="toctree-l1"><a class="reference internal" href="validation_overview.html">Does the model give the right answer?</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Transition models: reference</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="models.html">Transition models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="recipes.html">Validated solver recipes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="solver_tuning.html">Solver evidence: why the option set is what it is</a></li>
+<li class="toctree-l1"><a class="reference internal" href="options.html">Options added by this fork</a></li>
+<li class="toctree-l1"><a class="reference internal" href="validation.html">Validation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="verification.html">Verification</a></li>
+<li class="toctree-l1"><a class="reference internal" href="developer.html">Developer notes</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Tried and rejected</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#not-tried-or-without-a-result">Not tried, or without a result</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">ADflow</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Tried and rejected</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/transition/tried_and_rejected.md.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="tried-and-rejected">
+<h1>Tried and rejected<a class="headerlink" href="#tried-and-rejected" title="Link to this heading"></a></h1>
+<p>Ideas, options and settings that were tested during development and are not part of this code or of the
+recommended practice, with what happened and where the evidence is. The purpose is to save the next person
+from repeating them.</p>
+<p>How to read the table:</p>
+<ul class="simple">
+<li><p><strong>Evidence</strong> names the campaign (folder name used in <code class="docutils literal notranslate"><span class="pre">showcase/_manifest_2d.md</span></code> and
+<code class="docutils literal notranslate"><span class="pre">showcase/_manifest_3d.md</span></code>); job numbers are provenance only. “Development log” means the commit messages
+of the development branch, which recorded the test that motivated or rejected an option.</p></li>
+<li><p><strong>Verdict</strong>: <em>removed</em> = option deleted from the code (passing it raises the pyADflow “option not valid”
+error); <em>constant</em> = option deleted, value fixed in the code; <em>kept</em> = still in the code;
+<em>do not use</em> = a setting of an existing option that failed; <em>success</em> = listed because it closes a
+line of failed attempts.</p></li>
+<li><p>Section A covers all 36 options removed from the development branch. Sections B–F are dead ends that
+never were options, or settings of existing options.</p></li>
+<li><p>All tests were run with development builds. Nothing here was repeated on the cleaned branch.</p></li>
+</ul>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Idea / option</p></th>
+<th class="head"><p>What it was meant to fix</p></th>
+<th class="head"><p>What happened</p></th>
+<th class="head"><p>Evidence</p></th>
+<th class="head"><p>Verdict</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>A. Removed options</strong></p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ANKPZStepping</span></code>, with <code class="docutils literal notranslate"><span class="pre">ANKPZCFL0</span></code>, <code class="docutils literal notranslate"><span class="pre">ANKPZGrowthFactor</span></code>, <code class="docutils literal notranslate"><span class="pre">ANKPZSERBeta</span></code>, <code class="docutils literal notranslate"><span class="pre">ANKPZCFLMin</span></code>, <code class="docutils literal notranslate"><span class="pre">ANKPZCFLMax</span></code></p></td>
+<td><p>Replace ADflow’s CFL controller, physicality check and line search by the time stepping of Piotrowski and Zingg: geometric CFL ramp, then switched evolution relaxation, per-node damping, coupling from the first iteration</p></td>
+<td><p>Coupled from free stream under the ramp: limit cycle near 3e-5 driven by one cell at the front; entry into the second-order phase crashed. With a reversible phase switch one case bounced between the two phases around 1e-5 for 26 000 iterations with the CFL on its cap</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">03_convergence_strategy</span></code> (tutorial wing sweeps); development log</p></td>
+<td><p>removed</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ANKPZEndgame</span></code></p></td>
+<td><p>Keep ADflow’s start-up and use the second phase of the above instead of NK for the last orders</p></td>
+<td><p>Tutorial wing (24 000 cells): cheaper than NK from 1e-8 to 1e-14 (about 6 against 180 linear iterations per step). 3D wing, 0.46 M cells: 755 s against 418 s for the standard ladder, with an oscillation at 2–5e-6 (job 1830862). NLF(1)-0416 on the paper’s fine grid: limit cycle at 3e-4 over 53 000 iterations</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">14_nlf_2d_solver_ab</span></code>, <code class="docutils literal notranslate"><span class="pre">03_convergence_strategy</span></code></p></td>
+<td><p>removed: wins only on the smallest mesh</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ANKAlgorithm2Damping</span></code> (as a separate option)</p></td>
+<td><p>Per-node damping of γ and R̅eθt in coupled ANK (P&amp;Z Algorithm 2)</p></td>
+<td><p>Alone it changed nothing on the swept wing. It is needed exactly when γ and R̅eθt are taken out of the global step limit, which then has nothing else bounding them</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">13_nlf0415_swept</span></code>, <code class="docutils literal notranslate"><span class="pre">07_sickle_wing</span></code></p></td>
+<td><p>option removed; the damping runs when <code class="docutils literal notranslate"><span class="pre">ANKTransitionGlobalLambda=False</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">transitionNKAutoDisableTol</span></code></p></td>
+<td><p>Switch the transition-specific NK machinery (column scaling, source-term restriction, per-node damping) off below a residual level, to fall back to the native NK</p></td>
+<td><p>Tripped at two different residual levels; both times the solve diverged one iteration later. Showed that column scaling is needed for the whole NK phase</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">03_convergence_strategy</span></code> (tutorial wing, NK switch test); development log</p></td>
+<td><p>removed</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">transitionNKStallStepTol</span></code>, <code class="docutils literal notranslate"><span class="pre">transitionNKStallCountTrigger</span></code>, <code class="docutils literal notranslate"><span class="pre">transitionNKStallRtolCap</span></code></p></td>
+<td><p>NK stall in which the Eisenstat–Walker rule loosens the linear tolerance exactly when the step is pinned</p></td>
+<td><p>With a cap of 0.05 a frozen residual became a slow crawl; no fast convergence. Never validated on a second case</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">03_convergence_strategy</span></code> (tutorial wing); development log</p></td>
+<td><p>removed</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">transitionRowVolScale</span></code></p></td>
+<td><p>Geometric row scaling of the NK residual after P&amp;Z Eq. 58</p></td>
+<td><p>Stalled the NK linear solve</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">03_convergence_strategy</span></code> (3D plain wing)</p></td>
+<td><p>removed</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">transitionResidualAutoscale</span></code></p></td>
+<td><p>Automatic per-equation row scaling (Eq. 58; the paper gives no formula, so a proxy from residual-norm ratios)</p></td>
+<td><p>Marginal: progressed, with a noisier residual</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">03_convergence_strategy</span></code> (3D plain wing)</p></td>
+<td><p>removed</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">solverStallDiag</span></code>, <code class="docutils literal notranslate"><span class="pre">solverStallDiagStep</span></code></p></td>
+<td><p>Diagnostic print: which variable limited the step, how many cells were damped, whether the CFL cutback was floored</p></td>
+<td><p>Did its job (it showed that γ sets the coupled step in about 99 % of the iterations on the swept wing, see <a class="reference internal" href="developer.html"><span class="std std-doc">developer.md</span></a>). No effect on the solution</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">13_nlf0415_swept</span></code> (job 1820884)</p></td>
+<td><p>removed (diagnostic code, not a failed idea)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">storePsiHistory</span></code>, <code class="docutils literal notranslate"><span class="pre">psiHistoryStep</span></code>, <code class="docutils literal notranslate"><span class="pre">psiHistoryMax</span></code></p></td>
+<td><p>Diagnostic: store adjoint iterates and report how each total derivative converges with the adjoint iterations</p></td>
+<td><p>Worked as a diagnostic. Not needed by any solve</p></td>
+<td><p>development log</p></td>
+<td><p>removed (diagnostic code)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">transitionRestartAlgebraicInit</span></code></p></td>
+<td><p>Start GR from an SA or SA-BCM solution without transition fields, with γ and R̅eθt initialised algebraically instead of γ = 1</p></td>
+<td><p>It worked in 2D: same cd as a cold start; with an SA-BCM donor converged only to 1e-4, S809 α 6° took 114 s against 723 s cold and NLF(1)-0416 α 4° 109 s against 191 s. On a 3D wing the mechanics ran, the gain was not measured (case too easy)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">16_warmstart_from_bcm</span></code></p></td>
+<td><p>removed in the clean-up; not a failed idea. No validated run depends on it</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ANKPhysicalLSTolReTheta</span></code></p></td>
+<td><p>Relative step tolerance for R̅eθt in the segregated turbulence ANK</p></td>
+<td><p>Never varied in a validated run. Until 2026-08-13 it was not connected to the Fortran code (missing from the f2py interface), so every earlier run used 0.99 whatever was passed</p></td>
+<td><p>development log</p></td>
+<td><p>constant 0.99</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">omegaMinGamma</span></code></p></td>
+<td><p>Floor on the step factor of γ in the same check</p></td>
+<td><p>As above</p></td>
+<td><p>development log</p></td>
+<td><p>constant 0.05</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">frozenTransition</span></code></p></td>
+<td><p>Cheaper and more robust adjoint: treat γ and R̅eθt as constants in the adjoint (flow and ν̃ only)</p></td>
+<td><p>First run invalid (preconditioner inconsistent with the operator, 96 of 96 adjoint solves failed, job 1851209). After the fix, the 2D optimisation reached cd −7.0 % where the full adjoint reaches −47.5 %: the transition sensitivities are the main part of the gradient</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">08_optimization/2d_frozentrans_adjoint</span></code></p></td>
+<td><p>removed</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">transitionBCMGamma</span></code></p></td>
+<td><p>Give SA-BCM a memory of the pressure-gradient history: SA-BCM intermittency inside GR, with its threshold scaled by the transported R̅eθt</p></td>
+<td><p>NACA 0012 α sweep: mean cd difference from GR 5.1 %, worse than plain SA-BCM (2.4 %)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">22_sa_g_model</span></code>, <code class="docutils literal notranslate"><span class="pre">08_optimization</span></code> (cross-evaluation)</p></td>
+<td><p>removed</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">transitionLocalReTheta</span></code> (the “SA-G-s” one-equation variant)</p></td>
+<td><p>Drop the R̅eθt equation: onset from the local correlation with a wall-distance-based pressure-gradient parameter</p></td>
+<td><p>Reproduces GR on given shapes (NACA 0012 sweep: mean cd difference 2.5 %) and passed the derivative checks, but shapes optimised with it are rejected by GR: its optimum at 32.60 counts gives 64.39 counts in GR (claimed −51 %, real −7 %). Without R̅eθt transport the optimiser exploits a mild adverse-gradient plateau</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">22_sa_g_model</span></code></p></td>
+<td><p>removed. SA-γ is the one-equation model that is kept</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">transitionReThetaInert</span></code></p></td>
+<td><p>With the variant above, remove the R̅eθt source so that the unused equation costs nothing</p></td>
+<td><p>Only meaningful with <code class="docutils literal notranslate"><span class="pre">transitionLocalReTheta</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">22_sa_g_model</span></code></p></td>
+<td><p>removed with it</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">transitionVortLimScale</span></code></p></td>
+<td><p>Divisor of the vorticity cap of GR as an option (the paper’s value is 20; a larger divisor is a tighter cap, the paper’s remedy for bubble oscillations)</p></td>
+<td><p>On the laminar-bubble stall of row D1: a tighter cap converged only with cd +73 %</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">24_minmodel_2d</span></code> (multipoint tests)</p></td>
+<td><p>constant 20</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">sgammaVortLimiter</span></code>, <code class="docutils literal notranslate"><span class="pre">sgammaVortLimScale</span></code></p></td>
+<td><p>The same cap in the γ production and destruction of SA-γ, against oscillating laminar bubbles</p></td>
+<td><p>cd −3.5 … −7 %, tail of the convergence 2–4× slower; with divisors 20, 5 and 2 no S809 case converged</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">24_minmodel_2d</span></code> (SA-γ bubble tests, job 2178351)</p></td>
+<td><p>removed</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">sgammaSmoothClip</span></code></p></td>
+<td><p>Smooth clip of γ to its bounds instead of min/max, as a possible source of the residual plateau</p></td>
+<td><p>Same plateau as the control (1.2e-2 in the γ residual on NLF(1)-0416 α −5°). The build that introduced it failed the forward/reverse dot product in one block</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">10_tmr_flatplate</span></code> (SA-γ calibration, job 2165256)</p></td>
+<td><p>removed</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">sgammaLamSmoothP</span></code></p></td>
+<td><p>Sharpness of the smooth clip of the pressure-gradient parameter λ</p></td>
+<td><p>Softening this clip alone left the plateau; the cap inside F_PG is the one that matters (kept as <code class="docutils literal notranslate"><span class="pre">sgammaFPGSmoothP</span></code>)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">24_minmodel_2d</span></code> (job 2167349)</p></td>
+<td><p>constant 300</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">sgammaProdVorticity</span></code></p></td>
+<td><p>Vorticity instead of strain rate in the γ production, reported as more stable near laminar bubbles</p></td>
+<td><p>First job: NACA 0012 and NLF(1)-0416 α 5° converged, NLF α −5° and every S809 case did not. Follow-up over the smoothing sharpness: 0 of 16 converged (limit cycles at 6.4–7.4 orders), cd +0 … +1.6 %</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">24_minmodel_2d</span></code> (jobs 2178351, 2179967)</p></td>
+<td><p>removed</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">sgammaCTU1</span></code>, <code class="docutils literal notranslate"><span class="pre">sgammaCTU2</span></code>, <code class="docutils literal notranslate"><span class="pre">sgammaCTU3</span></code></p></td>
+<td><p>Constants of the Re_θc correlation as options</p></td>
+<td><p>Only ever changed to switch the pressure-gradient function off as a diagnostic (which removed the plateau on NLF α −5° and identified F_PG as its cause). Not a calibration that was adopted</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">10_tmr_flatplate</span></code> (job 2165256)</p></td>
+<td><p>constants 163 / 1002.25 / 1.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>B. Solver settings, GR</strong></p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>NK engaged early (<code class="docutils literal notranslate"><span class="pre">NKSwitchTol</span></code> 1e-5 or 1e-6)</p></td>
+<td><p>Finish with Newton</p></td>
+<td><p>Pins at step 0.00 near 1e-6 on a 3D wing mesh family; in 2D grinds at a fixed step and stops near 6 orders; in one optimisation 96 of 99 solves were flagged as failed</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">08_optimization</span></code>, <code class="docutils literal notranslate"><span class="pre">24_minmodel_2d</span></code></p></td>
+<td><p>do not use; see <a class="reference internal" href="recipes.html"><span class="std std-doc">recipes.md</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p>Looser NK line search (Armijo 1e-4, turbulence pre-limit 5.0)</p></td>
+<td><p>NK steps stuck at the minimum step</p></td>
+<td><p>Diverged one iteration after NK engaged (NK has no density / energy physicality check)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">03_convergence_strategy</span></code>; development log</p></td>
+<td><p>do not use; <code class="docutils literal notranslate"><span class="pre">NKLSRelax</span></code> stops at 1e-3 / 3.0</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">NKUseEW=False</span></code> with <code class="docutils literal notranslate"><span class="pre">NKLinearSolveTol</span></code> 0.3; <code class="docutils literal notranslate"><span class="pre">NKJacobianLag</span></code> 5</p></td>
+<td><p>Deep NK stall below 5e-9</p></td>
+<td><p>Linear residual still 0.998; no effect. The limit is the preconditioner</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">03_convergence_strategy</span></code> (3D plain wing)</p></td>
+<td><p>no effect</p></td>
+</tr>
+<tr class="row-odd"><td><p>ILU fill 3 for the ANK / NK preconditioner</p></td>
+<td><p>Stronger preconditioner</p></td>
+<td><p>Worse: NK linear residual 0.996 where fill 2 gives 0.76; out of memory on large meshes. In 2D a stronger ANK preconditioner (overlap 2, fill 3, 2 inner iterations) was 2.2–2.7× slower for every model</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">03_convergence_strategy</span></code>, <code class="docutils literal notranslate"><span class="pre">24_minmodel_2d</span></code></p></td>
+<td><p>do not use; keep fill 2</p></td>
+</tr>
+<tr class="row-even"><td><p>Several preconditioner settings changed at once</p></td>
+<td><p>Deep NK stall</p></td>
+<td><p>First step multiplied the transition residual by 125</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">03_convergence_strategy</span></code></p></td>
+<td><p>change one setting at a time</p></td>
+</tr>
+<tr class="row-odd"><td><p>Line-search tolerances 2.0 / 0.7 instead of 1.5 / 0.5</p></td>
+<td><p>Step collapse in coupled ANK</p></td>
+<td><p>Identical results</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">03_convergence_strategy</span></code></p></td>
+<td><p>no effect beyond 1.5 / 0.5</p></td>
+</tr>
+<tr class="row-even"><td><p>Per-cell damping inside the coupled-ANK physicality check</p></td>
+<td><p>γ limiting the global step</p></td>
+<td><p>Tried and reverted at the time (global step was better); later reintroduced as the separate per-node damping of <code class="docutils literal notranslate"><span class="pre">ANKTransitionGlobalLambda=False</span></code></p></td>
+<td><p>development log</p></td>
+<td><p>superseded</p></td>
+</tr>
+<tr class="row-odd"><td><p>Early coupling on the plain 3D wing (1e-2, 1e-4)</p></td>
+<td><p>Faster convergence</p></td>
+<td><p>Stagnated on that wing (scalar dissipation, no stall switch); 1e-5 was best there. With matrix dissipation and the stall switch, the recommended 3D set couples at 1e-2</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">03_convergence_strategy</span></code></p></td>
+<td><p>case dependent</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ANKCoupledSwitchTol</span></code> equal to <code class="docutils literal notranslate"><span class="pre">NKSwitchTol</span></code></p></td>
+<td><p>—</p></td>
+<td><p>Coupled ANK silently never ran</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">07_sickle_wing</span></code></p></td>
+<td><p>do not use</p></td>
+</tr>
+<tr class="row-odd"><td><p>Coupled-ANK level 5e-4 on the sickle wing; the swept-wing recipe with NK; <code class="docutils literal notranslate"><span class="pre">eddyVisInfRatio</span></code> alone; <code class="docutils literal notranslate"><span class="pre">ANKCFLMinCap</span></code> alone</p></td>
+<td><p>Sickle-wing convergence</p></td>
+<td><p>Diverged in ANK (one cell); 5.11 orders with R̅eθt stuck; step 0.01 throughout for the last two</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">07_sickle_wing</span></code></p></td>
+<td><p>superseded by the recipe <code class="docutils literal notranslate"><span class="pre">gr_3d_crossflow_sickle</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>CFL-floor cap, line-search geometry, γ out of the global step, differencing-step options, unit column scaling, tighter linear tolerance, on the swept wing</p></td>
+<td><p>Plateau near 1e-5 with matrix dissipation</p></td>
+<td><p>All acted as designed and moved nothing; the binding constraint was <code class="docutils literal notranslate"><span class="pre">ANKCFLLimit</span></code> (1e6 → 1e8 fixed it). Tightening the linear tolerance alone reached only about 1e-5</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">13_nlf0415_swept</span></code></p></td>
+<td><p>options kept (two are used by the sickle recipe); raise the CFL ceiling first</p></td>
+</tr>
+<tr class="row-odd"><td><p>Default ladder with matrix dissipation on the swept wing</p></td>
+<td><p>—</p></td>
+<td><p>NK stalled at 4–5.5 orders at all 6 Reynolds numbers (job 1818254)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">13_nlf0415_swept</span></code></p></td>
+<td><p>superseded by <code class="docutils literal notranslate"><span class="pre">gr_3d_crossflow_swept</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Reynolds-number continuation from a converged state; restart from a scalar-dissipation solution</p></td>
+<td><p>Swept-wing convergence</p></td>
+<td><p>Residual grew by 1e6; limit cycle or drift</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">13_nlf0415_swept</span></code></p></td>
+<td><p>do not use</p></td>
+</tr>
+<tr class="row-odd"><td><p>Stock ladder (coupled 1e-5, second order 1e-6) with matrix dissipation in 2D</p></td>
+<td><p>—</p></td>
+<td><p>Without the stall switch the second-order stage never starts; S809 stalls near 2e-5. With the stall switch the same ladder converged all 23 low-Mach 2D cases</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">12_paper_conditions</span></code></p></td>
+<td><p>use <code class="docutils literal notranslate"><span class="pre">gr_2d_matrix</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Matrix dissipation with all solver defaults (S809)</p></td>
+<td><p>—</p></td>
+<td><p>Failed at all 13 angles (1.3–2.9 orders)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">12_paper_conditions</span></code></p></td>
+<td><p>use the recipe</p></td>
+</tr>
+<tr class="row-odd"><td><p>Single-precision restart files</p></td>
+<td><p>—</p></td>
+<td><p>The transition front is truncated; no restarted run converged; all numbers of that series invalid</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">07_sickle_wing</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">solutionPrecision=&quot;double&quot;</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Smaller Krylov subspace or ILU fill to fit a large mesh on one node</p></td>
+<td><p>Memory</p></td>
+<td><p>Still out of memory: the coupled Jacobian dominates</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">07_sickle_wing</span></code></p></td>
+<td><p>add nodes</p></td>
+</tr>
+<tr class="row-odd"><td><p>Convergence target 1e-10 with a hard time limit</p></td>
+<td><p>—</p></td>
+<td><p>6 × 2 h of NK lost with nothing written (job 1819103)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">13_nlf0415_swept</span></code></p></td>
+<td><p>stop with SIGUSR2</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>C. Discretisation and boundary conditions</strong></p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">eddyVisInfRatio</span></code> at the ADflow default 0.009, or 0.21 (ν̃∞ = 3ν)</p></td>
+<td><p>—</p></td>
+<td><p>Laminar region lost: +8 … +28 counts on the polars at 0.009; +45 … 60 % cd at 0.21 (S809 α 2°: 65.44 → 95.01)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">12_paper_conditions</span></code>, <code class="docutils literal notranslate"><span class="pre">24_minmodel_2d</span></code></p></td>
+<td><p>do not use for transition</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">eddyVisInfRatio</span></code> 1e-7 for GR on S809</p></td>
+<td><p>—</p></td>
+<td><p>Laminar-bubble limit cycle</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">24_minmodel_2d</span></code></p></td>
+<td><p>use 2.79e-7</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">acousticScaleFactor</span></code> equal to the Mach number</p></td>
+<td><p>Low-speed accuracy of scalar dissipation</p></td>
+<td><p>About 3× more iterations; GR limit cycles on S809; many optimisation solves hit the iteration cap</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">24_minmodel_2d</span></code></p></td>
+<td><p>use 1.0</p></td>
+</tr>
+<tr class="row-even"><td><p>Scalar <code class="docutils literal notranslate"><span class="pre">vis4</span></code> halved</p></td>
+<td><p>Less dissipation</p></td>
+<td><p>Limit cycle (2D); on the swept wing <code class="docutils literal notranslate"><span class="pre">vis4</span></code> 0.001 left ANK stuck at CFL about 24</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">12_paper_conditions</span></code>, <code class="docutils literal notranslate"><span class="pre">13_nlf0415_swept</span></code></p></td>
+<td><p>do not use</p></td>
+</tr>
+<tr class="row-odd"><td><p>Scalar <code class="docutils literal notranslate"><span class="pre">vis4</span></code> doubled</p></td>
+<td><p>—</p></td>
+<td><p>−2.3 counts, wrong size and sign</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">12_paper_conditions</span></code></p></td>
+<td><p>do not use</p></td>
+</tr>
+<tr class="row-even"><td><p>Scalar dissipation for crossflow</p></td>
+<td><p>—</p></td>
+<td><p>Converges, shows no crossflow front</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">13_nlf0415_swept</span></code></p></td>
+<td><p>use matrix dissipation</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">vis4</span></code> 0.01 with matrix dissipation on the sickle wing</p></td>
+<td><p>—</p></td>
+<td><p>Only a coarse-mesh effect (cd −12 % on the coarsest level, 1–2 % above), at the cost of convergence</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">07_sickle_wing</span></code></p></td>
+<td><p>do not use</p></td>
+</tr>
+<tr class="row-even"><td><p>λ_θ clamp removed</p></td>
+<td><p>Follow the paper literally</p></td>
+<td><p>Stall near 1e-4, cd +38 counts away from the paper</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">12_paper_conditions</span></code></p></td>
+<td><p>clamp kept</p></td>
+</tr>
+<tr class="row-odd"><td><p>Streamwise-biased S809 mesh</p></td>
+<td><p>—</p></td>
+<td><p>Never converged (1e-4 … 1e-3) over 16 recipes, about 136 runs</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">12_paper_conditions</span></code></p></td>
+<td><p>abandoned</p></td>
+</tr>
+<tr class="row-even"><td><p>Reference values <code class="docutils literal notranslate"><span class="pre">liftIndex</span></code> 3, <code class="docutils literal notranslate"><span class="pre">areaRef</span></code> 1.0 on an extruded 2D mesh</p></td>
+<td><p>—</p></td>
+<td><p>cl = 0 at every angle; coefficients worthless</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">12_paper_conditions</span></code></p></td>
+<td><p>set-up error</p></td>
+</tr>
+<tr class="row-odd"><td><p>Swept wing: <code class="docutils literal notranslate"><span class="pre">reynoldsLength</span></code> √2</p></td>
+<td><p>—</p></td>
+<td><p>Every run a factor √2 low in Reynolds number</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">13_nlf0415_swept</span></code></p></td>
+<td><p>use the chord normal to the leading edge (1.0)</p></td>
+</tr>
+<tr class="row-even"><td><p>Sickle wing, in-house meshes with half the paper’s chordwise resolution (table read as points around the section instead of per surface)</p></td>
+<td><p>—</p></td>
+<td><p>Lower surface trips at x/c 0.05–0.1 instead of about 0.35; cd changes by −43 % once corrected. Round-tip variant: stalls at 6.2 orders on the fine level</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">07_sickle_wing</span></code></p></td>
+<td><p>superseded by the authors’ grid</p></td>
+</tr>
+<tr class="row-odd"><td><p>Crossflow as the cause of that early trip</p></td>
+<td><p>—</p></td>
+<td><p>An on/off comparison says no (job 1800760)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">07_sickle_wing</span></code></p></td>
+<td><p>rejected</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>D. GR on laminar-bubble shapes (matrix dissipation)</strong></p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>D1. Stall at a residual of 1–2e-5 on optimised shapes at Tu 0.3 %: softer onset constants; larger <code class="docutils literal notranslate"><span class="pre">epsShear</span></code>; lower ANK linear tolerance; CFL caps; damped Newton</p></td>
+<td><p>Residual wandering at 1.1–2e-5 with cd 46–49 counts, from free stream (jobs 2215275, 2217571)</p></td>
+<td><p>None converged</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">24_minmodel_2d</span></code> (multipoint tests)</p></td>
+<td><p>rejected</p></td>
+</tr>
+<tr class="row-even"><td><p>Tighter vorticity cap on the same case</p></td>
+<td><p>as D1</p></td>
+<td><p>Converged only with cd +73 %</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">24_minmodel_2d</span></code> (multipoint tests)</p></td>
+<td><p>rejected; see <code class="docutils literal notranslate"><span class="pre">transitionVortLimScale</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">transitionArtVisc</span></code> on the same case</p></td>
+<td><p>as D1</p></td>
+<td><p>c ≥ 3 converges with cd +34 %; c = 2: +24 % and 5.6e-6 after 30 000 iterations; c ≤ 1: no convergence</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">24_minmodel_2d</span></code> (multipoint tests)</p></td>
+<td><p>option kept, experimental; not a fix</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ANKSecondOrdSwitchTol=1e-4</span></code> (second-order stage before coupling at 1e-5)</p></td>
+<td><p>as D1</p></td>
+<td><p><strong>Converged to 1e-8</strong>, cd 47.34 counts on the test shape (jobs 2219449, 2219697)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">24_minmodel_2d</span></code></p></td>
+<td><p>success: recipe <code class="docutils literal notranslate"><span class="pre">gr_2d_matrix_opt</span></code> in <a class="reference internal" href="recipes.html"><span class="std std-doc">recipes.md</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>E. SA-γ</strong></p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>Coupled ANK</p></td>
+<td><p>Faster convergence</p></td>
+<td><p>Pins the step (job 1942269)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">24_minmodel_2d</span></code></p></td>
+<td><p>never couple (<code class="docutils literal notranslate"><span class="pre">sgamma_2d</span></code>)</p></td>
+</tr>
+<tr class="row-odd"><td><p>Tanh onset as a robustness fix</p></td>
+<td><p>Non-converging polar points</p></td>
+<td><p>Not more robust in general: it exchanges the cases that fail (12 of 16 converged with either form)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">24_minmodel_2d</span></code></p></td>
+<td><p>option kept; not the default</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">sgammaArtVisc</span></code> 100</p></td>
+<td><p>Limit cycles on bubbles</p></td>
+<td><p>cd +3.5 … +4.5 %. At c = 10: 3 of 4 cases close, S809 α 8° stays at 1.4e-5, cd −1.4 … −3.7 %</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">24_minmodel_2d</span></code></p></td>
+<td><p>100 rejected; option kept, not part of the baseline model</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">sgammaFPGSmoothP</span></code> 20</p></td>
+<td><p>Plateau from the F_PG cap</p></td>
+<td><p>Converges, but too wide a blend: cd +3.7 %. 150 converges at +0.1 %; 100 did not converge</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">24_minmodel_2d</span></code> (job 2167349)</p></td>
+<td><p>20 rejected; default stays 300 pending recalibration (provisional)</p></td>
+</tr>
+<tr class="row-even"><td><p>Any smoothing sharpness with strain rate in the production</p></td>
+<td><p>S809 α 8–9°</p></td>
+<td><p>No setting converged these cases</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">24_minmodel_2d</span></code> (jobs 2167349, 2178154)</p></td>
+<td><p>open</p></td>
+</tr>
+<tr class="row-odd"><td><p>Field-split adjoint preconditioner</p></td>
+<td><p>Adjoint cost</p></td>
+<td><p>7–10× the GR iteration count</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">24_minmodel_2d</span></code></p></td>
+<td><p>use additive Schwarz + GMRES</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>F. SA-BCM, adjoint and optimisation</strong></p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>NK with a fixed step for SA-BCM</p></td>
+<td><p>Convergence</p></td>
+<td><p>Converges to a different state (cd 86 instead of 65.8 counts)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">24_minmodel_2d</span></code></p></td>
+<td><p>ANK only</p></td>
+</tr>
+<tr class="row-even"><td><p>Coupled ANK for SA-BCM</p></td>
+<td><p>Convergence</p></td>
+<td><p>NaN on NLF(1)-0416 (older SA-BCM code)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">15_sabcm_polars</span></code></p></td>
+<td><p>do not use</p></td>
+</tr>
+<tr class="row-odd"><td><p>Local pressure-gradient sensors, wall-pressure sensor, integral (Thwaites) criteria in SA-BCM</p></td>
+<td><p>Make SA-BCM optima hold in GR</p></td>
+<td><p>None reproduced GR</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">22_sa_g_model</span></code>, <code class="docutils literal notranslate"><span class="pre">08_optimization</span></code> (cross-evaluation)</p></td>
+<td><p>rejected</p></td>
+</tr>
+<tr class="row-even"><td><p>Multipoint optimisation as a repair for SA-BCM; adversarial optimisation</p></td>
+<td><p>Same</p></td>
+<td><p>Multipoint does not rescue it; the adversarial runs could not open or close the gap</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">08_optimization</span></code>, <code class="docutils literal notranslate"><span class="pre">24_minmodel_2d</span></code></p></td>
+<td><p>rejected</p></td>
+</tr>
+<tr class="row-odd"><td><p>SA-BCM article optimum (46.13 counts with <code class="docutils literal notranslate"><span class="pre">vis4</span></code> 0.0156)</p></td>
+<td><p>—</p></td>
+<td><p>84.64 counts with <code class="docutils literal notranslate"><span class="pre">vis4</span></code> 0.01 in SA-BCM itself: a dissipation artefact</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">24_minmodel_2d</span></code></p></td>
+<td><p>removed from the argument; see <a class="reference internal" href="validation.html"><span class="std std-doc">validation.md</span></a></p></td>
+</tr>
+<tr class="row-even"><td><p>GMRES with a small adjoint subspace (50)</p></td>
+<td><p>Memory</p></td>
+<td><p>Limit cycle at restart, never converges; LGMRES converges</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">02_adjoint_checks</span></code> (job 1844046)</p></td>
+<td><p>use LGMRES when the subspace must shrink</p></td>
+</tr>
+<tr class="row-odd"><td><p>Field split with <code class="docutils literal notranslate"><span class="pre">adjointSubspaceSize</span></code> ≤ 200</p></td>
+<td><p>Memory</p></td>
+<td><p>Always stagnates, also with LGMRES</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">02_adjoint_checks</span></code></p></td>
+<td><p>keep 400</p></td>
+</tr>
+<tr class="row-even"><td><p>Additive field split; 4-block split</p></td>
+<td><p>Adjoint cost</p></td>
+<td><p>Additive never faster than multiplicative; 4 blocks tie with 3 (±2–3 %)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">02_adjoint_checks</span></code></p></td>
+<td><p>options kept; defaults multiplicative, 3</p></td>
+</tr>
+<tr class="row-odd"><td><p>Field split for plain SA</p></td>
+<td><p>Adjoint cost</p></td>
+<td><p>No gain without transported transition variables</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">02_adjoint_checks</span></code> (job 1844954)</p></td>
+<td><p>default only for GR and SA-γ</p></td>
+</tr>
+<tr class="row-even"><td><p>Field split on the 13.7 M-cell optimisation mesh</p></td>
+<td><p>Adjoint cost</p></td>
+<td><p>3.8–5.1× faster than additive Schwarz but +53 % memory; did not fit the allocation used for the optimisation (4 out-of-memory jobs)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">02_adjoint_checks</span></code>, <code class="docutils literal notranslate"><span class="pre">08_optimization</span></code></p></td>
+<td><p>additive Schwarz + GMRES on that mesh</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">L2Convergence</span></code> 5e-8 in optimisation</p></td>
+<td><p>Cost</p></td>
+<td><p>cd repeatable only to about 7e-7; the optimiser wandered in noise from iteration 100 to 155 (job 1801548)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">08_optimization</span></code></p></td>
+<td><p>use 1e-8</p></td>
+</tr>
+<tr class="row-even"><td><p>NK at 1e-6 with a 1e-10 target at Tu 0.5 % (2D optimisation)</p></td>
+<td><p>—</p></td>
+<td><p>Every cold solve stalls near 3e-6 (jobs 1926960, 1927079)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">08_optimization</span></code></p></td>
+<td><p>superseded by <code class="docutils literal notranslate"><span class="pre">gr_2d_scalar</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Coarse meshes for the optimisation</p></td>
+<td><p>Cost</p></td>
+<td><p>Less gain than the finest mesh: −32.6 % and −35.2 % on two coarse levels against −49.6 %</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">24_minmodel_2d</span></code></p></td>
+<td><p>rejected</p></td>
+</tr>
+<tr class="row-even"><td><p>Multipoint with a clean-air point (Tu 0.07 %)</p></td>
+<td><p>Robust design</p></td>
+<td><p>The GR point failed 40 of 69 solves; no steady GR solution below Tu 0.25 % on the laminar optimum</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">24_minmodel_2d</span></code></p></td>
+<td><p>rejected</p></td>
+</tr>
+<tr class="row-odd"><td><p>Single-point optimisations at Tu 0.8 %</p></td>
+<td><p>—</p></td>
+<td><p>Cancelled at start: at high Tu the criteria converge at once and leave little to explore</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">24_minmodel_2d</span></code></p></td>
+<td><p>not pursued</p></td>
+</tr>
+<tr class="row-even"><td><p>FFD box built from wrongly decoded surface points</p></td>
+<td><p>—</p></td>
+<td><p>The box did not cover the wall</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">08_optimization</span></code></p></td>
+<td><p>set-up error</p></td>
+</tr>
+</tbody>
+</table>
+<section id="not-tried-or-without-a-result">
+<h2>Not tried, or without a result<a class="headerlink" href="#not-tried-or-without-a-result" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Idea</p></th>
+<th class="head"><p>Why it is listed</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Time-accurate run of a case that stalls in steady mode</p></td>
+<td><p>Would tell whether the laminar-bubble stalls are physical unsteadiness. One attempt gave no result: the dual-time coupled ANK never accepted a step (<a class="reference internal" href="solver_tuning.html"><span class="std std-doc">solver_tuning.md</span></a>, section 7)</p></td>
+</tr>
+<tr class="row-odd"><td><p>More inner / outer preconditioner iterations for NK</p></td>
+<td><p>The only untested lever on the deep-NK stall that costs no memory</p></td>
+</tr>
+<tr class="row-even"><td><p>Continuation in Tu or in <code class="docutils literal notranslate"><span class="pre">transitionArtVisc</span></code> from a converged neighbour</p></td>
+<td><p>Prepared for the case of row D1; no result recorded</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="developer.html" class="btn btn-neutral float-left" title="Developer notes" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2022, MDO Lab.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

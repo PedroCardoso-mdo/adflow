@@ -1,0 +1,368 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Troubleshooting: why is my run not converging? &mdash; ADflow  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../_static/theme_overrides.css?v=f018f831" />
+      <link rel="stylesheet" type="text/css" href="../_static/transition_tables.css?v=3d67bfd3" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../_static/doctools.js?v=9a2dae69"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Results: low Mach number and laminar bubbles" href="low_mach.html" />
+    <link rel="prev" title="Solver and options" href="solver_and_options.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            ADflow
+              <img src="../_static/MDO_Lab_logo_RTD.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../introduction.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../install.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tutorial.html">Tutorial</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../options.html">Options</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../costFunctions.html">Cost Functions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../costFunctions.html#references">References</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../API.html">pyADflow API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../solvers.html">Solvers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../performance.html">Performance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../devguide.html">Developers Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../verification.html">Verification and Validation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../citation.html">Citation</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Transition models: getting started</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="index.html">ADflow with laminar–turbulent transition models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="start_here.html">Start here</a></li>
+<li class="toctree-l1"><a class="reference internal" href="solver_and_options.html">Solver and options</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Troubleshooting: why is my run not converging?</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#is-it-actually-not-converged">0. Is it actually not converged?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#the-run-diverges-or-crashes-in-the-first-iterations">1. The run diverges or crashes in the first iterations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#the-residual-stalls">2. The residual stalls</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#other-cases-cfl-ceiling-nk-crossflow-large-3d-meshes">Other cases: CFL ceiling, NK, crossflow, large 3D meshes</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#three-checks-that-settle-most-doubts">3. Three checks that settle most doubts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#when-the-forces-are-good-enough-before-the-residual-is">4. When the forces are good enough before the residual is</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#stopping-a-run">5. Stopping a run</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#restarting-a-stalled-run">6. Restarting a stalled run</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#where-the-evidence-is">7. Where the evidence is</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="low_mach.html">Results: low Mach number and laminar bubbles</a></li>
+<li class="toctree-l1"><a class="reference internal" href="validation_overview.html">Does the model give the right answer?</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Transition models: reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="models.html">Transition models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="recipes.html">Validated solver recipes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="solver_tuning.html">Solver evidence: why the option set is what it is</a></li>
+<li class="toctree-l1"><a class="reference internal" href="options.html">Options added by this fork</a></li>
+<li class="toctree-l1"><a class="reference internal" href="validation.html">Validation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="verification.html">Verification</a></li>
+<li class="toctree-l1"><a class="reference internal" href="developer.html">Developer notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tried_and_rejected.html">Tried and rejected</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">ADflow</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Troubleshooting: why is my run not converging?</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/transition/troubleshooting.md.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="troubleshooting-why-is-my-run-not-converging">
+<h1>Troubleshooting: why is my run not converging?<a class="headerlink" href="#troubleshooting-why-is-my-run-not-converging" title="Link to this heading"></a></h1>
+<p>Work through this page from the top. Each problem is described by what the log shows, the cause, and
+what to change. Change <strong>one</strong> thing at a time, and restart from the last saved volume
+(<code class="docutils literal notranslate"><span class="pre">restartFile</span></code>, double precision) rather than from the free stream: a restart costs minutes, a cold start
+hours.</p>
+<p>Before anything else, make sure the run can be diagnosed:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">monitorVariables</span></code> must contain <code class="docutils literal notranslate"><span class="pre">resturb</span></code> and <code class="docutils literal notranslate"><span class="pre">totalr</span></code>. Without the per-equation <code class="docutils literal notranslate"><span class="pre">Res</span></code> columns, none of
+the diagnoses below can be made.</p></li>
+<li><p>Look at the <strong>last 50–100 iterations</strong>, not the last line.</p></li>
+<li><p><a class="reference internal" href="solver_and_options.html"><span class="std std-doc">solver_and_options.md</span></a> explains the log columns.</p></li>
+</ul>
+<p><img alt="Decision tree" src="../_images/troubleshooting_tree.png" /></p>
+<section id="is-it-actually-not-converged">
+<h2>0. Is it actually not converged?<a class="headerlink" href="#is-it-actually-not-converged" title="Link to this heading"></a></h2>
+<p>Three situations look like failures and are not.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>What you see</p></th>
+<th class="head"><p>What it is</p></th>
+<th class="head"><p>What to do</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>After <code class="docutils literal notranslate"><span class="pre">ANK</span> <span class="pre">stall</span> <span class="pre">switch:</span> <span class="pre">...</span> <span class="pre">-&gt;</span> <span class="pre">characteristic</span> <span class="pre">time</span> <span class="pre">step</span> <span class="pre">off</span></code>, the residual sits at 4–6 orders for 100+ iterations; steps 1.00, CFL rising slowly</p></td>
+<td><p>The plateau before the final drop. A 3D wing waited 165 iterations there, then gained 7 orders in 140</p></td>
+<td><p><strong>Wait.</strong> Stop only when the CFL has stopped rising <strong>and</strong> γ, R̅eθt no longer change</p></td>
+</tr>
+<tr class="row-odd"><td><p>Total residual at 8 orders, run continues</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">turbL2Convergence</span></code> gate not met yet: a transition equation is still above its own target</p></td>
+<td><p>2D: let it run. 3D: use <code class="docutils literal notranslate"><span class="pre">turbL2Convergence=0</span></code>; stop with <code class="docutils literal notranslate"><span class="pre">scancel</span> <span class="pre">--signal=USR2</span></code> (the solution is saved)</p></td>
+</tr>
+<tr class="row-even"><td><p>Early <code class="docutils literal notranslate"><span class="pre">CANK</span></code> with <code class="docutils literal notranslate"><span class="pre">bind=gamma</span></code>, Step &lt; 1</p></td>
+<td><p>Normal start of the coupled phase: γ near the front limits the step</p></td>
+<td><p>Wait; it releases by itself</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="the-run-diverges-or-crashes-in-the-first-iterations">
+<h2>1. The run diverges or crashes in the first iterations<a class="headerlink" href="#the-run-diverges-or-crashes-in-the-first-iterations" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>What you see</p></th>
+<th class="head"><p>Cause</p></th>
+<th class="head"><p>What to do</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>NaN, negative density or pressure in the first 10–50 iterations</p></td>
+<td><p>Mesh: negative or nearly flat cells, or first-cell y⁺ far above 1</p></td>
+<td><p>Check the mesh (pyHyp log: minimum quality; <code class="docutils literal notranslate"><span class="pre">cgns_utils</span></code> negative volumes). y⁺ must be below 1 for transition</p></td>
+</tr>
+<tr class="row-odd"><td><p>Fully turbulent result (Cf high everywhere, γ = 1 everywhere)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">eddyVisInfRatio</span></code> at the ADflow default (9e-3)</p></td>
+<td><p>Set it as in the option set (2.79e-7 for GR)</p></td>
+</tr>
+<tr class="row-even"><td><p>Diverges in the first iterations, while the CFL grows</p></td>
+<td><p>Start-up CFL too large for the mesh</p></td>
+<td><p>Check that <code class="docutils literal notranslate"><span class="pre">ANKCFLLimit</span></code> is 1e8 (option set). Then lower the start-up CFL <code class="docutils literal notranslate"><span class="pre">ANKCFL0</span></code> (default 5), for example to 1</p></td>
+</tr>
+<tr class="row-odd"><td><p>Crash at start-up with an option error on <code class="docutils literal notranslate"><span class="pre">ANKCharTimeStepType</span></code></p></td>
+<td><p>Python’s <code class="docutils literal notranslate"><span class="pre">None</span></code> was passed instead of the string <code class="docutils literal notranslate"><span class="pre">&quot;None&quot;</span></code></p></td>
+<td><p>Write <code class="docutils literal notranslate"><span class="pre">options[&quot;ANKCharTimeStepType&quot;]</span> <span class="pre">=</span> <span class="pre">&quot;None&quot;</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="the-residual-stalls">
+<h2>2. The residual stalls<a class="headerlink" href="#the-residual-stalls" title="Link to this heading"></a></h2>
+<p>Find the row that matches. Phases (<code class="docutils literal notranslate"><span class="pre">ANK</span></code>, <code class="docutils literal notranslate"><span class="pre">CANK</span></code>, <code class="docutils literal notranslate"><span class="pre">CSANK</span></code>) are the <code class="docutils literal notranslate"><span class="pre">Iter</span> <span class="pre">Type</span></code> column.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>What the log shows</p></th>
+<th class="head"><p>Cause</p></th>
+<th class="head"><p>What to change</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ANK</span></code> or <code class="docutils literal notranslate"><span class="pre">CANK</span></code>, CFL at the limit, Step 1.00, residual flat <strong>just above</strong> a switch level (1e-5, 2e-6…), cd moving in the 3rd–4th digit</p></td>
+<td><p>A transition equation cycles; the next phase never starts because its threshold is never reached</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ANKStallSwitchIters=40</span></code> (in the recommended set)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">CSANK</span></code>, CFL 1e8, Step 1.00, Lin Res ~0.05, ρ residual wandering at 7–8 orders, cd fixed to 0.01 count</p></td>
+<td><p>Floor caused by the low-Mach time step in cells with no velocity (laminar bubble)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ANKStallSwitchCharOff=True</span></code>. For a run already there: restart with <code class="docutils literal notranslate"><span class="pre">ANKCharTimeStepType=&quot;None&quot;</span></code> (+6.6 orders, cd unchanged)</p></td>
+</tr>
+<tr class="row-even"><td><p>cd oscillates by counts with a regular period; bubble visible in Cf</p></td>
+<td><p>The global step limit makes the bubble cycle</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ANKTransitionGlobalLambda=False</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>CFL halving every iteration deep in the solve, Lin Res just above 0.1</p></td>
+<td><p>CFL controller reacting to inexact linear solves</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ANKLinResMax=0.9</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Steps 0.01–0.3 for many iterations in the coupled phases</p></td>
+<td><p>γ at the transition front limits the global step</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ANKTransitionGlobalLambda=False</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>γ residual constant to 3–4 digits, total residual flat at 4–7 orders</p></td>
+<td><p>Cells clipped at γ = 1e-10</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">srcDtDeactivateIters</span></code> must not be 0 (200 in 3D); the build must contain commit 4379375d (see the git banner)</p></td>
+</tr>
+<tr class="row-even"><td><p>Residual between 4 and 5.5 orders with a period of 12–15 iterations <strong>at every CFL</strong>; forces constant to 0.2 count</p></td>
+<td><p>The transition decision sits on its threshold in a few cells: the mesh is too coarse along the chord in a bubble</p></td>
+<td><p>No solver option fixes it. Refine the mesh along the chord in the bubble: about 8 cells along a bubble cycled, 2.5 times finer converged. See <a class="reference internal" href="low_mach.html"><span class="std std-doc">low_mach.md</span></a>, §2</p></td>
+</tr>
+</tbody>
+</table>
+<section id="other-cases-cfl-ceiling-nk-crossflow-large-3d-meshes">
+<h3>Other cases: CFL ceiling, NK, crossflow, large 3D meshes<a class="headerlink" href="#other-cases-cfl-ceiling-nk-crossflow-large-3d-meshes" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>What the log shows</p></th>
+<th class="head"><p>Cause</p></th>
+<th class="head"><p>What to change</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>CFL equal to <code class="docutils literal notranslate"><span class="pre">ANKCFLLimit</span></code>, Step 1.00, healthy Lin Res, no progress</p></td>
+<td><p>The CFL ceiling is saturated</p></td>
+<td><p>Raise <code class="docutils literal notranslate"><span class="pre">ANKCFLLimit</span></code> to 1e8. A tighter linear tolerance does not help</p></td>
+</tr>
+<tr class="row-odd"><td><p>NK at step 0.00, residual creeping in the 12th digit</p></td>
+<td><p>NK engaged too early</p></td>
+<td><p>Restart with <code class="docutils literal notranslate"><span class="pre">useNKSolver=False</span></code>; on a 3D wing this closed the last order in 2–27 iterations</p></td>
+</tr>
+<tr class="row-even"><td><p>Residual flat near 1–2e-5 on a shape with a laminar bubble (GR, matrix)</p></td>
+<td><p>Second order starts too late</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ANKSecondOrdSwitchTol=1e-4</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Flat plateau for hours on a crossflow case, Step 1.00, Lin Res about 0.05</p></td>
+<td><p>The crossflow front still settling: the sickle wing sat at 4.8 orders for about 15 h, then dropped 20× in 80 iterations</p></td>
+<td><p>Check that γ and R̅eθt still change before stopping</p></td>
+</tr>
+<tr class="row-even"><td><p>Limit cycle near 1e-5, a few cells with γ at its lower bound</p></td>
+<td><p>Seen on S809 α 7° with matrix dissipation before the coupled-ANK bound fix (included)</p></td>
+<td><p>If it persists, the flow may have no steady solution (low Tu, laminar bubble)</p></td>
+</tr>
+<tr class="row-odd"><td><p>CSANK oscillates after about 3.5e-8 on a large 3D mesh</p></td>
+<td><p>A small adjustment of the front kicks the residual</p></td>
+<td><p>Accept the level (forces are fixed there)</p></td>
+</tr>
+<tr class="row-even"><td><p>Out of memory in the coupled phase</p></td>
+<td><p>Memory is set by the preconditioner fill, not by the Krylov subspace</p></td>
+<td><p>Estimate 34 kB per cell plus 0.1 GB per rank; add nodes rather than cutting the fill</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="three-checks-that-settle-most-doubts">
+<h2>3. Three checks that settle most doubts<a class="headerlink" href="#three-checks-that-settle-most-doubts" title="Link to this heading"></a></h2>
+<ol class="arabic simple">
+<li><p><strong>Which equation is the problem?</strong> Compare each <code class="docutils literal notranslate"><span class="pre">Res</span></code> column with its own largest value. ρ 8 orders
+down and R̅eθt 2: the transition equations are the problem, and the phase is too weak (row 1 of
+section 2).</p></li>
+<li><p><strong>Are the forces fixed?</strong></p>
+<ul class="simple">
+<li><p>cd constant to 0.01 count over 200 iterations with a flat residual is a floor (row 2).</p></li>
+<li><p>cd moving by counts is a cycle (row 3, or the mesh row).</p></li>
+</ul>
+</li>
+<li><p><strong>Is a cell on a bound?</strong> Open the volume file and count the cells with intermittency below 1e-8.
+None: not a clipping problem. Hundreds: the clipped-cells row.</p></li>
+</ol>
+</section>
+<section id="when-the-forces-are-good-enough-before-the-residual-is">
+<h2>4. When the forces are good enough before the residual is<a class="headerlink" href="#when-the-forces-are-good-enough-before-the-residual-is" title="Link to this heading"></a></h2>
+<p>On large 3D runs the forces often stop changing (6 digits) while the residual is still at 5–7 orders.
+On one wing-body case:</p>
+<ul class="simple">
+<li><p>the residual never passed 5.5 orders;</p></li>
+<li><p>cl and cd changed only in the 4th digit over the last 450 iterations.</p></li>
+</ul>
+<p>Such a result can be used, with two conditions:</p>
+<ul class="simple">
+<li><p><strong>say so</strong> when you report it;</p></li>
+<li><p><strong>check the forces over the last few hundred iterations</strong>, not over the last ten.</p></li>
+</ul>
+<p>It cannot be used for an adjoint gradient: the adjoint needs at least 6 orders of the primal.</p>
+</section>
+<section id="stopping-a-run">
+<h2>5. Stopping a run<a class="headerlink" href="#stopping-a-run" title="Link to this heading"></a></h2>
+<p>Never kill an ADflow job outright: the flow state is lost. Send <code class="docutils literal notranslate"><span class="pre">SIGUSR2</span></code> instead:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">scancel</span> <span class="pre">--signal=USR2</span> <span class="pre">&lt;jobid&gt;</span></code> on Slurm;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">kill</span> <span class="pre">-USR2</span></code> on the MPI processes.</p></li>
+</ul>
+<p>ADflow then writes the volume and surface solution and returns, and the script still writes its
+results. Use the volume to restart.</p>
+</section>
+<section id="restarting-a-stalled-run">
+<h2>6. Restarting a stalled run<a class="headerlink" href="#restarting-a-stalled-run" title="Link to this heading"></a></h2>
+<p>Restart from the last volume file, which must be in double precision:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">options</span><span class="p">[</span><span class="s2">"restartFile"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"output/case_000_vol.cgns"</span>
+<span class="n">options</span><span class="p">[</span><span class="s2">"turbL2Convergence"</span><span class="p">]</span> <span class="o">=</span> <span class="mi">0</span>          <span class="c1"># the gate is relative to the peak of THIS solve</span>
+<span class="c1"># for a run that stalled late, optionally:</span>
+<span class="n">options</span><span class="p">[</span><span class="s2">"ANKCoupledSwitchTol"</span><span class="p">]</span> <span class="o">=</span> <span class="mf">1e3</span>      <span class="c1"># start directly in the coupled second-order phase</span>
+<span class="n">options</span><span class="p">[</span><span class="s2">"ANKSecondOrdSwitchTol"</span><span class="p">]</span> <span class="o">=</span> <span class="mf">1e3</span>
+<span class="n">options</span><span class="p">[</span><span class="s2">"ANKCharTimeStepType"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"None"</span>   <span class="c1"># VLR off: the cure for the floor of a bubble state</span>
+<span class="n">options</span><span class="p">[</span><span class="s2">"ANKMaxIter"</span><span class="p">]</span> <span class="o">=</span> <span class="mi">80</span>                <span class="c1"># more linear iterations per step (default 40)</span>
+</pre></div>
+</div>
+<p>These do not cure a mesh problem (<a class="reference internal" href="low_mach.html"><span class="std std-doc">low_mach.md</span></a>, §2).</p>
+</section>
+<section id="where-the-evidence-is">
+<h2>7. Where the evidence is<a class="headerlink" href="#where-the-evidence-is" title="Link to this heading"></a></h2>
+<p>Every row above comes from runs. Numbers, logs and the options that were tried and did not work are in
+<a class="reference internal" href="solver_tuning.html"><span class="std std-doc">solver_tuning.md</span></a> (sections 3, 4, 6 and 7) and <a class="reference internal" href="tried_and_rejected.html"><span class="std std-doc">tried_and_rejected.md</span></a>.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="solver_and_options.html" class="btn btn-neutral float-left" title="Solver and options" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="low_mach.html" class="btn btn-neutral float-right" title="Results: low Mach number and laminar bubbles" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2022, MDO Lab.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

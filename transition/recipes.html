@@ -1,0 +1,610 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Validated solver recipes &mdash; ADflow  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../_static/theme_overrides.css?v=f018f831" />
+      <link rel="stylesheet" type="text/css" href="../_static/transition_tables.css?v=3d67bfd3" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../_static/doctools.js?v=9a2dae69"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Solver evidence: why the option set is what it is" href="solver_tuning.html" />
+    <link rel="prev" title="Transition models" href="models.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            ADflow
+              <img src="../_static/MDO_Lab_logo_RTD.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../introduction.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../install.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tutorial.html">Tutorial</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../options.html">Options</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../costFunctions.html">Cost Functions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../costFunctions.html#references">References</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../API.html">pyADflow API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../solvers.html">Solvers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../performance.html">Performance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../devguide.html">Developers Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../verification.html">Verification and Validation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../citation.html">Citation</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Transition models: getting started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="index.html">ADflow with laminar–turbulent transition models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="start_here.html">Start here</a></li>
+<li class="toctree-l1"><a class="reference internal" href="solver_and_options.html">Solver and options</a></li>
+<li class="toctree-l1"><a class="reference internal" href="troubleshooting.html">Troubleshooting: why is my run not converging?</a></li>
+<li class="toctree-l1"><a class="reference internal" href="low_mach.html">Results: low Mach number and laminar bubbles</a></li>
+<li class="toctree-l1"><a class="reference internal" href="validation_overview.html">Does the model give the right answer?</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Transition models: reference</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="models.html">Transition models</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Validated solver recipes</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#settings-shared-by-the-gr-and-sa-recipes">1. Settings shared by the GR and SA-γ recipes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#dissipation">2. Dissipation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#recipes-per-model-and-case-type">3. Recipes per model and case type</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#optimisation">4. Optimisation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#reading-a-run-that-does-not-converge">5. Reading a run that does not converge</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#relation-to-the-solver-of-the-paper">6. Relation to the solver of the paper</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#where-the-sources-disagree">7. Where the sources disagree</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#running-on-a-cluster">8. Running on a cluster</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="solver_tuning.html">Solver evidence: why the option set is what it is</a></li>
+<li class="toctree-l1"><a class="reference internal" href="options.html">Options added by this fork</a></li>
+<li class="toctree-l1"><a class="reference internal" href="validation.html">Validation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="verification.html">Verification</a></li>
+<li class="toctree-l1"><a class="reference internal" href="developer.html">Developer notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tried_and_rejected.html">Tried and rejected</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">ADflow</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Validated solver recipes</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/transition/recipes.md.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="validated-solver-recipes">
+<h1>Validated solver recipes<a class="headerlink" href="#validated-solver-recipes" title="Link to this heading"></a></h1>
+<p>Which solver settings converged which case of the earlier campaigns, to what level, and what happens
+without them. For a new case start from the recommended option set of
+<a class="reference internal" href="solver_and_options.html"><span class="std std-doc">solver_and_options.md</span></a> (recipe <code class="docutils literal notranslate"><span class="pre">gr_3d_wing_matrix</span></code> below); this page is the record.
+The option dictionaries themselves are in <code class="docutils literal notranslate"><span class="pre">examples/transition/recipes.py</span></code> (<code class="docutils literal notranslate"><span class="pre">RECIPES[...]</span></code>, one comment
+per recipe naming the run that proved it); this page uses the same recipe names and does not repeat every
+key. Numbers come from <code class="docutils literal notranslate"><span class="pre">showcase/_manifest_2d.md</span></code> and <code class="docutils literal notranslate"><span class="pre">showcase/_manifest_3d.md</span></code>.</p>
+<p>Stages: ANK (segregated turbulence, DADI) → CANK below <code class="docutils literal notranslate"><span class="pre">ANKCoupledSwitchTol</span></code> → CSANK below
+<code class="docutils literal notranslate"><span class="pre">ANKSecondOrdSwitchTol</span></code> → NK below <code class="docutils literal notranslate"><span class="pre">NKSwitchTol</span></code>. Levels are relative to the free-stream residual.
+The standing target is <code class="docutils literal notranslate"><span class="pre">L2Convergence=1e-8</span></code>.</p>
+<section id="settings-shared-by-the-gr-and-sa-recipes">
+<h2>1. Settings shared by the GR and SA-γ recipes<a class="headerlink" href="#settings-shared-by-the-gr-and-sa-recipes" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">eddyVisInfRatio</span></code>, <code class="docutils literal notranslate"><span class="pre">ANKCFLLimit</span></code>, the line-search tolerances, <code class="docutils literal notranslate"><span class="pre">ANKCharTimeStepType</span></code>, <code class="docutils literal notranslate"><span class="pre">solutionPrecision</span></code>, the
+source-term restriction and the low-Mach options are explained in <a class="reference internal" href="solver_and_options.html"><span class="std std-doc">solver_and_options.md</span></a>.
+The remaining shared settings:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Setting</p></th>
+<th class="head"><p>Value</p></th>
+<th class="head"><p>ADflow default</p></th>
+<th class="head"><p>What goes wrong without it</p></th>
+<th class="head"><p>Evidence (campaign)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ANKADPC</span></code>, <code class="docutils literal notranslate"><span class="pre">NKADPC</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">True</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">False</span></code></p></td>
+<td><p>With the finite-difference preconditioner the Newton phases return linear residuals near 0.99.</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">03_convergence_strategy</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">MGCycle</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;sg&quot;</span></code></p></td>
+<td><p>—</p></td>
+<td><p>Multigrid is not supported for the transition models.</p></td>
+<td><p>—</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">transitionFirstOrderUpwind</span></code>, <code class="docutils literal notranslate"><span class="pre">TurbDADICoupled</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">True</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;full&quot;</span></code> (defaults)</p></td>
+<td><p>fork options</p></td>
+<td><p>Never switched off in a validated run.</p></td>
+<td><p>—</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">turbResScale</span></code></p></td>
+<td><p>GR <code class="docutils literal notranslate"><span class="pre">[1e4,</span> <span class="pre">0.1,</span> <span class="pre">1e-4]</span></code>, SA-γ <code class="docutils literal notranslate"><span class="pre">[1e4,</span> <span class="pre">0.1]</span></code></p></td>
+<td><p>set by pyADflow</p></td>
+<td><p>—</p></td>
+<td><p>—</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">useNKSolver</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">False</span></code> in 2D</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">False</span></code></p></td>
+<td><p>NK engaged at 1e-5 … 1e-6 pins at step 0.00 or grinds at a fixed step and stops near 6 orders; in one optimisation 96 of 99 solves were flagged as failed.</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">08_optimization/2d</span></code>, <code class="docutils literal notranslate"><span class="pre">24_minmodel_2d</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="dissipation">
+<h2>2. Dissipation<a class="headerlink" href="#dissipation" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Scheme (key in <code class="docutils literal notranslate"><span class="pre">recipes.DISSIPATION</span></code>)</p></th>
+<th class="head"><p>Values</p></th>
+<th class="head"><p>Used for</p></th>
+<th class="head"><p>What goes wrong otherwise</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">scalar</span></code></p></td>
+<td><p>scalar JST, <code class="docutils literal notranslate"><span class="pre">vis2</span></code> 0.25, <code class="docutils literal notranslate"><span class="pre">vis4</span></code> 0.01, <code class="docutils literal notranslate"><span class="pre">acousticScaleFactor</span></code> 1.0</p></td>
+<td><p>2D runs of campaign <code class="docutils literal notranslate"><span class="pre">24_minmodel_2d</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">acousticScaleFactor</span></code> = Mach: about 3× more cycles and GR limit cycles on S809. <code class="docutils literal notranslate"><span class="pre">vis4</span></code> halved again: limit cycle.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">matrix</span></code></p></td>
+<td><p>matrix dissipation, <code class="docutils literal notranslate"><span class="pre">vis4</span></code> 0.04, <code class="docutils literal notranslate"><span class="pre">epsShear</span></code> 0.0, <code class="docutils literal notranslate"><span class="pre">epsAcoustic</span></code> 0.25 (the coefficients of the P&amp;Z solver)</p></td>
+<td><p>paper comparison, every crossflow case</p></td>
+<td><p>With <code class="docutils literal notranslate"><span class="pre">epsShear</span></code> at its default 0.025: flat plate lands on an early-transition branch (x_tr 0.50–0.57 instead of about 1.0); SA-BCM gives about twice the transitional drag. Scalar dissipation shows no crossflow front.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">scalar_default</span></code></p></td>
+<td><p>scalar JST, <code class="docutils literal notranslate"><span class="pre">vis4</span></code> 0.0156</p></td>
+<td><p>an earlier 3D wing study, SA-BCM article (reproduction only)</p></td>
+<td><p>—</p></td>
+</tr>
+</tbody>
+</table>
+<p><code class="docutils literal notranslate"><span class="pre">epsShear</span></code> is the limiter of the convective eigenvalue; inside a boundary layer it sets the dissipation
+of the shear wave, which is why the transition location responds to it.</p>
+</section>
+<section id="recipes-per-model-and-case-type">
+<h2>3. Recipes per model and case type<a class="headerlink" href="#recipes-per-model-and-case-type" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Recipe (<code class="docutils literal notranslate"><span class="pre">recipes.py</span></code>)</p></th>
+<th class="head"><p>Case type</p></th>
+<th class="head"><p>Ladder and distinctive settings</p></th>
+<th class="head"><p>Validated by</p></th>
+<th class="head"><p>Level reached</p></th>
+<th class="head"><p>Without it</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">gr_2d_scalar</span></code></p></td>
+<td><p>GR, 2D, scalar</p></td>
+<td><p>CANK 1e-5 → CSANK 1e-6, no NK</p></td>
+<td><p>NACA 0012 mesh study, 6 levels (jobs 1962375–79); optimisation with 126 of 126 solves converged (job 1927080)</p></td>
+<td><p>8 orders; 230–350 iterations per solve</p></td>
+<td><p>—</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">gr_2d_scalar_polar</span></code></p></td>
+<td><p>GR, 2D polars, scalar</p></td>
+<td><p>CANK 1e-2 → CSANK 1e-5, no NK</p></td>
+<td><p>NLF(1)-0416 13/13 and S809 10/10 points (jobs 1961834–39)</p></td>
+<td><p>8 orders; 570–900 s per point on 32 ranks</p></td>
+<td><p>S809 α 1° and 2° needed <code class="docutils literal notranslate"><span class="pre">ANKSecondOrdSwitchTol=1e-4</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">gr_2d_matrix</span></code></p></td>
+<td><p>GR, 2D, matrix</p></td>
+<td><p>CANK 1e-2 → CSANK 1e-4, no NK</p></td>
+<td><p>21 points (jobs 1827893, 1828015); 23 points (jobs 2201434, 2201491)</p></td>
+<td><p>8 orders (one point at 1.03e-8)</p></td>
+<td><p>With CANK 1e-5 / CSANK 1e-6 the second-order stage never starts and S809 stalls near 2e-5.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">gr_2d_matrix_opt</span></code></p></td>
+<td><p>GR, 2D, matrix, optimisation solves</p></td>
+<td><p>CSANK 1e-4 before coupling at 1e-5, <code class="docutils literal notranslate"><span class="pre">ANKMaxIter</span></code> 80, no NK</p></td>
+<td><p>jobs 2219449, 2219697</p></td>
+<td><p>8 orders; cd 47.34 counts on the test shape</p></td>
+<td><p>With <code class="docutils literal notranslate"><span class="pre">ANKSecondOrdSwitchTol=1e-6</span></code> the solve stalls at 1–2e-5 on laminar-bubble shapes (jobs 2215275, 2217571).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">gr_3d_crossflow_swept</span></code></p></td>
+<td><p>GR, crossflow, infinite swept wing</p></td>
+<td><p>CANK 1e-2 → CSANK 1e-5 → NK 1e-6; <code class="docutils literal notranslate"><span class="pre">NKSubspaceSize</span></code> 400, <code class="docutils literal notranslate"><span class="pre">NKViscPC</span></code>, <code class="docutils literal notranslate"><span class="pre">NKUseEW=False</span></code>, <code class="docutils literal notranslate"><span class="pre">NKLinearSolveTol</span></code> 0.01</p></td>
+<td><p>7 Reynolds numbers (job 1826778)</p></td>
+<td><p>8 orders in 495–634 iterations; 36–72 min on 9 ranks</p></td>
+<td><p>Default ladder with matrix dissipation: NK stalls at 4–5.5 orders (job 1818254).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">gr_3d_crossflow_sickle</span></code></p></td>
+<td><p>GR, crossflow, 3D wing</p></td>
+<td><p>CANK 1e-3 → CSANK 1e-6, no NK; <code class="docutils literal notranslate"><span class="pre">ANKTransitionGlobalLambda=False</span></code> (per-node damping); <code class="docutils literal notranslate"><span class="pre">ANKCFLMinCap</span></code> 1e3</p></td>
+<td><p>sickle wing, authors’ grid, run v14</p></td>
+<td><p>6.25 orders (target 8 not reached); 17.7 h on 64 ranks</p></td>
+<td><p>CANK from 5e-4 diverged; the swept-wing recipe with NK stopped at 5.1 orders; either added option alone left the step at 0.01.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">gr_3d_wing_nk</span></code></p></td>
+<td><p>GR, 3D wing, no crossflow</p></td>
+<td><p>CANK 1e-4 → CSANK 3e-5 → NK 1e-6, then restart with <code class="docutils literal notranslate"><span class="pre">useNKSolver=False</span></code>; ILU fill 2 for both preconditioners</p></td>
+<td><p>3D wing mesh family (jobs 1810888–92, 1810916–25)</p></td>
+<td><p>8 orders on 0.46–3.67 M cells; 7.61 on 7.42 M cells</p></td>
+<td><p>Without the no-NK restart NK stays at step 0.00 near 1e-6. ILU(3) is worse than ILU(2) and runs out of memory.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">gr_3d_wing_matrix</span></code></p></td>
+<td><p>GR, 3D wing, matrix, low Mach</p></td>
+<td><p>CANK 1e-2 → CSANK 1e-4, no NK, <code class="docutils literal notranslate"><span class="pre">srcDtDeactivateIters</span></code> 200; with the rest of the recommended set (<a class="reference internal" href="solver_and_options.html"><span class="std std-doc">solver_and_options.md</span></a>)</p></td>
+<td><p>3D wing and wing-body cases at low Mach number</p></td>
+<td><p>wings 8–12 orders, wing-body 8 orders, from free stream (<a class="reference internal" href="solver_tuning.html"><span class="std std-doc">solver_tuning.md</span></a>, example D)</p></td>
+<td><p>—</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">gr_3d_wing_opt</span></code></p></td>
+<td><p>GR, 3D optimisation</p></td>
+<td><p>CANK 1e-2 → CSANK 1e-3, no NK, <code class="docutils literal notranslate"><span class="pre">L2Convergence</span></code> 1e-7; adjoint 1e-3 with additive Schwarz + GMRES</p></td>
+<td><p>3D wing optimisation attempt (jobs 1844851, 1931137, 1939946)</p></td>
+<td><p>7 orders per solve; optimisation unfinished</p></td>
+<td><p>Field split did not fit 4 nodes on this 13.7 M-cell mesh (4 out-of-memory jobs).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">sgamma_2d</span></code></p></td>
+<td><p>SA-γ, 2D</p></td>
+<td><p>second order at 1e-2, never coupled (<code class="docutils literal notranslate"><span class="pre">ANKCoupledSwitchTol</span></code> 1e-20), no NK; adjoint additive Schwarz + GMRES</p></td>
+<td><p>NACA 0012 mesh study (6/6); polars (jobs 1961969–74)</p></td>
+<td><p>8 orders on 16–17 of 23 polar points, 3.2–6 on the others</p></td>
+<td><p>Coupling at the GR level pinned the step (job 1942269).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">sgamma_2d_tuned</span></code></p></td>
+<td><p>SA-γ, 2D</p></td>
+<td><p>couple at 1e-5, second order at 1e-4, <code class="docutils literal notranslate"><span class="pre">outerPreconIts</span></code> 3</p></td>
+<td><p>NACA 0012 at Tu 0.3 %, cl 0.5 (jobs 2197279, 2199671)</p></td>
+<td><p>8 orders; wall time −44 %</p></td>
+<td><p>One case only; run with <code class="docutils literal notranslate"><span class="pre">sgammaArtVisc</span></code> 10.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">bcm_2d</span></code> (= <code class="docutils literal notranslate"><span class="pre">sa_2d</span></code>)</p></td>
+<td><p>SA-BCM and SA, 2D</p></td>
+<td><p>ANK with <code class="docutils literal notranslate"><span class="pre">ANKADPC</span></code>, second order at 1e-3, no NK, <code class="docutils literal notranslate"><span class="pre">nSubiterTurb</span></code> 3, residual-only monitor</p></td>
+<td><p>mesh study, polars 23/23 (jobs 1961957–62, 2168686, 2201620/28)</p></td>
+<td><p>8 orders (one point at 7.5)</p></td>
+<td><p>NK with a fixed step: wrong state, cd 86 instead of 65.8 counts. Coupled ANK: NaN on NLF(1)-0416 (older code).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">bcm_2d_tuned</span></code> (= <code class="docutils literal notranslate"><span class="pre">sa_2d_tuned</span></code>)</p></td>
+<td><p>SA-BCM and SA, 2D</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">bcm_2d</span></code> + VLR time step, line-search tolerances 2.0 / 0.8, <code class="docutils literal notranslate"><span class="pre">ANKCFLLimit</span></code> 1e8, second order at 1e-4</p></td>
+<td><p>job 2198926; all matrix optimisations of SA-BCM and SA</p></td>
+<td><p>8 orders; wall time −24 %</p></td>
+<td><p>—</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">bcm_3d_wing</span></code></p></td>
+<td><p>SA-BCM, 3D wing</p></td>
+<td><p>ANK from <code class="docutils literal notranslate"><span class="pre">ANKCFL0</span></code> 1, second order at 1e-3, <code class="docutils literal notranslate"><span class="pre">L2Convergence</span></code> 1e-6 (NK switch 1e-7 is never reached)</p></td>
+<td><p>SA-BCM article wing (jobs 1904652, 1904793)</p></td>
+<td><p>6 orders; 163 iterations, 312 s on 64 ranks</p></td>
+<td><p>Neither SA-BCM form converged with a Newton recipe on this mesh (see <a class="reference internal" href="validation.html"><span class="std std-doc">validation.md</span></a>).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">sa_3d_wing</span></code></p></td>
+<td><p>SA, 3D wing</p></td>
+<td><p>as <code class="docutils literal notranslate"><span class="pre">bcm_3d_wing</span></code>, <code class="docutils literal notranslate"><span class="pre">ANKCFLLimit</span></code> 3e5</p></td>
+<td><p>article baseline</p></td>
+<td><p>—</p></td>
+<td><p>—</p></td>
+</tr>
+</tbody>
+</table>
+<p>Wall time of the three models with their tuned recipes on one case (NACA 0012, α 4.52°, Tu 0.3 %,
+193 224 cells, 8 ranks, 8 orders; campaign <code class="docutils literal notranslate"><span class="pre">24_minmodel_2d</span></code>, 24-I):</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Model</p></th>
+<th class="head text-right"><p>Wall time [s]</p></th>
+<th class="head text-right"><p>Nonlinear iterations</p></th>
+<th class="head text-right"><p>cl</p></th>
+<th class="head text-right"><p>cd [counts]</p></th>
+<th class="head text-right"><p>cdp</p></th>
+<th class="head text-right"><p>cdv</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>GR</p></td>
+<td class="text-right"><p>1858</p></td>
+<td class="text-right"><p>284</p></td>
+<td class="text-right"><p>0.5000</p></td>
+<td class="text-right"><p>65.06</p></td>
+<td class="text-right"><p>21.21</p></td>
+<td class="text-right"><p>43.85</p></td>
+</tr>
+<tr class="row-odd"><td><p>SA-γ (with <code class="docutils literal notranslate"><span class="pre">sgammaArtVisc</span></code> 10)</p></td>
+<td class="text-right"><p>1596</p></td>
+<td class="text-right"><p>262</p></td>
+<td class="text-right"><p>0.5015</p></td>
+<td class="text-right"><p>68.83</p></td>
+<td class="text-right"><p>21.46</p></td>
+<td class="text-right"><p>47.37</p></td>
+</tr>
+<tr class="row-even"><td><p>SA-BCM (original)</p></td>
+<td class="text-right"><p>1845</p></td>
+<td class="text-right"><p>247</p></td>
+<td class="text-right"><p>0.5035</p></td>
+<td class="text-right"><p>65.76</p></td>
+<td class="text-right"><p>20.72</p></td>
+<td class="text-right"><p>45.04</p></td>
+</tr>
+<tr class="row-odd"><td><p>SA</p></td>
+<td class="text-right"><p>1709</p></td>
+<td class="text-right"><p>242</p></td>
+<td class="text-right"><p>0.5061</p></td>
+<td class="text-right"><p>102.02</p></td>
+<td class="text-right"><p>27.85</p></td>
+<td class="text-right"><p>74.17</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="optimisation">
+<h2>4. Optimisation<a class="headerlink" href="#optimisation" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Setting</p></th>
+<th class="head"><p>Value</p></th>
+<th class="head"><p>Reason / what goes wrong otherwise</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">L2Convergence</span></code></p></td>
+<td><p>1e-8 (2D)</p></td>
+<td><p>At 5e-8 cd repeats only to about 7e-7 and SLSQP wandered in noise from iteration 100 to 155 (<code class="docutils literal notranslate"><span class="pre">08_optimization</span></code>, job 1801548).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">adjointL2Convergence</span></code></p></td>
+<td><p>1e-9 scalar, 1e-8 matrix (2D); 1e-3 on the 3D attempt</p></td>
+<td><p>The 3D value was read from an adjoint-history study on that mesh; it is not a general recommendation.</p></td>
+</tr>
+<tr class="row-even"><td><p>Adjoint solver, GR</p></td>
+<td><p>field split + LGMRES, subspace 400, <code class="docutils literal notranslate"><span class="pre">ILUFill</span></code> 3, <code class="docutils literal notranslate"><span class="pre">ASMOverlap</span></code> 3 (the pyADflow defaults)</p></td>
+<td><p>Additive Schwarz is 29 % slower in 2D and 5.0–5.7× slower on a 1.48 M-cell wing. Field split stagnates with a subspace of 200 or less and needs about 50 % more memory.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Adjoint solver, SA-γ</p></td>
+<td><p>additive Schwarz + GMRES, <code class="docutils literal notranslate"><span class="pre">outerPreconIts</span></code> 3</p></td>
+<td><p>Field split needed 7–10× the GR iteration count for this model. With 3 instead of 10 outer iterations the cd adjoint went from 457 s to 209 s.</p></td>
+</tr>
+<tr class="row-even"><td><p>Adjoint solver, SA-BCM and SA</p></td>
+<td><p>additive Schwarz + GMRES, subspace 400, <code class="docutils literal notranslate"><span class="pre">ILUFill</span></code> 3, <code class="docutils literal notranslate"><span class="pre">ASMOverlap</span></code> 3</p></td>
+<td><p>Field split does not help without transported transition variables.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Failed solves</p></td>
+<td><p>check the <code class="docutils literal notranslate"><span class="pre">fail</span></code> flag in the history; the example scripts reject diverged solves (<code class="docutils literal notranslate"><span class="pre">--divergedTol</span></code>)</p></td>
+<td><p>SLSQP ignored the flag: a diverged solve with cd −139 counts was accepted as an iterate (job 1962682).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ANKMaxIter</span></code></p></td>
+<td><p>80 (GR)</p></td>
+<td><p>−7 to −8 % wall time.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Stopping</p></td>
+<td><p>stall rule: less than 0.1 count over 10 major iterations</p></td>
+<td><p>The single-point optimisations of campaign <code class="docutils literal notranslate"><span class="pre">24_minmodel_2d</span></code> all reached the 48 h limit before the SLSQP criterion.</p></td>
+</tr>
+</tbody>
+</table>
+<p>Adjoint cost on the same NACA 0012 case (16 ranks, adjoint residual reduced 9 orders):</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Model</p></th>
+<th class="head text-right"><p>Primal [s]</p></th>
+<th class="head text-right"><p>Adjoint cl [s]</p></th>
+<th class="head text-right"><p>Adjoint cd [s]</p></th>
+<th class="head text-right"><p>Krylov iterations (cl / cd)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>SA</p></td>
+<td class="text-right"><p>711</p></td>
+<td class="text-right"><p>89</p></td>
+<td class="text-right"><p>87</p></td>
+<td class="text-right"><p>319 / 313</p></td>
+</tr>
+<tr class="row-odd"><td><p>SA-BCM (original)</p></td>
+<td class="text-right"><p>788</p></td>
+<td class="text-right"><p>184</p></td>
+<td class="text-right"><p>170</p></td>
+<td class="text-right"><p>657 / 610</p></td>
+</tr>
+<tr class="row-even"><td><p>GR</p></td>
+<td class="text-right"><p>755</p></td>
+<td class="text-right"><p>584</p></td>
+<td class="text-right"><p>499</p></td>
+<td class="text-right"><p>2074 / 1800</p></td>
+</tr>
+<tr class="row-odd"><td><p>SA-γ</p></td>
+<td class="text-right"><p>632</p></td>
+<td class="text-right"><p>1017</p></td>
+<td class="text-right"><p>1057</p></td>
+<td class="text-right"><p>571 / 594</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="reading-a-run-that-does-not-converge">
+<h2>5. Reading a run that does not converge<a class="headerlink" href="#reading-a-run-that-does-not-converge" title="Link to this heading"></a></h2>
+<p>See <a class="reference internal" href="troubleshooting.html"><span class="std std-doc">troubleshooting.md</span></a>, which also lists the crossflow, NK and memory cases.</p>
+</section>
+<section id="relation-to-the-solver-of-the-paper">
+<h2>6. Relation to the solver of the paper<a class="headerlink" href="#relation-to-the-solver-of-the-paper" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Aspect</p></th>
+<th class="head"><p>Piotrowski and Zingg (Newton–Krylov–Schur)</p></th>
+<th class="head"><p>This code</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Globalisation</p></td>
+<td><p>fully coupled approximate Newton from the first iteration</p></td>
+<td><p>segregated ANK, then coupled ANK at <code class="docutils literal notranslate"><span class="pre">ANKCoupledSwitchTol</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Final phase</p></td>
+<td><p>inexact Newton</p></td>
+<td><p>CSANK (second-order Jacobian with a pseudo-time term); NK is the limit of that with no time term</p></td>
+</tr>
+<tr class="row-even"><td><p>Preconditioner</p></td>
+<td><p>approximate Schur</p></td>
+<td><p>ILU / additive Schwarz, assembled by AD (<code class="docutils literal notranslate"><span class="pre">ANKADPC</span></code>, <code class="docutils literal notranslate"><span class="pre">NKADPC</span></code>)</p></td>
+</tr>
+<tr class="row-odd"><td><p>Step control</p></td>
+<td><p>per-node damping of γ and R̅eθt (Algorithm 2) and backtracking</p></td>
+<td><p>global step from the physicality check and line search; per-node damping in DADI and NK, and in coupled ANK with <code class="docutils literal notranslate"><span class="pre">ANKTransitionGlobalLambda=False</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Source stiffness</p></td>
+<td><p>time-step restriction (Eq. 59), released after clean steps</p></td>
+<td><p>same (<code class="docutils literal notranslate"><span class="pre">transitionSrcDtRestrict</span></code>, <code class="docutils literal notranslate"><span class="pre">srcDtDeactivateIters</span></code>); additive on the diagonal in DADI, maximum form in the Krylov paths</p></td>
+</tr>
+<tr class="row-odd"><td><p>Scaling</p></td>
+<td><p>row and column scaling (Eq. 58)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">turbResScale</span></code> rows and matching column scaling of the Krylov systems</p></td>
+</tr>
+</tbody>
+</table>
+<p>Iteration counts are therefore not comparable one to one with the paper; compare wall time.
+On the 2D validation cases the runs took 287–1813 s (NLF(1)-0416) and 354–956 s (S809) on 7–32 ranks
+(campaign <code class="docutils literal notranslate"><span class="pre">12_paper_conditions</span></code>).</p>
+</section>
+<section id="where-the-sources-disagree">
+<h2>7. Where the sources disagree<a class="headerlink" href="#where-the-sources-disagree" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Item</p></th>
+<th class="head"><p>Source A</p></th>
+<th class="head"><p>Source B</p></th>
+<th class="head"><p>Used in <code class="docutils literal notranslate"><span class="pre">recipes.py</span></code></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Sickle-wing ladder</p></td>
+<td><p>earlier internal notes: CANK 1e-2 → CSANK 1e-4</p></td>
+<td><p>job script of the only finished run: CANK 1e-3 → CSANK 1e-6, per-node damping, <code class="docutils literal notranslate"><span class="pre">ANKCFLMinCap</span></code> 1e3</p></td>
+<td><p>the job script</p></td>
+</tr>
+<tr class="row-odd"><td><p>Matrix coefficients</p></td>
+<td><p>campaign notes: V_l = V_n = 0</p></td>
+<td><p>job scripts: <code class="docutils literal notranslate"><span class="pre">epsShear</span></code> 0, <code class="docutils literal notranslate"><span class="pre">epsAcoustic</span></code> 0.25</p></td>
+<td><p>0 and 0.25</p></td>
+</tr>
+<tr class="row-even"><td><p>Final matrix series of campaign 12</p></td>
+<td><p>a later note: scalar <code class="docutils literal notranslate"><span class="pre">vis4</span></code> 0.01, ν̃_∞ 1.5e-3</p></td>
+<td><p>job scripts: matrix <code class="docutils literal notranslate"><span class="pre">vis4</span></code> 0.04, ν̃_∞ 5e-7</p></td>
+<td><p>the job scripts</p></td>
+</tr>
+<tr class="row-odd"><td><p>GR scalar polar ladder</p></td>
+<td><p>campaign recipe file: CANK 1e-5 (as the optimisation recipe)</p></td>
+<td><p>stored options of the runs: CANK 1e-2 → CSANK 1e-5</p></td>
+<td><p>the stored options</p></td>
+</tr>
+<tr class="row-even"><td><p>3D optimisation ladder</p></td>
+<td><p>script defaults 1e-4 / 3e-5 (first job)</p></td>
+<td><p>option dump of the later jobs: 1e-2 / 1e-3</p></td>
+<td><p>1e-2 / 1e-3</p></td>
+</tr>
+<tr class="row-odd"><td><p>SA-γ ν̃_∞</p></td>
+<td><p>set-up file: 1e-7</p></td>
+<td><p>polars shown in the figures: 2.79e-7</p></td>
+<td><p>1e-7 by default; <code class="docutils literal notranslate"><span class="pre">--nuinf</span> <span class="pre">2.79e-7</span></code> for polars</p></td>
+</tr>
+<tr class="row-even"><td><p>Swept-wing Reynolds length</p></td>
+<td><p>campaign notes: √2</p></td>
+<td><p>final job: 1.0 (chord normal to the leading edge)</p></td>
+<td><p>1.0</p></td>
+</tr>
+<tr class="row-odd"><td><p>GR ν̃_∞ on the paper cases</p></td>
+<td><p>2.79e-7 (χ_∞ = 0.1 of the paper)</p></td>
+<td><p>5e-7 in the first matrix series and on the sickle wing</p></td>
+<td><p>2.79e-7; the difference was not reconciled</p></td>
+</tr>
+<tr class="row-even"><td><p>SA-BCM NK recommendation</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">doc/options.yaml</span></code> (<code class="docutils literal notranslate"><span class="pre">useSABCM</span></code>): late NK switch at 5e-8</p></td>
+<td><p>2D campaigns: NK gives a wrong state or stalls; ANK only</p></td>
+<td><p>ANK only</p></td>
+</tr>
+<tr class="row-odd"><td><p>Tuned SA-γ and SA-BCM recipes</p></td>
+<td><p>not in the campaign recipe file</p></td>
+<td><p>passed as overrides in the job scripts</p></td>
+<td><p>included as <code class="docutils literal notranslate"><span class="pre">*_tuned</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="running-on-a-cluster">
+<h2>8. Running on a cluster<a class="headerlink" href="#running-on-a-cluster" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">examples/transition/job_template.sh</span></code> is the Slurm template (one node, one <code class="docutils literal notranslate"><span class="pre">srun</span></code> per case, each with its
+own <code class="docutils literal notranslate"><span class="pre">timeout</span></code>). Points that matter for these models: one MPI rank per core and <code class="docutils literal notranslate"><span class="pre">OMP_NUM_THREADS=1</span></code>;
+ADflow traps SIGUSR2, writes the solution and leaves the solve, so stop a job with
+<code class="docutils literal notranslate"><span class="pre">scancel</span> <span class="pre">--signal=USR2</span> <span class="pre">&lt;jobid&gt;</span></code> to keep the flow state; never set <code class="docutils literal notranslate"><span class="pre">writeSolutionEachIter=True</span></code>;
+keep the ADflow banner line of each log (it identifies the build).</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="models.html" class="btn btn-neutral float-left" title="Transition models" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="solver_tuning.html" class="btn btn-neutral float-right" title="Solver evidence: why the option set is what it is" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2022, MDO Lab.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

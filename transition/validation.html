@@ -1,0 +1,1223 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Validation &mdash; ADflow  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../_static/theme_overrides.css?v=f018f831" />
+      <link rel="stylesheet" type="text/css" href="../_static/transition_tables.css?v=3d67bfd3" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../_static/doctools.js?v=9a2dae69"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Verification" href="verification.html" />
+    <link rel="prev" title="Options added by this fork" href="options.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            ADflow
+              <img src="../_static/MDO_Lab_logo_RTD.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../introduction.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../install.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tutorial.html">Tutorial</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../options.html">Options</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../costFunctions.html">Cost Functions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../costFunctions.html#references">References</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../API.html">pyADflow API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../solvers.html">Solvers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../performance.html">Performance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../devguide.html">Developers Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../verification.html">Verification and Validation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../citation.html">Citation</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Transition models: getting started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="index.html">ADflow with laminar–turbulent transition models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="start_here.html">Start here</a></li>
+<li class="toctree-l1"><a class="reference internal" href="solver_and_options.html">Solver and options</a></li>
+<li class="toctree-l1"><a class="reference internal" href="troubleshooting.html">Troubleshooting: why is my run not converging?</a></li>
+<li class="toctree-l1"><a class="reference internal" href="low_mach.html">Results: low Mach number and laminar bubbles</a></li>
+<li class="toctree-l1"><a class="reference internal" href="validation_overview.html">Does the model give the right answer?</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Transition models: reference</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="models.html">Transition models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="recipes.html">Validated solver recipes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="solver_tuning.html">Solver evidence: why the option set is what it is</a></li>
+<li class="toctree-l1"><a class="reference internal" href="options.html">Options added by this fork</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Validation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#overview">1. Overview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#d-airfoils-against-the-paper-gr">2. 2D airfoils against the paper (GR)</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#matrix-dissipation-campaign-12-paper-conditions-series-12-a">2.1 Matrix dissipation (campaign <code class="docutils literal notranslate"><span class="pre">12_paper_conditions</span></code>, series 12-A)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#same-polars-on-193-224-cells-scalar-and-matrix-campaign-24-minmodel-2d-24-b-and-24-c">2.2 Same polars on 193 224 cells, scalar and matrix (campaign <code class="docutils literal notranslate"><span class="pre">24_minmodel_2d</span></code>, 24-B and 24-C)</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#three-models-on-one-set-up-campaign-24-minmodel-2d">3. Three models on one set-up (campaign <code class="docutils literal notranslate"><span class="pre">24_minmodel_2d</span></code>)</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#naca-0012-2-7-re-2-92e6-tu-0-5-mesh-study-24-a">3.1 NACA 0012, α 2.7°, Re 2.92e6, Tu 0.5 %, mesh study (24-A)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#validation-polars-all-models-24-b-cd-in-counts">3.2 Validation polars, all models (24-B), cd in counts</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#free-stream-24-d-nlf-1-0416-4-cd-in-counts">3.3 Free-stream ν̃ (24-D), NLF(1)-0416 α 4°, cd in counts</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#nlf-2-0415-infinite-swept-wing-crossflow-campaign-13-nlf0415-swept">4. NLF(2)-0415 infinite swept wing: crossflow (campaign <code class="docutils literal notranslate"><span class="pre">13_nlf0415_swept</span></code>)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#sickle-wing-crossflow-in-3d-campaign-07-sickle-wing">5. Sickle wing: crossflow in 3D (campaign <code class="docutils literal notranslate"><span class="pre">07_sickle_wing</span></code>)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#d-wing-mesh-study">6. 3D wing: mesh study</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#flat-plate-campaign-10-tmr-flatplate">7. Flat plate (campaign <code class="docutils literal notranslate"><span class="pre">10_tmr_flatplate</span></code>)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#optimisation">8. Optimisation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#single-point-gr-finished">8.1 Single-point, GR (finished)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#single-point-sa-and-sa-bcm">8.2 Single-point, SA-γ and SA-BCM</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#do-the-optima-of-the-simpler-models-hold-in-gr">8.3 Do the optima of the simpler models hold in GR?</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#multipoint">8.4 Multipoint</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#d-wing-optimisation-with-gr-attempt-unfinished">8.5 3D wing optimisation with GR (attempt, unfinished)</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#sa-bcm-article-cases">9. SA-BCM article cases</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#cost-relative-to-sa">10. Cost relative to SA</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#what-is-missing">11. What is missing</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="verification.html">Verification</a></li>
+<li class="toctree-l1"><a class="reference internal" href="developer.html">Developer notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tried_and_rejected.html">Tried and rejected</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">ADflow</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Validation</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/transition/validation.md.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="validation">
+<h1>Validation<a class="headerlink" href="#validation" title="Link to this heading"></a></h1>
+<p>What was computed, against which reference, and how far each result can be trusted.
+Every number is quoted from <code class="docutils literal notranslate"><span class="pre">showcase/_manifest_2d.md</span></code> or <code class="docutils literal notranslate"><span class="pre">showcase/_manifest_3d.md</span></code>, which name the
+file each one comes from. Solver settings: <a class="reference internal" href="recipes.html"><span class="std std-doc">recipes.md</span></a>. Runnable versions of the cases:
+<code class="docutils literal notranslate"><span class="pre">examples/transition/</span></code>.</p>
+<p><strong>Provenance caveat that applies to every number on this page.</strong> The runs were made over four months with
+development builds of this code (seven different revisions, most with uncommitted changes at install
+time). None of the converged solutions has been recomputed with the cleaned branch. What has been checked
+on the cleaned branch is listed in <a class="reference internal" href="verification.html"><span class="std std-doc">verification.md</span></a>.</p>
+<p>Status labels: <strong>validated</strong> = compared with a reference and converged; <strong>converged N orders</strong> = residual
+reduced N orders, no reference agreement claimed; <strong>provisional</strong> = will be redone; <strong>attempt</strong> = unfinished.</p>
+<section id="overview">
+<h2>1. Overview<a class="headerlink" href="#overview" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Case</p></th>
+<th class="head"><p>Model(s)</p></th>
+<th class="head"><p>Reference</p></th>
+<th class="head"><p>Status</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>NLF(1)-0416 and S809 polars, matrix dissipation</p></td>
+<td><p>GR</p></td>
+<td><p>Piotrowski and Zingg 2020 (P&amp;Z), experiment</p></td>
+<td><p>validated; 21 points, 8 orders</p></td>
+</tr>
+<tr class="row-odd"><td><p>Same polars, scalar dissipation, 193 224 cells</p></td>
+<td><p>GR, SA-BCM, SA-γ, SA</p></td>
+<td><p>P&amp;Z, experiment</p></td>
+<td><p>GR and SA-BCM validated (23/23 points, 8 orders); SA-γ provisional (16–17 of 23 converged)</p></td>
+</tr>
+<tr class="row-even"><td><p>NACA 0012 mesh study, 6 levels</p></td>
+<td><p>GR, SA-γ, SA-BCM</p></td>
+<td><p>Richardson extrapolation</p></td>
+<td><p>converged 8 orders on all 18 runs; observed order irregular</p></td>
+</tr>
+<tr class="row-odd"><td><p>Free-stream ν̃ sweep</p></td>
+<td><p>GR, SA-γ, SA-BCM</p></td>
+<td><p>—</p></td>
+<td><p>converged except where noted</p></td>
+</tr>
+<tr class="row-even"><td><p>NLF(2)-0415 infinite swept wing, crossflow</p></td>
+<td><p>GR + crossflow, matrix</p></td>
+<td><p>P&amp;Z, experiment</p></td>
+<td><p>validated; 7 Reynolds numbers, 8 orders</p></td>
+</tr>
+<tr class="row-odd"><td><p>Same wing, scalar dissipation</p></td>
+<td><p>GR + crossflow, scalar</p></td>
+<td><p>P&amp;Z</p></td>
+<td><p>negative result: converges, no crossflow front</p></td>
+</tr>
+<tr class="row-even"><td><p>Sickle wing, grid of the paper’s authors</p></td>
+<td><p>GR + crossflow, matrix</p></td>
+<td><p>P&amp;Z</p></td>
+<td><p>converged 6.25 orders (target 8 not reached); forces near the paper; front comparison qualitative</p></td>
+</tr>
+<tr class="row-odd"><td><p>3D wing</p></td>
+<td><p>GR</p></td>
+<td><p>none (mesh study)</p></td>
+<td><p>converged 8 orders on 4 of 5 levels; not mesh-converged</p></td>
+</tr>
+<tr class="row-even"><td><p>Flat plate, fully turbulent</p></td>
+<td><p>SA</p></td>
+<td><p>CFL3D / FUN3D (NASA TMR)</p></td>
+<td><p>validated; +0.08 % in drag on the finest grid</p></td>
+</tr>
+<tr class="row-odd"><td><p>Flat plate, free transition</p></td>
+<td><p>GR</p></td>
+<td><p>reference band from other codes</p></td>
+<td><p>converged 8 orders on the three grids; at the upper edge of the band</p></td>
+</tr>
+<tr class="row-even"><td><p>2D shape optimisation, single-point</p></td>
+<td><p>GR</p></td>
+<td><p>—</p></td>
+<td><p>finished</p></td>
+</tr>
+<tr class="row-odd"><td><p>2D shape optimisation, single-point</p></td>
+<td><p>SA-γ, SA-BCM</p></td>
+<td><p>re-analysis with GR</p></td>
+<td><p>settings not uniform (Section 8.2)</p></td>
+</tr>
+<tr class="row-even"><td><p>2D shape optimisation, multipoint</p></td>
+<td><p>GR</p></td>
+<td><p>—</p></td>
+<td><p>one finished; matrix series open</p></td>
+</tr>
+<tr class="row-odd"><td><p>3D wing optimisation</p></td>
+<td><p>GR (SA control)</p></td>
+<td><p>—</p></td>
+<td><p>attempt, unfinished; SA control converged</p></td>
+</tr>
+<tr class="row-even"><td><p>SA-BCM article cases (2D and 3D optimisation)</p></td>
+<td><p>SA-BCM</p></td>
+<td><p>—</p></td>
+<td><p>numbers reproducible; central claims withdrawn (Section 9)</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="d-airfoils-against-the-paper-gr">
+<h2>2. 2D airfoils against the paper (GR)<a class="headerlink" href="#d-airfoils-against-the-paper-gr" title="Link to this heading"></a></h2>
+<p>Conditions: NLF(1)-0416 M 0.10, Re 4.0e6, Tu 0.15 %; S809 M 0.10, Re 2.0e6, Tu 0.07 %.</p>
+<section id="matrix-dissipation-campaign-12-paper-conditions-series-12-a">
+<h3>2.1 Matrix dissipation (campaign <code class="docutils literal notranslate"><span class="pre">12_paper_conditions</span></code>, series 12-A)<a class="headerlink" href="#matrix-dissipation-campaign-12-paper-conditions-series-12-a" title="Link to this heading"></a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">vis4</span></code> 0.04, <code class="docutils literal notranslate"><span class="pre">epsShear</span></code> 0, <code class="docutils literal notranslate"><span class="pre">epsAcoustic</span></code> 0.25, ν̃_∞ 5e-7; NLF(1)-0416 on 193 224 cells, S809 on 98 736 cells.
+Jobs 1827893 and 1828015. All 21 points reduced the residual 8 orders (S809 α 7°: 1.03e-8).</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Airfoil</p></th>
+<th class="head text-right"><p>α [deg]</p></th>
+<th class="head text-right"><p>cl</p></th>
+<th class="head text-right"><p>cd [counts]</p></th>
+<th class="head text-right"><p>cdp</p></th>
+<th class="head text-right"><p>cdv</p></th>
+<th class="head text-right"><p>residual / initial</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>NLF(1)-0416</p></td>
+<td class="text-right"><p>−4</p></td>
+<td class="text-right"><p>0.0108</p></td>
+<td class="text-right"><p>66.17</p></td>
+<td class="text-right"><p>15.77</p></td>
+<td class="text-right"><p>50.40</p></td>
+<td class="text-right"><p>6.0e-09</p></td>
+</tr>
+<tr class="row-odd"><td><p>NLF(1)-0416</p></td>
+<td class="text-right"><p>0</p></td>
+<td class="text-right"><p>0.4957</p></td>
+<td class="text-right"><p>52.59</p></td>
+<td class="text-right"><p>11.16</p></td>
+<td class="text-right"><p>41.43</p></td>
+<td class="text-right"><p>7.9e-09</p></td>
+</tr>
+<tr class="row-even"><td><p>NLF(1)-0416</p></td>
+<td class="text-right"><p>2</p></td>
+<td class="text-right"><p>0.7314</p></td>
+<td class="text-right"><p>56.98</p></td>
+<td class="text-right"><p>14.40</p></td>
+<td class="text-right"><p>42.58</p></td>
+<td class="text-right"><p>8.9e-09</p></td>
+</tr>
+<tr class="row-odd"><td><p>NLF(1)-0416</p></td>
+<td class="text-right"><p>4</p></td>
+<td class="text-right"><p>0.9610</p></td>
+<td class="text-right"><p>65.32</p></td>
+<td class="text-right"><p>20.45</p></td>
+<td class="text-right"><p>44.86</p></td>
+<td class="text-right"><p>6.9e-09</p></td>
+</tr>
+<tr class="row-even"><td><p>NLF(1)-0416</p></td>
+<td class="text-right"><p>6</p></td>
+<td class="text-right"><p>1.1810</p></td>
+<td class="text-right"><p>79.57</p></td>
+<td class="text-right"><p>31.11</p></td>
+<td class="text-right"><p>48.47</p></td>
+<td class="text-right"><p>9.9e-09</p></td>
+</tr>
+<tr class="row-odd"><td><p>S809</p></td>
+<td class="text-right"><p>0</p></td>
+<td class="text-right"><p>0.1700</p></td>
+<td class="text-right"><p>63.08</p></td>
+<td class="text-right"><p>19.53</p></td>
+<td class="text-right"><p>43.54</p></td>
+<td class="text-right"><p>6.9e-09</p></td>
+</tr>
+<tr class="row-even"><td><p>S809</p></td>
+<td class="text-right"><p>2</p></td>
+<td class="text-right"><p>0.4134</p></td>
+<td class="text-right"><p>63.41</p></td>
+<td class="text-right"><p>21.10</p></td>
+<td class="text-right"><p>42.31</p></td>
+<td class="text-right"><p>9.1e-09</p></td>
+</tr>
+<tr class="row-odd"><td><p>S809</p></td>
+<td class="text-right"><p>4</p></td>
+<td class="text-right"><p>0.6566</p></td>
+<td class="text-right"><p>63.71</p></td>
+<td class="text-right"><p>22.72</p></td>
+<td class="text-right"><p>40.98</p></td>
+<td class="text-right"><p>6.3e-09</p></td>
+</tr>
+<tr class="row-even"><td><p>S809</p></td>
+<td class="text-right"><p>5</p></td>
+<td class="text-right"><p>0.7751</p></td>
+<td class="text-right"><p>65.91</p></td>
+<td class="text-right"><p>24.00</p></td>
+<td class="text-right"><p>41.91</p></td>
+<td class="text-right"><p>6.0e-09</p></td>
+</tr>
+<tr class="row-odd"><td><p>S809</p></td>
+<td class="text-right"><p>6</p></td>
+<td class="text-right"><p>0.8768</p></td>
+<td class="text-right"><p>82.32</p></td>
+<td class="text-right"><p>34.18</p></td>
+<td class="text-right"><p>48.14</p></td>
+<td class="text-right"><p>8.8e-09</p></td>
+</tr>
+<tr class="row-even"><td><p>S809</p></td>
+<td class="text-right"><p>8</p></td>
+<td class="text-right"><p>1.0711</p></td>
+<td class="text-right"><p>118.52</p></td>
+<td class="text-right"><p>61.93</p></td>
+<td class="text-right"><p>56.59</p></td>
+<td class="text-right"><p>9.2e-09</p></td>
+</tr>
+</tbody>
+</table>
+<p>Comparison with the paper:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Quantity</p></th>
+<th class="head"><p>This code</p></th>
+<th class="head"><p>P&amp;Z</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>NLF(1)-0416, α 4°, cd</p></td>
+<td><p>65.32 (cl 0.961)</p></td>
+<td><p>65.40 (cl 0.964); experiment 64.36 (cl 0.893)</p></td>
+</tr>
+<tr class="row-odd"><td><p>S809 drag bucket, α 0–5°</p></td>
+<td><p>63.1–65.9</p></td>
+<td><p>63–66</p></td>
+</tr>
+<tr class="row-even"><td><p>S809 α 6° (past the corner of the bucket)</p></td>
+<td><p>82.3</p></td>
+<td><p>85</p></td>
+</tr>
+<tr class="row-odd"><td><p>Mean absolute difference from the paper</p></td>
+<td><p>NLF 1.1 counts (max 1.7), S809 1.2 counts (max 2.9)</p></td>
+<td><p>digitised cd(α), 10 and 9 points</p></td>
+</tr>
+</tbody>
+</table>
+<p>The paper values were digitised from its figures; the table per α is
+<code class="docutils literal notranslate"><span class="pre">showcase/validation_2d/01_gr_matrix_vs_paper/delta_vs_paper.md</span></code>. One digitisation of the S809 cd(α) curve had
+its α axis one degree too high (the paper’s points are at α 1…9°); it was corrected on 2026-11-13 and the
+figure of the paper used as proof is stored beside the reference files.</p>
+</section>
+<section id="same-polars-on-193-224-cells-scalar-and-matrix-campaign-24-minmodel-2d-24-b-and-24-c">
+<h3>2.2 Same polars on 193 224 cells, scalar and matrix (campaign <code class="docutils literal notranslate"><span class="pre">24_minmodel_2d</span></code>, 24-B and 24-C)<a class="headerlink" href="#same-polars-on-193-224-cells-scalar-and-matrix-campaign-24-minmodel-2d-24-b-and-24-c" title="Link to this heading"></a></h3>
+<p>ν̃_∞ 2.79e-7. GR: 23 of 23 points reduced 8 orders with both schemes (S809 α 7° matrix from a separate
+6-rank run).</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Case</p></th>
+<th class="head text-right"><p>Scalar: cd</p></th>
+<th class="head text-right"><p>Matrix: cl</p></th>
+<th class="head text-right"><p>Matrix: cd</p></th>
+<th class="head text-right"><p>cdp</p></th>
+<th class="head text-right"><p>cdv</p></th>
+<th class="head text-right"><p>Matrix, series 12-A</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>NLF α 0°</p></td>
+<td class="text-right"><p>52.85</p></td>
+<td class="text-right"><p>0.4958</p></td>
+<td class="text-right"><p>52.52</p></td>
+<td class="text-right"><p>11.17</p></td>
+<td class="text-right"><p>41.35</p></td>
+<td class="text-right"><p>52.59</p></td>
+</tr>
+<tr class="row-odd"><td><p>NLF α 4°</p></td>
+<td class="text-right"><p>65.58</p></td>
+<td class="text-right"><p>0.9611</p></td>
+<td class="text-right"><p>65.22</p></td>
+<td class="text-right"><p>20.43</p></td>
+<td class="text-right"><p>44.79</p></td>
+<td class="text-right"><p>65.32</p></td>
+</tr>
+<tr class="row-even"><td><p>S809 α 0°</p></td>
+<td class="text-right"><p>63.43</p></td>
+<td class="text-right"><p>0.1691</p></td>
+<td class="text-right"><p>63.65</p></td>
+<td class="text-right"><p>20.36</p></td>
+<td class="text-right"><p>43.29</p></td>
+<td class="text-right"><p>63.08</p></td>
+</tr>
+<tr class="row-odd"><td><p>S809 α 4°</p></td>
+<td class="text-right"><p>66.42</p></td>
+<td class="text-right"><p>0.6557</p></td>
+<td class="text-right"><p>63.86</p></td>
+<td class="text-right"><p>22.96</p></td>
+<td class="text-right"><p>40.90</p></td>
+<td class="text-right"><p>63.71</p></td>
+</tr>
+<tr class="row-even"><td><p>S809 α 5°</p></td>
+<td class="text-right"><p>68.13</p></td>
+<td class="text-right"><p>0.7752</p></td>
+<td class="text-right"><p>65.16</p></td>
+<td class="text-right"><p>23.95</p></td>
+<td class="text-right"><p>41.21</p></td>
+<td class="text-right"><p>65.91</p></td>
+</tr>
+<tr class="row-odd"><td><p>S809 α 6°</p></td>
+<td class="text-right"><p>78.87</p></td>
+<td class="text-right"><p>0.8771</p></td>
+<td class="text-right"><p>81.34</p></td>
+<td class="text-right"><p>33.58</p></td>
+<td class="text-right"><p>47.76</p></td>
+<td class="text-right"><p>82.32</p></td>
+</tr>
+<tr class="row-even"><td><p>S809 α 7°</p></td>
+<td class="text-right"><p>97.10</p></td>
+<td class="text-right"><p>0.9735</p></td>
+<td class="text-right"><p>100.89</p></td>
+<td class="text-right"><p>47.16</p></td>
+<td class="text-right"><p>53.73</p></td>
+<td class="text-right"><p>98.98</p></td>
+</tr>
+<tr class="row-odd"><td><p>S809 α 9°</p></td>
+<td class="text-right"><p>153.72</p></td>
+<td class="text-right"><p>1.1629</p></td>
+<td class="text-right"><p>138.23</p></td>
+<td class="text-right"><p>78.45</p></td>
+<td class="text-right"><p>59.78</p></td>
+<td class="text-right"><p>137.72</p></td>
+</tr>
+</tbody>
+</table>
+<p>Scalar dissipation against the paper on S809 at equal cl: +2 to +3 counts in the bucket, −8 counts at the
+corner (cl 0.88–0.98), +12 to +15 counts above cl 1.06. The matrix results are the ones to compare with
+the paper.</p>
+<p>Transition location on NLF(1)-0416, distance to the measured band (fraction of chord, upper / lower
+surface), scalar: GR 0.041 / 0.006, SA-γ 0.017 / 0.016, SA-BCM 0.024 / 0.013.</p>
+</section>
+</section>
+<section id="three-models-on-one-set-up-campaign-24-minmodel-2d">
+<h2>3. Three models on one set-up (campaign <code class="docutils literal notranslate"><span class="pre">24_minmodel_2d</span></code>)<a class="headerlink" href="#three-models-on-one-set-up-campaign-24-minmodel-2d" title="Link to this heading"></a></h2>
+<p>Scalar dissipation (<code class="docutils literal notranslate"><span class="pre">vis4</span></code> 0.01), ν̃_∞ per model (GR 2.79e-7, SA-γ 1e-7 or 2.79e-7, SA-BCM 1e-9).</p>
+<section id="naca-0012-2-7-re-2-92e6-tu-0-5-mesh-study-24-a">
+<h3>3.1 NACA 0012, α 2.7°, Re 2.92e6, Tu 0.5 %, mesh study (24-A)<a class="headerlink" href="#naca-0012-2-7-re-2-92e6-tu-0-5-mesh-study-24-a" title="Link to this heading"></a></h3>
+<p>All 18 runs reduced 8 orders (jobs 1962375–79).</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Model</p></th>
+<th class="head text-right"><p>Cells</p></th>
+<th class="head text-right"><p>cl</p></th>
+<th class="head text-right"><p>cd [counts]</p></th>
+<th class="head text-right"><p>cdp</p></th>
+<th class="head text-right"><p>cdv</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>GR</p></td>
+<td class="text-right"><p>753 989</p></td>
+<td class="text-right"><p>0.30169</p></td>
+<td class="text-right"><p>63.45</p></td>
+<td class="text-right"><p>12.93</p></td>
+<td class="text-right"><p>50.52</p></td>
+</tr>
+<tr class="row-odd"><td><p>GR</p></td>
+<td class="text-right"><p>381 240</p></td>
+<td class="text-right"><p>0.30157</p></td>
+<td class="text-right"><p>63.36</p></td>
+<td class="text-right"><p>13.45</p></td>
+<td class="text-right"><p>49.91</p></td>
+</tr>
+<tr class="row-even"><td><p>GR</p></td>
+<td class="text-right"><p>193 224</p></td>
+<td class="text-right"><p>0.30113</p></td>
+<td class="text-right"><p>62.19</p></td>
+<td class="text-right"><p>14.24</p></td>
+<td class="text-right"><p>47.95</p></td>
+</tr>
+<tr class="row-odd"><td><p>GR</p></td>
+<td class="text-right"><p>98 736</p></td>
+<td class="text-right"><p>0.29987</p></td>
+<td class="text-right"><p>60.20</p></td>
+<td class="text-right"><p>15.65</p></td>
+<td class="text-right"><p>44.55</p></td>
+</tr>
+<tr class="row-even"><td><p>SA-γ</p></td>
+<td class="text-right"><p>753 989</p></td>
+<td class="text-right"><p>0.30278</p></td>
+<td class="text-right"><p>69.69</p></td>
+<td class="text-right"><p>13.66</p></td>
+<td class="text-right"><p>56.02</p></td>
+</tr>
+<tr class="row-odd"><td><p>SA-γ</p></td>
+<td class="text-right"><p>193 224</p></td>
+<td class="text-right"><p>0.30239</p></td>
+<td class="text-right"><p>67.13</p></td>
+<td class="text-right"><p>14.71</p></td>
+<td class="text-right"><p>52.42</p></td>
+</tr>
+<tr class="row-even"><td><p>SA-BCM (smooth)</p></td>
+<td class="text-right"><p>753 989</p></td>
+<td class="text-right"><p>0.30445</p></td>
+<td class="text-right"><p>67.69</p></td>
+<td class="text-right"><p>13.24</p></td>
+<td class="text-right"><p>54.45</p></td>
+</tr>
+<tr class="row-odd"><td><p>SA-BCM (smooth)</p></td>
+<td class="text-right"><p>193 224</p></td>
+<td class="text-right"><p>0.30417</p></td>
+<td class="text-right"><p>66.01</p></td>
+<td class="text-right"><p>14.39</p></td>
+<td class="text-right"><p>51.62</p></td>
+</tr>
+</tbody>
+</table>
+<p>Richardson extrapolation (order 2 assumed from the two finest levels, safety factor 3): error of the
+193 224-cell mesh in cd is −2.1 % (GR), −4.7 % (SA-γ), −3.0 % (SA-BCM). The observed order on cd is
+irregular (2.6–7.4, because cdp and cdv compensate); a least-squares re-analysis gives an error of 3–6 %
+and an uncertainty of 5–8 % on that mesh. Read the level as “a few per cent”, not as a certified value.</p>
+</section>
+<section id="validation-polars-all-models-24-b-cd-in-counts">
+<h3>3.2 Validation polars, all models (24-B), cd in counts<a class="headerlink" href="#validation-polars-all-models-24-b-cd-in-counts" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Case</p></th>
+<th class="head text-right"><p>GR</p></th>
+<th class="head text-right"><p>SA-γ</p></th>
+<th class="head text-right"><p>SA-BCM (smooth)</p></th>
+<th class="head text-right"><p>SA (fully turbulent)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>NLF α 0°</p></td>
+<td class="text-right"><p>52.85</p></td>
+<td class="text-right"><p>57.16</p></td>
+<td class="text-right"><p>53.79</p></td>
+<td class="text-right"><p>98.84</p></td>
+</tr>
+<tr class="row-odd"><td><p>NLF α 4°</p></td>
+<td class="text-right"><p>65.58</p></td>
+<td class="text-right"><p>69.28</p></td>
+<td class="text-right"><p>64.87</p></td>
+<td class="text-right"><p>112.76</p></td>
+</tr>
+<tr class="row-even"><td><p>NLF α 6°</p></td>
+<td class="text-right"><p>80.16</p></td>
+<td class="text-right"><p>84.09 (5.6 orders)</p></td>
+<td class="text-right"><p>78.78</p></td>
+<td class="text-right"><p>125.82</p></td>
+</tr>
+<tr class="row-odd"><td><p>S809 α 0°</p></td>
+<td class="text-right"><p>63.43</p></td>
+<td class="text-right"><p>65.93</p></td>
+<td class="text-right"><p>62.96</p></td>
+<td class="text-right"><p>116.06</p></td>
+</tr>
+<tr class="row-even"><td><p>S809 α 4°</p></td>
+<td class="text-right"><p>66.42</p></td>
+<td class="text-right"><p>69.54</p></td>
+<td class="text-right"><p>66.62</p></td>
+<td class="text-right"><p>126.25</p></td>
+</tr>
+<tr class="row-odd"><td><p>S809 α 6°</p></td>
+<td class="text-right"><p>78.87</p></td>
+<td class="text-right"><p>74.79</p></td>
+<td class="text-right"><p>72.02</p></td>
+<td class="text-right"><p>140.05</p></td>
+</tr>
+<tr class="row-even"><td><p>S809 α 7°</p></td>
+<td class="text-right"><p>97.10</p></td>
+<td class="text-right"><p>78.82</p></td>
+<td class="text-right"><p>76.59</p></td>
+<td class="text-right"><p>150.07</p></td>
+</tr>
+<tr class="row-odd"><td><p>S809 α 9°</p></td>
+<td class="text-right"><p>153.72</p></td>
+<td class="text-right"><p>169.11 (3.2 orders)</p></td>
+<td class="text-right"><p>159.12</p></td>
+<td class="text-right"><p>179.25</p></td>
+</tr>
+</tbody>
+</table>
+<p>Convergence: GR 23/23, SA 23/23, SA-BCM 23/23 (one point at 7.5 orders), SA-γ 16–17 of 23 (the others at
+3.2–6.0 orders). With matrix dissipation (24-C): GR 23/23, SA-BCM original 23/23, SA-γ 22/23 (two points
+needed <code class="docutils literal notranslate"><span class="pre">sgammaArtVisc</span></code> 10; S809 α 8° stays at 1.3e-5).
+At S809 α 6–7° only GR moves transition forward on the upper surface; the two local models stay 20 counts
+lower.</p>
+<p>Model forms of these polars. SA-γ: without artificial viscosity (<code class="docutils literal notranslate"><span class="pre">sgammaArtVisc</span></code> 0) except the two matrix
+points noted above; this is the accepted form for the polars. SA-BCM: smooth form in scalar and original
+form in matrix in the main set; the original form in scalar also exists on the same meshes (job 2168686,
+ν̃_∞ ratio 1e-9: 22 of 23 points at 8 orders, NLF α 4° 64.73 counts, S809 α 6° 71.76; within 0.4 count of
+the smooth form where both converged), in <code class="docutils literal notranslate"><span class="pre">showcase/validation_2d/03_four_model_polars/sabcm_original_scalar/</span></code>.
+The later optimisations used the original form.</p>
+</section>
+<section id="free-stream-24-d-nlf-1-0416-4-cd-in-counts">
+<h3>3.3 Free-stream ν̃ (24-D), NLF(1)-0416 α 4°, cd in counts<a class="headerlink" href="#free-stream-24-d-nlf-1-0416-4-cd-in-counts" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p><code class="docutils literal notranslate"><span class="pre">eddyVisInfRatio</span></code></p></th>
+<th class="head text-right"><p>GR</p></th>
+<th class="head"><p>Note</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>9e-3 (default)</p></td>
+<td class="text-right"><p>75.51</p></td>
+<td><p>laminar region largely lost</p></td>
+</tr>
+<tr class="row-odd"><td><p>1e-5</p></td>
+<td class="text-right"><p>66.49</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>2.79e-7</p></td>
+<td class="text-right"><p>65.58</p></td>
+<td><p>value used</p></td>
+</tr>
+<tr class="row-odd"><td><p>1e-7</p></td>
+<td class="text-right"><p>65.33</p></td>
+<td><p>S809 α 2° falls into a limit cycle at this value</p></td>
+</tr>
+</tbody>
+</table>
+<p>SA-BCM goes from 112.73 (9e-3) to 64.87 (1e-9); SA-γ from 72.08 (9e-3, not converged) to 68.16.
+An optimised laminar shape is far more sensitive than the baseline: GR optimum 31.25 (2.79e-7) → 38.20
+(1e-5) → 48.69 counts (9e-3), against 62.19 → 63.48 → 69.29 for the NACA 0012.</p>
+</section>
+</section>
+<section id="nlf-2-0415-infinite-swept-wing-crossflow-campaign-13-nlf0415-swept">
+<h2>4. NLF(2)-0415 infinite swept wing: crossflow (campaign <code class="docutils literal notranslate"><span class="pre">13_nlf0415_swept</span></code>)<a class="headerlink" href="#nlf-2-0415-infinite-swept-wing-crossflow-campaign-13-nlf0415-swept" title="Link to this heading"></a></h2>
+<p>P&amp;Z Section V.C. GR with <code class="docutils literal notranslate"><span class="pre">transitionCrossflow=True</span></code>, matrix dissipation (<code class="docutils literal notranslate"><span class="pre">vis4</span></code> 0.04, <code class="docutils literal notranslate"><span class="pre">epsShear</span></code> 0,
+<code class="docutils literal notranslate"><span class="pre">epsAcoustic</span></code> 0.25), M 0.10, α −4°, sweep 45° (through the side-slip angle, periodic span), Tu 0.20 %,
+roughness 3.3e-6, ν̃_∞ 2.79e-7, Reynolds number on the chord normal to the leading edge, 64 800 cells
+(541 × 121 nodes; paper grid 81.6k nodes). Job 1826778, 9 ranks per case.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-right"><p>Re / 1e6</p></th>
+<th class="head text-right"><p>x_tr/c, this code</p></th>
+<th class="head text-right"><p>x_tr/c, paper</p></th>
+<th class="head text-right"><p>x_tr/c, experiment</p></th>
+<th class="head text-right"><p>vs paper</p></th>
+<th class="head text-right"><p>cl</p></th>
+<th class="head text-right"><p>cd [counts]</p></th>
+<th class="head text-right"><p>cdp</p></th>
+<th class="head text-right"><p>cdv</p></th>
+<th class="head text-right"><p>Iterations</p></th>
+<th class="head text-right"><p>residual / initial</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-right"><p>1.796</p></td>
+<td class="text-right"><p>0.680</p></td>
+<td class="text-right"><p>0.710</p></td>
+<td class="text-right"><p>0.780</p></td>
+<td class="text-right"><p>−4.2 %</p></td>
+<td class="text-right"><p>−0.09793</p></td>
+<td class="text-right"><p>71.08</p></td>
+<td class="text-right"><p>17.63</p></td>
+<td class="text-right"><p>53.45</p></td>
+<td class="text-right"><p>591</p></td>
+<td class="text-right"><p>8.3e-10</p></td>
+</tr>
+<tr class="row-odd"><td class="text-right"><p>2.000</p></td>
+<td class="text-right"><p>0.604</p></td>
+<td class="text-right"><p>0.623</p></td>
+<td class="text-right"><p>0.731</p></td>
+<td class="text-right"><p>−3.1 %</p></td>
+<td class="text-right"><p>−0.10154</p></td>
+<td class="text-right"><p>72.85</p></td>
+<td class="text-right"><p>17.76</p></td>
+<td class="text-right"><p>55.09</p></td>
+<td class="text-right"><p>615</p></td>
+<td class="text-right"><p>6.7e-10</p></td>
+</tr>
+<tr class="row-even"><td class="text-right"><p>2.204</p></td>
+<td class="text-right"><p>0.531</p></td>
+<td class="text-right"><p>0.541</p></td>
+<td class="text-right"><p>0.578</p></td>
+<td class="text-right"><p>−1.9 %</p></td>
+<td class="text-right"><p>−0.10399</p></td>
+<td class="text-right"><p>73.98</p></td>
+<td class="text-right"><p>17.74</p></td>
+<td class="text-right"><p>56.24</p></td>
+<td class="text-right"><p>634</p></td>
+<td class="text-right"><p>2.1e-10</p></td>
+</tr>
+<tr class="row-odd"><td class="text-right"><p>2.370</p></td>
+<td class="text-right"><p>0.484</p></td>
+<td class="text-right"><p>0.486</p></td>
+<td class="text-right"><p>0.504</p></td>
+<td class="text-right"><p>−0.4 %</p></td>
+<td class="text-right"><p>−0.10552</p></td>
+<td class="text-right"><p>74.69</p></td>
+<td class="text-right"><p>17.66</p></td>
+<td class="text-right"><p>57.03</p></td>
+<td class="text-right"><p>627</p></td>
+<td class="text-right"><p>3.7e-10</p></td>
+</tr>
+<tr class="row-even"><td class="text-right"><p>2.498</p></td>
+<td class="text-right"><p>0.447</p></td>
+<td class="text-right"><p>0.444</p></td>
+<td class="text-right"><p>0.446</p></td>
+<td class="text-right"><p>+0.7 %</p></td>
+<td class="text-right"><p>−0.10658</p></td>
+<td class="text-right"><p>75.24</p></td>
+<td class="text-right"><p>17.57</p></td>
+<td class="text-right"><p>57.67</p></td>
+<td class="text-right"><p>633</p></td>
+<td class="text-right"><p>1.6e-09</p></td>
+</tr>
+<tr class="row-odd"><td class="text-right"><p>3.000</p></td>
+<td class="text-right"><p>0.339</p></td>
+<td class="text-right"><p>0.349</p></td>
+<td class="text-right"><p>0.327</p></td>
+<td class="text-right"><p>−2.9 %</p></td>
+<td class="text-right"><p>−0.10888</p></td>
+<td class="text-right"><p>76.06</p></td>
+<td class="text-right"><p>16.96</p></td>
+<td class="text-right"><p>59.11</p></td>
+<td class="text-right"><p>495</p></td>
+<td class="text-right"><p>2.1e-10</p></td>
+</tr>
+<tr class="row-even"><td class="text-right"><p>3.498</p></td>
+<td class="text-right"><p>0.266</p></td>
+<td class="text-right"><p>0.266</p></td>
+<td class="text-right"><p>0.297</p></td>
+<td class="text-right"><p>+0.1 %</p></td>
+<td class="text-right"><p>−0.10984</p></td>
+<td class="text-right"><p>75.76</p></td>
+<td class="text-right"><p>15.91</p></td>
+<td class="text-right"><p>59.84</p></td>
+<td class="text-right"><p>582</p></td>
+<td class="text-right"><p>2.1e-09</p></td>
+</tr>
+</tbody>
+</table>
+<p>Mean absolute difference in x_tr: 1.9 % against the paper, 8.1 % against the experiment. x_tr is the
+steepest rise of the smoothed upper-surface skin friction in 0.10 &lt; x/c &lt; 0.85. No force data is
+available for comparison. The paper and experiment values were digitised.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Check</p></th>
+<th class="head"><p>Result</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Scalar dissipation (<code class="docutils literal notranslate"><span class="pre">vis4</span></code> 0.01)</p></td>
+<td><p>Converges 8 orders in 7–14 min but x_tr ≈ 0.83–0.84 at every Reynolds number (bubble-triggered). Helicity parameter mid boundary layer 0.063–0.083 against the threshold 0.1066. Those runs used the wrong Reynolds length (√2).</p></td>
+</tr>
+<tr class="row-odd"><td><p>Mesh refinement</p></td>
+<td><p>64 800 / 129 200 / 259 200 cells all converged; cd changes by 0.5–0.6 % (70.15 / 70.23 / 70.58 counts and 75.08 / 75.31 / 75.48). x_tr per level was not tabulated, and this check ran at the wrong Reynolds length.</p></td>
+</tr>
+<tr class="row-even"><td><p>Reynolds length</p></td>
+<td><p>Until the final sweep the Reynolds number was based on the streamwise chord (factor √2 too low); the resulting error grew with Re and looked like weak crossflow.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="sickle-wing-crossflow-in-3d-campaign-07-sickle-wing">
+<h2>5. Sickle wing: crossflow in 3D (campaign <code class="docutils literal notranslate"><span class="pre">07_sickle_wing</span></code>)<a class="headerlink" href="#sickle-wing-crossflow-in-3d-campaign-07-sickle-wing" title="Link to this heading"></a></h2>
+<p>P&amp;Z Section V.D. M 0.16, α −2.6°, Re 2.75e6, Tu 0.17 %, crossflow on, matrix dissipation, ν̃_∞ 5e-7,
+medium grid of the paper’s authors (4 404 960 cells). Run v14: 64 ranks, 6426 iterations, 17.7 h.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Quantity</p></th>
+<th class="head"><p>This code</p></th>
+<th class="head"><p>Paper (read from its figure)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>CL</p></td>
+<td><p>−0.0664</p></td>
+<td><p>−0.0640 … −0.0660</p></td>
+</tr>
+<tr class="row-odd"><td><p>CD</p></td>
+<td><p>64.72 counts (cdp 16.89, cdv 47.83)</p></td>
+<td><p>60 … 63 counts</p></td>
+</tr>
+<tr class="row-even"><td><p>Convergence</p></td>
+<td><p>total residual reduced 6.25 orders; density residual 3.4e-8 relative; target 1e-8 not reached</p></td>
+<td><p>—</p></td>
+</tr>
+</tbody>
+</table>
+<p>Status: <strong>converged 6.25 orders, comparison qualitative.</strong> The transition front follows the experimental
+line and moves forward at the kinks; with crossflow off on the same grid it misses those by about half a
+chord, and CD is 12 counts lower. A station-by-station comparison of x_tr with the paper was not done.
+The residual stayed flat for about 15 h while the crossflow front settled, then dropped 20× in 80 iterations.</p>
+<p>Not validation: in-house meshes of the same wing give converged solutions (five levels, 1.3–22.5 M cells,
+6.6–9.5 orders) but CL of the opposite sign (+0.054) and CD 47 % above the paper. The cause was not
+closed; the geometry of the in-house meshes is the suspect. The authors’ grid was received privately and
+is not redistributed with this repository.</p>
+</section>
+<section id="d-wing-mesh-study">
+<h2>6. 3D wing: mesh study<a class="headerlink" href="#d-wing-mesh-study" title="Link to this heading"></a></h2>
+<p>GR, crossflow off, low Mach number, scalar dissipation, on a family of five meshes from 0.46 to 7.4 M cells.
+There is no reference solution: this is a solver and mesh study.</p>
+<ul class="simple">
+<li><p>The solve converged 8 orders on four levels; the finest stopped at 7.6.</p></li>
+<li><p>The answer is <strong>not mesh-converged</strong>: cd still moved 5.6 % between the two finest levels, all of it in cdp.</p></li>
+<li><p>A separate chordwise ladder showed that the transition front converges only from about 400 points around
+the section. With fewer points the front sits at about half its converged chord position, while cd moves
+only a few per cent. Check the front, not only the forces, when choosing a 3D mesh.</p></li>
+</ul>
+</section>
+<section id="flat-plate-campaign-10-tmr-flatplate">
+<h2>7. Flat plate (campaign <code class="docutils literal notranslate"><span class="pre">10_tmr_flatplate</span></code>)<a class="headerlink" href="#flat-plate-campaign-10-tmr-flatplate" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Case</p></th>
+<th class="head"><p>Result</p></th>
+<th class="head"><p>Status</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>SA, fully turbulent, NASA TMR conditions (M 0.2, Re 5e6 per unit length), total-pressure inflow</p></td>
+<td><p>cd against CFL3D: +0.25 %, +0.16 %, +0.08 % on 137×97, 273×193, 545×385 points; upwind on the finest grid +0.02 %</p></td>
+<td><p>validated</p></td>
+</tr>
+<tr class="row-odd"><td><p>GR, free transition, Re 2.5e6, Tu 0.10 %, matrix dissipation, ν̃_∞ 5e-7, total-pressure inflow</p></td>
+<td><p>cd 20.05 / 19.67 / 19.51 counts on the three grids; reference band 18.4–19.5 counts with x_tr 1.0–1.2. Total residual reduced 8 orders on all three (ratios 1.8e-9 / 5.4e-9 / 9.7e-9 in the logs); job notes report x_tr 1.01–1.03.</p></td>
+<td><p>converged 8 orders; upper edge of the reference band</p></td>
+</tr>
+<tr class="row-even"><td><p>GR, same conditions, scalar dissipation</p></td>
+<td><p>coarse grid 18.09 counts, x_tr 1.055; medium grid fell to a laminar solution; fine grid stalled</p></td>
+<td><p>partial</p></td>
+</tr>
+</tbody>
+</table>
+<p>An earlier +0.7 % error of the SA case was traced to a far-field inflow instead of total pressure.
+A separate note reports x_tr ≈ 0.83 for a matrix setting on the coarse grid; it probably refers to a
+far-field round and was not resolved.</p>
+</section>
+<section id="optimisation">
+<h2>8. Optimisation<a class="headerlink" href="#optimisation" title="Link to this heading"></a></h2>
+<p>All 2D optimisations: NACA 0012 start, free-form deformation box with 20 shape variables plus α, lift
+constraint, volume ≥ initial, thickness bounds, SLSQP, 193 224-cell mesh unless stated.</p>
+<section id="single-point-gr-finished">
+<h3>8.1 Single-point, GR (finished)<a class="headerlink" href="#single-point-gr-finished" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Design point</p></th>
+<th class="head"><p>Scheme</p></th>
+<th class="head text-right"><p>Start cd [counts]</p></th>
+<th class="head text-right"><p>Optimum cd</p></th>
+<th class="head text-right"><p>Change</p></th>
+<th class="head"><p>Source</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Tu 0.3 %, cl 0.5</p></td>
+<td><p>scalar</p></td>
+<td class="text-right"><p>65.1</p></td>
+<td class="text-right"><p>31.6</p></td>
+<td class="text-right"><p>−51.5 %</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">24_minmodel_2d</span></code>, 24-F</p></td>
+</tr>
+<tr class="row-odd"><td><p>Tu 0.3 %, cl 0.5</p></td>
+<td><p>matrix</p></td>
+<td class="text-right"><p>66.0</p></td>
+<td class="text-right"><p>30.7</p></td>
+<td class="text-right"><p>−53.6 %</p></td>
+<td><p>24-F</p></td>
+</tr>
+<tr class="row-even"><td><p>Tu 0.5 %, cl 0.3</p></td>
+<td><p>scalar</p></td>
+<td class="text-right"><p>62.19</p></td>
+<td class="text-right"><p>31.24 (cdp 8.41, cdv 22.83)</p></td>
+<td class="text-right"><p>−49.8 %</p></td>
+<td><p>24-E</p></td>
+</tr>
+<tr class="row-odd"><td><p>Tu 1 %, cl 0.5</p></td>
+<td><p>scalar</p></td>
+<td class="text-right"><p>81.5</p></td>
+<td class="text-right"><p>44.8</p></td>
+<td class="text-right"><p>−45.0 %</p></td>
+<td><p>24-F</p></td>
+</tr>
+<tr class="row-even"><td><p>Tu 0.3 %, cl 0.6</p></td>
+<td><p>scalar</p></td>
+<td class="text-right"><p>70.4</p></td>
+<td class="text-right"><p>32.3</p></td>
+<td class="text-right"><p>−54.2 %</p></td>
+<td><p>24-F</p></td>
+</tr>
+<tr class="row-odd"><td><p>Tu 0.3 %, cl 0.7</p></td>
+<td><p>scalar</p></td>
+<td class="text-right"><p>77.1</p></td>
+<td class="text-right"><p>33.3</p></td>
+<td class="text-right"><p>−56.8 %</p></td>
+<td><p>24-F</p></td>
+</tr>
+<tr class="row-even"><td><p>Tu 0.5 %, cl 0.3, earlier set-up (default ν̃_∞, <code class="docutils literal notranslate"><span class="pre">vis4</span></code> 0.0156)</p></td>
+<td><p>scalar</p></td>
+<td class="text-right"><p>69.36</p></td>
+<td class="text-right"><p>34.93 (cdp 10.34, cdv 24.59)</p></td>
+<td class="text-right"><p>−49.6 %</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">08_optimization</span></code>, job 1927080</p></td>
+</tr>
+<tr class="row-odd"><td><p>Re 6e6, Tu 0.094 %, cl 0.3, 98 736 cells, earlier set-up</p></td>
+<td><p>scalar</p></td>
+<td class="text-right"><p>68.75</p></td>
+<td class="text-right"><p>36.10</p></td>
+<td class="text-right"><p>−47.5 %</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">08_optimization/2d</span></code>; SA control 88.75 → 85.66 (−3.5 %)</p></td>
+</tr>
+</tbody>
+</table>
+<p>Caveats: all stopped on a stall rule (less than 0.1 count over 10 major iterations) or on the time limit,
+not on the optimiser’s criterion. The optimum from a second start (the SA optimum) reaches the same drag
+(31.25 counts). The scalar optimum at Tu 0.3 % does not hold on the next finer mesh (31.6 → 40.7 counts on
+381 240 cells) or in matrix dissipation (41.7); the matrix optimum does (30.7 on both meshes, the finer
+one at five orders). The earlier-set-up optima were never re-trimmed.</p>
+</section>
+<section id="single-point-sa-and-sa-bcm">
+<h3>8.2 Single-point, SA-γ and SA-BCM<a class="headerlink" href="#single-point-sa-and-sa-bcm" title="Link to this heading"></a></h3>
+<p>Own model, Tu 0.3 %, cl 0.5; cd in counts and change against the NACA 0012 in the same model and scheme.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Model</p></th>
+<th class="head"><p>Start (scalar / matrix)</p></th>
+<th class="head"><p>Optimum, scalar</p></th>
+<th class="head"><p>Optimum, matrix</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>GR (for reference)</p></td>
+<td><p>65.1 / 66.0</p></td>
+<td><p>31.6 (−51.5 %)</p></td>
+<td><p>30.7 (−53.6 %)</p></td>
+</tr>
+<tr class="row-odd"><td><p>SA-γ</p></td>
+<td><p>68.4 / 72.0</p></td>
+<td><p>32.3 (−52.7 %)</p></td>
+<td><p>46.5 (−35.4 %)</p></td>
+</tr>
+<tr class="row-even"><td><p>SA-BCM (original)</p></td>
+<td><p>65.5 / 68.3</p></td>
+<td><p>31.3 (−52.2 %)</p></td>
+<td><p>48.8 (−28.5 %)</p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Settings are not uniform</strong>: the SA-γ scalar optima ran with the tanh onset and no artificial viscosity and the matrix ones with coefficient 5; the SA-BCM matrix optimisation was still running when the numbers were taken; two sets
+of scalar optima exist.</p>
+</section>
+<section id="do-the-optima-of-the-simpler-models-hold-in-gr">
+<h3>8.3 Do the optima of the simpler models hold in GR?<a class="headerlink" href="#do-the-optima-of-the-simpler-models-hold-in-gr" title="Link to this heading"></a></h3>
+<p>Optimum of each model re-analysed with GR at the same lift (old design point Tu 0.5 %, cl 0.3, scalar):</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Optimum from</p></th>
+<th class="head text-right"><p>Gain in its own model</p></th>
+<th class="head text-right"><p>Gain in GR</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>GR</p></td>
+<td class="text-right"><p>−49.8 %</p></td>
+<td class="text-right"><p>(same)</p></td>
+</tr>
+<tr class="row-odd"><td><p>SA-γ</p></td>
+<td class="text-right"><p>−50.5 %</p></td>
+<td class="text-right"><p>−37.5 % (38.85)</p></td>
+</tr>
+<tr class="row-even"><td><p>SA-γ, second start</p></td>
+<td class="text-right"><p>−46.0 %</p></td>
+<td class="text-right"><p>−17.5 % (51.31)</p></td>
+</tr>
+<tr class="row-odd"><td><p>SA-BCM (smooth)</p></td>
+<td class="text-right"><p>−27.8 %</p></td>
+<td class="text-right"><p>−26.0 % (46.05)</p></td>
+</tr>
+</tbody>
+</table>
+<p>At Tu 0.3 %, cl 0.5, matrix dissipation, judged by GR (NACA 66.0 counts): GR optimum 30.7 (−53.6 %);
+SA-γ optimum 78.3 (+18.6 %); SA-BCM optimum 59.2 (−10.3 %, provisional). The comparison is circular in the
+sense that GR is the judge; no independent method (for example e^N) has been applied.</p>
+<p>GR optimum away from its design point (Tu 0.5 %, cl 0.3), gain in GR: −17.3 % at Tu 0.8 %, −6.9 % at Tu 1 %,
++1.4 % at Tu 1.5 %; −33.6 % at cl 0.4, −18.3 % at cl 0.5.</p>
+</section>
+<section id="multipoint">
+<h3>8.4 Multipoint<a class="headerlink" href="#multipoint" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Run</p></th>
+<th class="head"><p>Model</p></th>
+<th class="head"><p>Result</p></th>
+<th class="head"><p>Status</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>(Tu %, cl) = (0.5, 0.3), (1.0, 0.3), (0.5, 0.4), equal weights</p></td>
+<td><p>GR, scalar</p></td>
+<td><p>−41.5 % / −40.7 % / −43.4 % per point; lift constraints met to 2e-5 (job 1980228)</p></td>
+<td><p>finished (stall rule)</p></td>
+</tr>
+<tr class="row-odd"><td><p>same</p></td>
+<td><p>SA-γ, SA-BCM</p></td>
+<td><p>first runs lost in a node failure</p></td>
+<td><p>provisional</p></td>
+</tr>
+<tr class="row-even"><td><p>(0.3, 0.5), (1.0, 0.5), (0.3, 0.7)</p></td>
+<td><p>GR</p></td>
+<td><p>−38.9 % / −39.9 % / −45.5 %</p></td>
+<td><p>kept</p></td>
+</tr>
+<tr class="row-odd"><td><p>same</p></td>
+<td><p>SA-BCM / SA-γ</p></td>
+<td><p>−28.5 / −15.5 / −37.8 %; SA-γ −40.5 / −27.3 / missing</p></td>
+<td><p>SA-γ to redo</p></td>
+</tr>
+<tr class="row-even"><td><p>(0.3, 0.5), (0.6, 0.5), (0.3, 0.7), matrix</p></td>
+<td><p>GR</p></td>
+<td><p>no result written up</p></td>
+<td><p>open</p></td>
+</tr>
+</tbody>
+</table>
+<p>A multipoint with a clean-air point (Tu 0.07 %) failed: the GR solve at that point did not converge in 40
+of 69 evaluations.</p>
+</section>
+<section id="d-wing-optimisation-with-gr-attempt-unfinished">
+<h3>8.5 3D wing optimisation with GR (attempt, unfinished)<a class="headerlink" href="#d-wing-optimisation-with-gr-attempt-unfinished" title="Link to this heading"></a></h3>
+<p>A 3D wing optimisation with GR was attempted (13.7 M cells, 182 shape variables, adjoint to 1e-3). It was
+not finished: the lift constraint stayed open by 0.5–0.7 %, so part of the drag reduction was lift, and no
+optimum was re-analysed from a cold start. Cost: about 5 h per flow solve and 2 h per adjoint. No result
+from it should be quoted.</p>
+</section>
+</section>
+<section id="sa-bcm-article-cases">
+<h2>9. SA-BCM article cases<a class="headerlink" href="#sa-bcm-article-cases" title="Link to this heading"></a></h2>
+<p>A package for an article on a differentiable reformulation of SA-BCM exists (<code class="docutils literal notranslate"><span class="pre">showcase/bcm_article/</span></code>),
+computed with an earlier code version and the old option names. The numbers reproduce:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Case (cold, trimmed re-solves)</p></th>
+<th class="head text-right"><p>cd [counts]</p></th>
+<th class="head text-right"><p>cdv</p></th>
+<th class="head text-right"><p>cdp</p></th>
+<th class="head"><p>Change</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>2D NACA 0012, SA baseline</p></td>
+<td class="text-right"><p>94.21</p></td>
+<td class="text-right"><p>75.50</p></td>
+<td class="text-right"><p>18.71</p></td>
+<td><p>—</p></td>
+</tr>
+<tr class="row-odd"><td><p>2D, SA-BCM baseline</p></td>
+<td class="text-right"><p>68.20</p></td>
+<td class="text-right"><p>55.48</p></td>
+<td class="text-right"><p>12.71</p></td>
+<td><p>—</p></td>
+</tr>
+<tr class="row-even"><td><p>2D, SA optimisation</p></td>
+<td class="text-right"><p>92.19</p></td>
+<td class="text-right"><p>75.87</p></td>
+<td class="text-right"><p>16.32</p></td>
+<td><p>−2.1 % (vs SA)</p></td>
+</tr>
+<tr class="row-odd"><td><p>2D, SA-BCM optimisation</p></td>
+<td class="text-right"><p>46.13</p></td>
+<td class="text-right"><p>33.03</p></td>
+<td class="text-right"><p>13.10</p></td>
+<td><p>−32.4 %</p></td>
+</tr>
+<tr class="row-even"><td><p>2D, SA optimum re-optimised with SA-BCM</p></td>
+<td class="text-right"><p>46.39</p></td>
+<td class="text-right"><p>37.47</p></td>
+<td class="text-right"><p>8.92</p></td>
+<td><p>−32.0 %</p></td>
+</tr>
+</tbody>
+</table>
+<p>A 3D wing case of the same article is not reproduced here.</p>
+<p><strong>What still holds.</strong> Later tests withdrew the central claims of that article:</p>
+<ul class="simple">
+<li><p>With the same solver recipe, the original SA-BCM form converges as well as the smooth one.</p></li>
+<li><p>Its adjoint derivatives are correct once the flow is converged. The large errors came from a stalled flow
+and an under-converged complex-step reference.</p></li>
+<li><p>Smoothing does not make the derivatives more reliable. The 2D optimum that seemed to show a failure of the
+original form was an artefact of the dissipation coefficient (46.13 counts with <code class="docutils literal notranslate"><span class="pre">vis4</span></code> 0.0156 against
+84.64 with 0.01).</p></li>
+<li><p>What remains is that the smooth form converges faster at the optimisation tolerance 1e-6 on the
+production mesh: 163 against 375 iterations on the baseline wing.</p></li>
+</ul>
+</section>
+<section id="cost-relative-to-sa">
+<h2>10. Cost relative to SA<a class="headerlink" href="#cost-relative-to-sa" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Measurement</p></th>
+<th class="head text-right"><p>SA</p></th>
+<th class="head text-right"><p>SA-BCM</p></th>
+<th class="head text-right"><p>GR</p></th>
+<th class="head"><p>Source campaign</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Time per iteration, NLF(1)-0416, 98 736 cells, 16 ranks, matrix [ms]</p></td>
+<td class="text-right"><p>24.3</p></td>
+<td class="text-right"><p>25.0</p></td>
+<td class="text-right"><p>62.9</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">17_cost_ab_clean</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Time to 8 orders, same case [s]</p></td>
+<td class="text-right"><p>529</p></td>
+<td class="text-right"><p>554</p></td>
+<td class="text-right"><p>699</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">17_cost_ab_clean</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Memory per rank, same case [MB]</p></td>
+<td class="text-right"><p>262</p></td>
+<td class="text-right"><p>261</p></td>
+<td class="text-right"><p>333</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">17_cost_ab_clean</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Flow solve relative to SA (to 7 orders, scalar)</p></td>
+<td class="text-right"><p>1.00</p></td>
+<td class="text-right"><p>1.00</p></td>
+<td class="text-right"><p>1.84</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">18_paper_cond_cost</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Adjoint solve relative to SA</p></td>
+<td class="text-right"><p>1.00</p></td>
+<td class="text-right"><p>1.70</p></td>
+<td class="text-right"><p>2.27</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">18_paper_cond_cost</span></code></p></td>
+</tr>
+</tbody>
+</table>
+<p>GR scaling on one node: flow solve 1.0 / 1.9 / 3.2× faster on 32 / 64 / 128 ranks; adjoint 1.0 / 1.64 /
+2.96× (campaign <code class="docutils literal notranslate"><span class="pre">23_scalability</span></code>). GR memory in 3D with NK: about 28e-6 GB per cell.</p>
+</section>
+<section id="what-is-missing">
+<h2>11. What is missing<a class="headerlink" href="#what-is-missing" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Gap</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Converged solutions recomputed with the cleaned branch (none yet).</p></td>
+</tr>
+<tr class="row-odd"><td><p>A written per-α difference table and transition locations for the 2D matrix series.</p></td>
+</tr>
+<tr class="row-even"><td><p>Sickle wing to 8 orders; station-wise x_tr against the paper; explanation of the in-house-mesh sign of CL.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Mesh-converged 3D forces; 3D optimisation finished and verified from a cold start.</p></td>
+</tr>
+<tr class="row-even"><td><p>Final SA-γ calibration and all SA-γ results; final SA-BCM matrix optima.</p></td>
+</tr>
+<tr class="row-odd"><td><p>An independent judge (not GR) for the cross-model comparison of optima.</p></td>
+</tr>
+<tr class="row-even"><td><p>Any rotating case.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="options.html" class="btn btn-neutral float-left" title="Options added by this fork" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="verification.html" class="btn btn-neutral float-right" title="Verification" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2022, MDO Lab.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

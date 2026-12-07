@@ -1,0 +1,627 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Options added by this fork &mdash; ADflow  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../_static/theme_overrides.css?v=f018f831" />
+      <link rel="stylesheet" type="text/css" href="../_static/transition_tables.css?v=3d67bfd3" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../_static/doctools.js?v=9a2dae69"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Validation" href="validation.html" />
+    <link rel="prev" title="Solver evidence: why the option set is what it is" href="solver_tuning.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            ADflow
+              <img src="../_static/MDO_Lab_logo_RTD.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../introduction.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../install.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tutorial.html">Tutorial</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../options.html">Options</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../costFunctions.html">Cost Functions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../costFunctions.html#references">References</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../API.html">pyADflow API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../solvers.html">Solvers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../performance.html">Performance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../devguide.html">Developers Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../verification.html">Verification and Validation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../citation.html">Citation</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Transition models: getting started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="index.html">ADflow with laminar–turbulent transition models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="start_here.html">Start here</a></li>
+<li class="toctree-l1"><a class="reference internal" href="solver_and_options.html">Solver and options</a></li>
+<li class="toctree-l1"><a class="reference internal" href="troubleshooting.html">Troubleshooting: why is my run not converging?</a></li>
+<li class="toctree-l1"><a class="reference internal" href="low_mach.html">Results: low Mach number and laminar bubbles</a></li>
+<li class="toctree-l1"><a class="reference internal" href="validation_overview.html">Does the model give the right answer?</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Transition models: reference</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="models.html">Transition models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="recipes.html">Validated solver recipes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="solver_tuning.html">Solver evidence: why the option set is what it is</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Options added by this fork</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#model-options-24">Model options (24)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#solver-options-24">Solver options (24)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#adjoint-options-3">Adjoint options (3)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#upstream-options-with-a-new-choice">Upstream options with a new choice</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#defaults-that-depend-on-the-model">Defaults that depend on the model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#output-and-monitoring-keywords">Output and monitoring keywords</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#removed-options">Removed options</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="validation.html">Validation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="verification.html">Verification</a></li>
+<li class="toctree-l1"><a class="reference internal" href="developer.html">Developer notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tried_and_rejected.html">Tried and rejected</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">ADflow</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Options added by this fork</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/transition/options.md.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="options-added-by-this-fork">
+<h1>Options added by this fork<a class="headerlink" href="#options-added-by-this-fork" title="Link to this heading"></a></h1>
+<p>Every option below exists in <code class="docutils literal notranslate"><span class="pre">adflow/pyADflow.py</span></code> of this fork and not in upstream ADflow.
+The list is generated from the difference between the two default-option dictionaries
+(<code class="docutils literal notranslate"><span class="pre">_getDefaultOptions</span></code>), so it is complete: <strong>51 new options</strong> (24 model, 24 solver, 3 adjoint),
+plus three upstream options that gained a choice. Upstream options are documented in
+<code class="docutils literal notranslate"><span class="pre">doc/options.yaml</span></code>, which also carries an entry for every option listed here.</p>
+<p>“Models” says which model reads the option: GR = <code class="docutils literal notranslate"><span class="pre">SA-noft2-Gamma-Retheta</span></code>, SA-γ = <code class="docutils literal notranslate"><span class="pre">SA-noft2-Gamma</span></code>,
+SA-BCM = <code class="docutils literal notranslate"><span class="pre">useSABCM</span></code>, all = independent of the turbulence model. Model equations: <a class="reference internal" href="models.html"><span class="std std-doc">models.md</span></a>.
+Recommended values: <a class="reference internal" href="solver_and_options.html"><span class="std std-doc">solver_and_options.md</span></a>; values of the earlier campaigns:
+<a class="reference internal" href="recipes.html"><span class="std std-doc">recipes.md</span></a>. Tuning of the stall switch, the convergence gate and the
+low-Mach time-step options: <a class="reference internal" href="solver_tuning.html"><span class="std std-doc">solver_tuning.md</span></a>. Options that existed during development and were removed:
+<a class="reference internal" href="tried_and_rejected.html"><span class="std std-doc">tried_and_rejected.md</span></a>.</p>
+<section id="model-options-24">
+<h2>Model options (24)<a class="headerlink" href="#model-options-24" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Option</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Models</p></th>
+<th class="head"><p>Meaning</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">transitionFirstOrderUpwind</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">True</span></code></p></td>
+<td><p>GR, SA-γ</p></td>
+<td><p>First-order upwind convection for γ and R̅eθt whatever <code class="docutils literal notranslate"><span class="pre">turbulenceOrder</span></code> says (P&amp;Z Sec. IV.A). Every validated run has it on.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">transitionCrossflow</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">False</span></code></p></td>
+<td><p>GR</p></td>
+<td><p>Adds the helicity-based stationary-crossflow sink D_scf to the R̅eθt equation (P&amp;Z Eqs. 15–26). Identically zero in 2D. Validated only with matrix dissipation.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">transitionRoughnessHeight</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">3.3e-06</span></code></p></td>
+<td><p>GR</p></td>
+<td><p>Surface roughness height h of the crossflow correlation (P&amp;Z Eq. 17), in mesh length units (3.3e-6 = 3.3 µm on a metre-scaled mesh). Only read with <code class="docutils literal notranslate"><span class="pre">transitionCrossflow</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">transitionArtVisc</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0.0</span></code></p></td>
+<td><p>GR</p></td>
+<td><p>Coefficient c of a gradient-driven artificial viscosity on the γ equation, ν_art = c·V·h·Δγ per face (velocity magnitude, face-normal cell size, γ jump across the face). 0 = off. Changes the solution; experimental, no validated case.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">transitionUseApproxSA</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">True</span></code></p></td>
+<td><p>GR, SA-γ</p></td>
+<td><p>Lets the ν̃ equation of the transition models use ADflow’s approximate-SA simplification (production term dropped) while the first-order ANK stage requests it.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">sgammaOnsetTanh</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">False</span></code></p></td>
+<td><p>SA-γ</p></td>
+<td><p>Use the P&amp;Z tanh onset function instead of the smoothed Menter/Lee min–max onset.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">sgammaFturbLee</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">False</span></code></p></td>
+<td><p>SA-γ</p></td>
+<td><p>F_turb = exp(−(R_T/2)⁴) (Lee) instead of (1 − F_onset)·exp(−R_T).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">sgammaCoupleDestruction</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">True</span></code></p></td>
+<td><p>SA-γ</p></td>
+<td><p>Also scale the SA destruction term by φ⁺(γ_s, 0.1) (Nichols/Lee coupling). False: γ acts on production only.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">sgammaFPGSmoothP</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">300.0</span></code></p></td>
+<td><p>SA-γ</p></td>
+<td><p>Sharpness p of the smooth min/max operators inside the pressure-gradient function F_PG.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">sgammaTanhK</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">6.0</span></code></p></td>
+<td><p>SA-γ</p></td>
+<td><p>Slope k of the tanh onset, F_onset = A·[tanh(k·(F₁ − s)) + 1]/2. Only with <code class="docutils literal notranslate"><span class="pre">sgammaOnsetTanh</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">sgammaTanhS</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1.35</span></code></p></td>
+<td><p>SA-γ</p></td>
+<td><p>Centre s of the tanh onset. Only with <code class="docutils literal notranslate"><span class="pre">sgammaOnsetTanh</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">sgammaTanhAmp</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1.0</span></code></p></td>
+<td><p>SA-γ</p></td>
+<td><p>Amplitude A of the tanh onset (the default min–max onset peaks at 2). Only with <code class="docutils literal notranslate"><span class="pre">sgammaOnsetTanh</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">sgammaTanhRT</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1.0</span></code></p></td>
+<td><p>SA-γ</p></td>
+<td><p>Scale c of R_T in the tanh onset argument, F₁ = √[(Re_v/(2.2·Re_θc))² + (R_T/c)²]. Only with <code class="docutils literal notranslate"><span class="pre">sgammaOnsetTanh</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">sgammaOnsetSmoothP</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">300.0</span></code></p></td>
+<td><p>SA-γ</p></td>
+<td><p>Sharpness p of the three smooth min/max operators of the default onset function. Unused with <code class="docutils literal notranslate"><span class="pre">sgammaOnsetTanh</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">sgammaArtVisc</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0.0</span></code></p></td>
+<td><p>SA-γ</p></td>
+<td><p>Coefficient c of a gradient-driven artificial viscosity on γ, ν_art = c·V·h·Δγ per face (velocity magnitude, face-normal cell size, γ jump across the face). 0 = off. Changes cd by −1.4…−3.7 % at c = 5–10.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">transitionRefLength</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">-1.0</span></code></p></td>
+<td><p>GR</p></td>
+<td><p>Reference length l of the vorticity limiter (P&amp;Z Eqs. 52–53), in mesh length units. ≤ 0: use the AeroProblem <code class="docutils literal notranslate"><span class="pre">chordRef</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">useSABCM</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">False</span></code></p></td>
+<td><p>SA-BCM</p></td>
+<td><p>Switches on the SA-BCM algebraic intermittency (needs <code class="docutils literal notranslate"><span class="pre">turbulenceModel=&quot;SA&quot;</span></code>, RANS, <code class="docutils literal notranslate"><span class="pre">useApproxWallDistance=True</span></code>). ft2 is forced off.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">SABCMSmooth</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">True</span></code></p></td>
+<td><p>SA-BCM</p></td>
+<td><p>True: differentiable form (KS-smoothed Term1, tanh intermittency). False: original form γ = 1 − exp(−(√Term1 + √Term2)).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">SABCMChi1</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0.002</span></code></p></td>
+<td><p>SA-BCM</p></td>
+<td><p>Model constant χ₁ (Term1).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">SABCMChi2</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0.02</span></code></p></td>
+<td><p>SA-BCM</p></td>
+<td><p>Model constant χ₂ (Term2).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">SABCMRho</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">50.0</span></code></p></td>
+<td><p>SA-BCM</p></td>
+<td><p>KS aggregation parameter that replaces max(Term1, 0). Smooth form only.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">SABCMTanhCenter</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0.5</span></code></p></td>
+<td><p>SA-BCM</p></td>
+<td><p>Centre of the tanh intermittency blend. Smooth form only.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">SABCMTanhWidth</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0.08</span></code></p></td>
+<td><p>SA-BCM</p></td>
+<td><p>Width of the tanh intermittency blend. Smooth form only.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">turbIntensityInf</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0.001</span></code></p></td>
+<td><p>GR, SA-γ, SA-BCM</p></td>
+<td><p>Free-stream turbulence intensity as a fraction (0.001 = 0.1 %). Input of the onset correlations of all three models; sets R̅eθt∞ for GR.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="solver-options-24">
+<h2>Solver options (24)<a class="headerlink" href="#solver-options-24" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">epsAcoustic</span></code> and <code class="docutils literal notranslate"><span class="pre">epsShear</span></code> are discretisation coefficients; they are listed here because they are
+not tied to a model.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Option</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Models</p></th>
+<th class="head"><p>Meaning</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">transitionNK</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">True</span></code></p></td>
+<td><p>GR, SA-γ</p></td>
+<td><p>Master switch of the transition-specific Newton–Krylov machinery in turbulence KSP, coupled ANK and NK: column scaling of the turbulence unknowns, source-term time-step restriction and the guarded fixed NK step.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">transitionSrcDtRestrict</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">True</span></code></p></td>
+<td><p>GR, SA-γ</p></td>
+<td><p>Source-term time-step restriction λ_source·Δt ≤ limit (P&amp;Z Eq. 59) on the turbulence diagonal.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">transitionSrcDtLimit</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0.9</span></code></p></td>
+<td><p>GR, SA-γ</p></td>
+<td><p>The limit in λ_source·Δt ≤ limit.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">srcDtDeactivateIters</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">5</span></code></p></td>
+<td><p>GR, SA-γ</p></td>
+<td><p>Number of consecutive steps without backtracking after which the restriction is released in the Krylov paths (re-armed on a backtrack). 0 = released from the start. The DADI path ignores it.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">transitionDampTheta</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0.99</span></code></p></td>
+<td><p>GR, SA-γ</p></td>
+<td><p>Back-off factor θ of the per-node update damping of γ and R̅eθt (P&amp;Z Algorithm 2).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">transitionDampMaxIter</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">10000</span></code></p></td>
+<td><p>GR, SA-γ</p></td>
+<td><p>Cap on the back-off loop of the per-node damping; a hard clip to the bounds follows only if it is exhausted.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ANKCFLMinCap</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0.0</span></code></p></td>
+<td><p>all</p></td>
+<td><p>Absolute ceiling on the convergence-ramped ANK CFL floor, so that the CFL cutback keeps room to act deep in the convergence. ≤ 0 = off (upstream behaviour).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ANKUnsteadyLSFactor</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0.7</span></code></p></td>
+<td><p>all</p></td>
+<td><p>Backtracking factor of the ANK unsteady line search (upstream hard-codes 0.7).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ANKUnsteadyLSMaxIter</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">12</span></code></p></td>
+<td><p>all</p></td>
+<td><p>Maximum number of backtracks of the ANK unsteady line search (upstream hard-codes 12).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ANKRejectOnLSExhausted</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">False</span></code></p></td>
+<td><p>all</p></td>
+<td><p>Treat an exhausted ANK line search as a rejected step, so that the CFL cutback fires. False = upstream behaviour.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ANKTransitionGlobalLambda</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">True</span></code></p></td>
+<td><p>GR, SA-γ</p></td>
+<td><p>True: γ and R̅eθt take part in the global physicality step limit of coupled ANK. False: they are excluded from it and bounded per node (P&amp;Z Algorithm 2) instead.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">MFFDFunctionError</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0.0</span></code></p></td>
+<td><p>all</p></td>
+<td><p>Relative residual-evaluation error handed to PETSc for the matrix-free differencing step of ANK/NK. ≤ 0 = PETSc’s machine-epsilon assumption (upstream behaviour).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">MFFDType</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;ds&quot;</span></code></p></td>
+<td><p>all</p></td>
+<td><p>Matrix-free differencing formula: <code class="docutils literal notranslate"><span class="pre">ds</span></code> (PETSc default) or <code class="docutils literal notranslate"><span class="pre">wp</span></code> (Walker–Pernice).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ANKColScaleUnit</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">False</span></code></p></td>
+<td><p>all</p></td>
+<td><p>Scale every unknown of the ANK system to unit RMS before the matrix-free product. Factors are refreshed when the preconditioner is rebuilt.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">epsAcoustic</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0.25</span></code></p></td>
+<td><p>all</p></td>
+<td><p>Discretisation: eigenvalue-limiter coefficient of the acoustic eigenvalues in the matrix dissipation scheme (V_n). The default is the value hard-coded upstream.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">epsShear</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0.025</span></code></p></td>
+<td><p>all</p></td>
+<td><p>Discretisation: eigenvalue-limiter coefficient of the convective (shear) eigenvalues in the matrix dissipation scheme (V_l). The default is the value hard-coded upstream; the transition validations use 0.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">NKLSRelax</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">False</span></code></p></td>
+<td><p>all</p></td>
+<td><p>Relaxed NK cubic line search: Armijo constant 1e-3 and turbulence pre-limit factor 3.0 instead of upstream’s 1e-2 and 2.0. pyADflow sets it True for the two γ models.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">TurbDADICoupled</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;full&quot;</span></code></p></td>
+<td><p>GR, SA-γ</p></td>
+<td><p>Coupling of the turbulence DADI solve: <code class="docutils literal notranslate"><span class="pre">decoupled</span></code> (scalar solves), <code class="docutils literal notranslate"><span class="pre">transition</span></code> (ν̃ scalar + γ–R̅eθt block), <code class="docutils literal notranslate"><span class="pre">full</span></code> (3×3 block for GR, 2×2 for SA-γ).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">turbL2Convergence</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0.0</span></code></p></td>
+<td><p>all</p></td>
+<td><p>Per-equation convergence gate: the solve also requires every turbulence and transition residual to be below this factor times its own peak. 0 = off (total residual only, upstream behaviour).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">transitionGammaFloor</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0.0</span></code></p></td>
+<td><p>GR, SA-γ</p></td>
+<td><p>Lower bound of γ in the ANK update limiters only (the residual keeps 1e-10). Tested on clipped cells: no gain over a restart without it (<a class="reference internal" href="solver_tuning.html"><span class="std std-doc">solver_tuning.md</span></a>, section 7). 0 = off.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ANKStallSwitchIters</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0</span></code></p></td>
+<td><p>all</p></td>
+<td><p>Stall-triggered phase advance of ANK: if the residual is not halved within this many iterations (below 1e-3 relative, steps ≥ 0.5), go coupled, then second order, without waiting for the thresholds. 0 = off.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ANKStallSwitchCharOff</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">False</span></code></p></td>
+<td><p>all</p></td>
+<td><p>Third stage of the stall switch: a stall in second-order coupled ANK turns the characteristic time step off for the rest of the solve (floor of laminar-bubble cases at low Mach).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ANKCharMachFloor</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1e-4</span></code></p></td>
+<td><p>all</p></td>
+<td><p>K in the cut-off M² ≥ K·M∞² of the local Mach number in the characteristic time step. The default is the value hard-coded upstream.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ANKCharPresCutoff</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0.0</span></code></p></td>
+<td><p>all</p></td>
+<td><p>ε of a pressure cut-off of the local Mach number in the characteristic time step, M² ≥ ε²·Δp/(ρa²). 0 = off (upstream behaviour).</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="adjoint-options-3">
+<h2>Adjoint options (3)<a class="headerlink" href="#adjoint-options-3" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Option</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Models</p></th>
+<th class="head"><p>Meaning</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">adjointLGMRESAugDim</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">2</span></code></p></td>
+<td><p>all</p></td>
+<td><p>Number of error-approximation vectors LGMRES carries across restarts. Only with <code class="docutils literal notranslate"><span class="pre">adjointSolver=&quot;LGMRES&quot;</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">adjointFieldSplitType</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;multiplicative&quot;</span></code> (choices: <code class="docutils literal notranslate"><span class="pre">multiplicative</span></code>, <code class="docutils literal notranslate"><span class="pre">additive</span></code>)</p></td>
+<td><p>GR, SA-γ</p></td>
+<td><p>Composition of the field-split preconditioner blocks. Only with <code class="docutils literal notranslate"><span class="pre">globalPreconditioner=&quot;field</span> <span class="pre">split&quot;</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">adjointFieldSplitBlocks</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">3</span></code></p></td>
+<td><p>GR, SA-γ</p></td>
+<td><p>3: blocks {flow}, {ν̃}, {γ, R̅eθt}. 4: γ and R̅eθt in separate blocks. Only with <code class="docutils literal notranslate"><span class="pre">globalPreconditioner=&quot;field</span> <span class="pre">split&quot;</span></code>.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="upstream-options-with-a-new-choice">
+<h2>Upstream options with a new choice<a class="headerlink" href="#upstream-options-with-a-new-choice" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Option</p></th>
+<th class="head"><p>New choice</p></th>
+<th class="head"><p>Meaning</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">turbulenceModel</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;SA-noft2-Gamma-Retheta&quot;</span></code></p></td>
+<td><p>GR model: SA (no ft2) + γ + R̅eθt transport equations.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">turbulenceModel</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;SA-noft2-Gamma&quot;</span></code></p></td>
+<td><p>SA-γ model: SA (no ft2) + one γ transport equation.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">adjointSolver</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;LGMRES&quot;</span></code></p></td>
+<td><p>PETSc LGMRES: restarted GMRES augmented with <code class="docutils literal notranslate"><span class="pre">adjointLGMRESAugDim</span></code> error vectors.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">globalPreconditioner</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;field</span> <span class="pre">split&quot;</span></code></p></td>
+<td><p>PETSc PCFIELDSPLIT over the physical blocks, each block with ASM + ILU.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="defaults-that-depend-on-the-model">
+<h2>Defaults that depend on the model<a class="headerlink" href="#defaults-that-depend-on-the-model" title="Link to this heading"></a></h2>
+<p>Upstream defaults are unchanged. When <code class="docutils literal notranslate"><span class="pre">turbulenceModel</span></code> contains “Gamma” (GR and SA-γ) pyADflow replaces
+the following defaults, and only for options the user did not pass:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Option</p></th>
+<th class="head"><p>Upstream default</p></th>
+<th class="head"><p>Default for GR and SA-γ</p></th>
+<th class="head"><p>Reason</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">globalPreconditioner</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;additive</span> <span class="pre">Schwarz&quot;</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;field</span> <span class="pre">split&quot;</span></code></p></td>
+<td><p>adjoint time −29 % in 2D, 5.0–5.7× faster on a 1.48 M-cell wing (campaign <code class="docutils literal notranslate"><span class="pre">02_adjoint_checks</span></code>)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ILUFill</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">2</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">3</span></code></p></td>
+<td><p>adjoint preconditioner strength used in those tests</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ASMOverlap</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">3</span></code></p></td>
+<td><p>as above</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">adjointSolver</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;GMRES&quot;</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;LGMRES&quot;</span></code></p></td>
+<td><p>does not stagnate at small subspaces where GMRES does</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">adjointSubspaceSize</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">100</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">400</span></code></p></td>
+<td><p>field split stagnates at 200 or less</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">NKLSRelax</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">False</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">True</span></code></p></td>
+<td><p>NK line search otherwise stays at its minimum step</p></td>
+</tr>
+</tbody>
+</table>
+<p>Also set by pyADflow for GR and SA-γ:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Setting</p></th>
+<th class="head"><p>Value</p></th>
+<th class="head"><p>Note</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">turbResScale</span></code> (if not given)</p></td>
+<td><p>GR <code class="docutils literal notranslate"><span class="pre">[1e4,</span> <span class="pre">0.1,</span> <span class="pre">1e-4]</span></code>, SA-γ <code class="docutils literal notranslate"><span class="pre">[1e4,</span> <span class="pre">0.1]</span></code></p></td>
+<td><p>about 1 / state magnitude for ν̃, γ, R̅eθt</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">useBlockettes</span></code></p></td>
+<td><p>forced <code class="docutils literal notranslate"><span class="pre">False</span></code></p></td>
+<td><p>the blockette kernels exist and are tested against the block residual, but every validated solve used the block path</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">useWallFunctions=True</span></code></p></td>
+<td><p>error</p></td>
+<td><p>the models need a resolved boundary layer</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">useft2SA=True</span></code></p></td>
+<td><p>warning</p></td>
+<td><p>the models are calibrated without ft2</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">turbIntensityInf</span> <span class="pre">≤</span> <span class="pre">0</span></code></p></td>
+<td><p>warning</p></td>
+<td><p>an internal floor of 0.027 % takes over</p></td>
+</tr>
+</tbody>
+</table>
+<p>SA-BCM keeps every upstream default. <code class="docutils literal notranslate"><span class="pre">useSABCM</span></code> without RANS + SA or with <code class="docutils literal notranslate"><span class="pre">useApproxWallDistance=False</span></code>
+stops with an error; <code class="docutils literal notranslate"><span class="pre">useft2SA=True</span></code> is ignored with a message.</p>
+</section>
+<section id="output-and-monitoring-keywords">
+<h2>Output and monitoring keywords<a class="headerlink" href="#output-and-monitoring-keywords" title="Link to this heading"></a></h2>
+<p>These are values of existing options (<code class="docutils literal notranslate"><span class="pre">volumeVariables</span></code>, <code class="docutils literal notranslate"><span class="pre">surfaceVariables</span></code>, <code class="docutils literal notranslate"><span class="pre">isoVariables</span></code>,
+<code class="docutils literal notranslate"><span class="pre">monitorVariables</span></code>), not new options.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Keyword</p></th>
+<th class="head"><p>Where</p></th>
+<th class="head"><p>Content</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">intermittency</span></code></p></td>
+<td><p>volume, isosurface</p></td>
+<td><p>γ of the transported models, the recomputed algebraic γ for SA-BCM, 1 otherwise</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">fonset</span></code>, <code class="docutils literal notranslate"><span class="pre">fonset1</span></code>, <code class="docutils literal notranslate"><span class="pre">flength</span></code>, <code class="docutils literal notranslate"><span class="pre">fturb</span></code>, <code class="docutils literal notranslate"><span class="pre">rturb</span></code></p></td>
+<td><p>volume, surface</p></td>
+<td><p>onset and length functions, R_T</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rethetac</span></code>, <code class="docutils literal notranslate"><span class="pre">rethetatilde</span></code>, <code class="docutils literal notranslate"><span class="pre">resovercrit</span></code>, <code class="docutils literal notranslate"><span class="pre">fthetat</span></code>, <code class="docutils literal notranslate"><span class="pre">fwake</span></code>, <code class="docutils literal notranslate"><span class="pre">translambdatheta</span></code>, <code class="docutils literal notranslate"><span class="pre">transpretheta</span></code>, <code class="docutils literal notranslate"><span class="pre">transtimescale</span></code>, <code class="docutils literal notranslate"><span class="pre">thetabl</span></code>, <code class="docutils literal notranslate"><span class="pre">deltabl</span></code>, <code class="docutils literal notranslate"><span class="pre">transdelta</span></code></p></td>
+<td><p>volume, surface</p></td>
+<td><p>R̅eθt-equation quantities (GR; SA-γ reuses some slots, see the header of <code class="docutils literal notranslate"><span class="pre">saGamma.F90</span></code>)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">gammaprod</span></code>, <code class="docutils literal notranslate"><span class="pre">gammadest</span></code>, <code class="docutils literal notranslate"><span class="pre">gammaforsa</span></code>, <code class="docutils literal notranslate"><span class="pre">gammalocal</span></code></p></td>
+<td><p>volume, surface</p></td>
+<td><p>γ source terms and the clipped γ values</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">dscf</span></code>, <code class="docutils literal notranslate"><span class="pre">rescf</span></code>, <code class="docutils literal notranslate"><span class="pre">hcf</span></code></p></td>
+<td><p>volume, surface</p></td>
+<td><p>crossflow source, crossflow Reynolds number, helicity parameter</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">transvortmag</span></code>, <code class="docutils literal notranslate"><span class="pre">transvortmaglim</span></code>, <code class="docutils literal notranslate"><span class="pre">transvortlim</span></code>, <code class="docutils literal notranslate"><span class="pre">strainmag</span></code>, <code class="docutils literal notranslate"><span class="pre">sastrainrate</span></code>, <code class="docutils literal notranslate"><span class="pre">samodstrainrate</span></code>, <code class="docutils literal notranslate"><span class="pre">ft2</span></code>, <code class="docutils literal notranslate"><span class="pre">nutsa</span></code>, <code class="docutils literal notranslate"><span class="pre">transvelmag</span></code>, <code class="docutils literal notranslate"><span class="pre">duds</span></code>, <code class="docutils literal notranslate"><span class="pre">dudx</span></code> … <code class="docutils literal notranslate"><span class="pre">dwdz</span></code>, <code class="docutils literal notranslate"><span class="pre">transwalldist</span></code>, <code class="docutils literal notranslate"><span class="pre">transrho</span></code>, <code class="docutils literal notranslate"><span class="pre">transmu</span></code></p></td>
+<td><p>volume, surface</p></td>
+<td><p>kinematics and SA quantities seen by the transition sources</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">qq11</span></code>, <code class="docutils literal notranslate"><span class="pre">qq22</span></code>, <code class="docutils literal notranslate"><span class="pre">qq33</span></code></p></td>
+<td><p>volume, surface</p></td>
+<td><p>diagonal of the implicit turbulence source Jacobian</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">scaledtotalr</span></code></p></td>
+<td><p>monitor</p></td>
+<td><p>total residual with the turbulence rows scaled; display only, not used by any switch</p></td>
+</tr>
+</tbody>
+</table>
+<p>All transition diagnostics come from one per-block array filled in the source routine; there is no
+text-file debug output.</p>
+</section>
+<section id="removed-options">
+<h2>Removed options<a class="headerlink" href="#removed-options" title="Link to this heading"></a></h2>
+<p>36 options of the development branch are not in this code. Passing one raises the usual
+pyADflow “option not valid” error. They are listed with the reason in
+<a class="reference internal" href="tried_and_rejected.html"><span class="std std-doc">tried_and_rejected.md</span></a>.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="solver_tuning.html" class="btn btn-neutral float-left" title="Solver evidence: why the option set is what it is" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="validation.html" class="btn btn-neutral float-right" title="Validation" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2022, MDO Lab.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

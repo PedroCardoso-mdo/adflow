@@ -1,0 +1,464 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Solver and options &mdash; ADflow  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../_static/theme_overrides.css?v=f018f831" />
+      <link rel="stylesheet" type="text/css" href="../_static/transition_tables.css?v=3d67bfd3" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../_static/doctools.js?v=9a2dae69"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Troubleshooting: why is my run not converging?" href="troubleshooting.html" />
+    <link rel="prev" title="Start here" href="start_here.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            ADflow
+              <img src="../_static/MDO_Lab_logo_RTD.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../introduction.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../install.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tutorial.html">Tutorial</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../options.html">Options</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../costFunctions.html">Cost Functions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../costFunctions.html#references">References</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../API.html">pyADflow API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../solvers.html">Solvers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../performance.html">Performance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../devguide.html">Developers Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../verification.html">Verification and Validation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../citation.html">Citation</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Transition models: getting started</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="index.html">ADflow with laminar–turbulent transition models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="start_here.html">Start here</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Solver and options</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#the-option-dictionary">1. The option dictionary</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#how-the-solver-works-and-the-options-that-drive-it">2. How the solver works, and the options that drive it</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#phases">Phases</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#pseudo-time-step">Pseudo-time step</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#step-acceptance">Step acceptance</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#phase-switching-and-stopping">Phase switching and stopping</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#protecting-the-transition-front">Protecting the transition front</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#options-that-define-the-physics">3. Options that define the physics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#reading-the-log">4. Reading the log</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="troubleshooting.html">Troubleshooting: why is my run not converging?</a></li>
+<li class="toctree-l1"><a class="reference internal" href="low_mach.html">Results: low Mach number and laminar bubbles</a></li>
+<li class="toctree-l1"><a class="reference internal" href="validation_overview.html">Does the model give the right answer?</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Transition models: reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="models.html">Transition models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="recipes.html">Validated solver recipes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="solver_tuning.html">Solver evidence: why the option set is what it is</a></li>
+<li class="toctree-l1"><a class="reference internal" href="options.html">Options added by this fork</a></li>
+<li class="toctree-l1"><a class="reference internal" href="validation.html">Validation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="verification.html">Verification</a></li>
+<li class="toctree-l1"><a class="reference internal" href="developer.html">Developer notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tried_and_rejected.html">Tried and rejected</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">ADflow</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Solver and options</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/transition/solver_and_options.md.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="solver-and-options">
+<h1>Solver and options<a class="headerlink" href="#solver-and-options" title="Link to this heading"></a></h1>
+<p>The options mostly control the solver, so this page explains both together:</p>
+<ol class="arabic simple">
+<li><p>the complete option dictionary;</p></li>
+<li><p>how the solver works, phase by phase, with the options that act in each phase;</p></li>
+<li><p>the options that define the physics;</p></li>
+<li><p>how to read the log.</p></li>
+</ol>
+<p>Options added by this branch are marked <strong>[branch]</strong>.</p>
+<section id="the-option-dictionary">
+<h2>1. The option dictionary<a class="headerlink" href="#the-option-dictionary" title="Link to this heading"></a></h2>
+<p>GR, matrix dissipation, low Mach number and low Tu: one set for 2D and 3D. Copy it into any script that
+uses ADflow. Options not listed stay at the ADflow default on purpose.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">adflow</span><span class="w"> </span><span class="kn">import</span> <span class="n">ADFLOW</span>
+
+<span class="n">options</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="c1"># output</span>
+    <span class="s2">"gridFile"</span><span class="p">:</span> <span class="s2">"wing.cgns"</span><span class="p">,</span>
+    <span class="s2">"outputDirectory"</span><span class="p">:</span> <span class="s2">"output"</span><span class="p">,</span>
+    <span class="s2">"surfaceVariables"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"cp"</span><span class="p">,</span> <span class="s2">"mach"</span><span class="p">,</span> <span class="s2">"cf"</span><span class="p">,</span> <span class="s2">"cfx"</span><span class="p">,</span> <span class="s2">"cfy"</span><span class="p">,</span> <span class="s2">"cfz"</span><span class="p">,</span> <span class="s2">"yplus"</span><span class="p">,</span> <span class="s2">"blank"</span><span class="p">],</span>
+    <span class="s2">"volumeVariables"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"intermittency"</span><span class="p">,</span> <span class="s2">"fonset"</span><span class="p">,</span> <span class="s2">"eddyratio"</span><span class="p">],</span>
+    <span class="s2">"monitorVariables"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"resrho"</span><span class="p">,</span> <span class="s2">"cl"</span><span class="p">,</span> <span class="s2">"cd"</span><span class="p">,</span> <span class="s2">"cdp"</span><span class="p">,</span> <span class="s2">"cdv"</span><span class="p">,</span> <span class="s2">"yplus"</span><span class="p">,</span> <span class="s2">"resturb"</span><span class="p">,</span> <span class="s2">"totalr"</span><span class="p">],</span>
+    <span class="s2">"solutionPrecision"</span><span class="p">:</span> <span class="s2">"double"</span><span class="p">,</span>
+    <span class="s2">"liftIndex"</span><span class="p">:</span> <span class="mi">3</span><span class="p">,</span>                         <span class="c1"># axis that points up in your mesh</span>
+    <span class="c1"># physics (changes the answer)</span>
+    <span class="s2">"turbulenceModel"</span><span class="p">:</span> <span class="s2">"SA-noft2-Gamma-Retheta"</span><span class="p">,</span>
+    <span class="s2">"useft2SA"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+    <span class="s2">"turbIntensityInf"</span><span class="p">:</span> <span class="mf">0.001</span><span class="p">,</span>              <span class="c1"># Tu 0.1 %</span>
+    <span class="s2">"eddyVisInfRatio"</span><span class="p">:</span> <span class="mf">2.79e-7</span><span class="p">,</span>
+    <span class="s2">"discretization"</span><span class="p">:</span> <span class="s2">"central plus matrix dissipation"</span><span class="p">,</span>
+    <span class="s2">"vis4"</span><span class="p">:</span> <span class="mf">0.04</span><span class="p">,</span>
+    <span class="s2">"epsShear"</span><span class="p">:</span> <span class="mf">0.0</span><span class="p">,</span>
+    <span class="c1"># solver (changes only how it converges)</span>
+    <span class="s2">"nCycles"</span><span class="p">:</span> <span class="mi">60000</span><span class="p">,</span>
+    <span class="s2">"L2Convergence"</span><span class="p">:</span> <span class="mf">1e-8</span><span class="p">,</span>
+    <span class="s2">"ANKCoupledSwitchTol"</span><span class="p">:</span> <span class="mf">1e-2</span><span class="p">,</span>            <span class="c1"># 2D low-Mach tests: 1e-5</span>
+    <span class="s2">"ANKSecondOrdSwitchTol"</span><span class="p">:</span> <span class="mf">1e-4</span><span class="p">,</span>          <span class="c1"># 2D low-Mach tests: 1e-6</span>
+    <span class="s2">"ANKCFLLimit"</span><span class="p">:</span> <span class="mf">1e8</span><span class="p">,</span>
+    <span class="s2">"ANKCharTimeStepType"</span><span class="p">:</span> <span class="s2">"VLR"</span><span class="p">,</span>
+    <span class="s2">"ANKPhysicalLSTol"</span><span class="p">:</span> <span class="mf">0.8</span><span class="p">,</span>
+    <span class="s2">"ANKUnsteadyLSTol"</span><span class="p">:</span> <span class="mf">2.0</span><span class="p">,</span>
+    <span class="s2">"ANKADPC"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
+    <span class="s2">"srcDtDeactivateIters"</span><span class="p">:</span> <span class="mi">200</span><span class="p">,</span>            <span class="c1"># 2D low-Mach tests: 5</span>
+    <span class="s2">"ANKStallSwitchIters"</span><span class="p">:</span> <span class="mi">40</span><span class="p">,</span>
+    <span class="s2">"ANKStallSwitchCharOff"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
+    <span class="s2">"turbL2Convergence"</span><span class="p">:</span> <span class="mf">0.0</span><span class="p">,</span>               <span class="c1"># 2D low-Mach tests: 1e-8</span>
+    <span class="s2">"ANKTransitionGlobalLambda"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+    <span class="s2">"ANKLinResMax"</span><span class="p">:</span> <span class="mf">0.9</span><span class="p">,</span>
+<span class="p">}</span>
+<span class="n">CFD</span> <span class="o">=</span> <span class="n">ADFLOW</span><span class="p">(</span><span class="n">options</span><span class="o">=</span><span class="n">options</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><strong>The values in the comments.</strong> The main values come from the 3D runs. The 23 2D low-Mach cases
+(<a class="reference internal" href="low_mach.html"><span class="std std-doc">low_mach.md</span></a>) were run with the values in the comments, and all of them converge. In 2D the
+same switch levels (1e-2, 1e-4) are the validated set of the airfoil polars (<a class="reference internal" href="validation_overview.html"><span class="std std-doc">validation_overview.md</span></a>), but
+that series ran without the five branch options, so the complete set with the main values has not been run
+in 2D. Start every new case, 2D or 3D, from the main values. If a 2D case stalls in a way that
+<a class="reference internal" href="troubleshooting.html"><span class="std std-doc">troubleshooting.md</span></a> does not cure, the values in the comments are the tested alternative.</p>
+<p><strong>The outputs.</strong> <code class="docutils literal notranslate"><span class="pre">intermittency</span></code> (γ) and <code class="docutils literal notranslate"><span class="pre">fonset</span></code> in the volume, <code class="docutils literal notranslate"><span class="pre">cf</span></code> on the surface, show where transition
+happens: check them before trusting the forces. <code class="docutils literal notranslate"><span class="pre">eddyratio</span></code> shows where the flow is turbulent. <code class="docutils literal notranslate"><span class="pre">resturb</span></code>
+and <code class="docutils literal notranslate"><span class="pre">totalr</span></code> in <code class="docutils literal notranslate"><span class="pre">monitorVariables</span></code> print the per-equation residuals that every diagnosis in
+<a class="reference internal" href="troubleshooting.html"><span class="std std-doc">troubleshooting.md</span></a> needs.</p>
+</section>
+<section id="how-the-solver-works-and-the-options-that-drive-it">
+<h2>2. How the solver works, and the options that drive it<a class="headerlink" href="#how-the-solver-works-and-the-options-that-drive-it" title="Link to this heading"></a></h2>
+<p>ADflow marches in pseudo-time towards the steady state. The run stops when the total residual has fallen
+by <code class="docutils literal notranslate"><span class="pre">L2Convergence</span></code> (1e-8, 8 orders) from the free stream, or when <code class="docutils literal notranslate"><span class="pre">nCycles</span></code> is reached.</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">nCycles</span></code> counts linear iterations too. The default of 2000 is far too low.</p></li>
+<li><p>A 10 M-cell 3D case used about 18 000.</p></li>
+</ul>
+<p>Low Mach number, low Tu and laminar bubbles make three things hard:</p>
+<ul class="simple">
+<li><p><strong>Stiffness.</strong> Sound travels about 15 times faster than the flow.</p></li>
+<li><p><strong>Dissipation.</strong> The scalar scheme adds too much dissipation at low Mach number.</p></li>
+<li><p><strong>Hidden transition residuals.</strong> γ and R̅eθt can cycle while the total residual, a flow norm, looks fine.</p></li>
+</ul>
+<section id="phases">
+<h3>Phases<a class="headerlink" href="#phases" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Log</p></th>
+<th class="head"><p>Phase</p></th>
+<th class="head"><p>Linear system</p></th>
+<th class="head"><p>Entered below</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ANK</span></code></p></td>
+<td><p>segregated, first order</p></td>
+<td><p>flow by Krylov; ν̃, γ, R̅eθt by separate sweeps</p></td>
+<td><p>start</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">CANK</span></code></p></td>
+<td><p>coupled, first order</p></td>
+<td><p>all unknowns in one system</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ANKCoupledSwitchTol</span></code> = 1e-2</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">CSANK</span></code></p></td>
+<td><p>coupled, second order</p></td>
+<td><p>exact (matrix-free) Jacobian: Newton-like</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ANKSecondOrdSwitchTol</span></code> = 1e-4</p></td>
+</tr>
+</tbody>
+</table>
+<ul class="simple">
+<li><p><strong>Coupling early</strong> took 29 times fewer iterations in 2D than never coupling, the default.</p></li>
+<li><p><strong>Second order</strong> must start early. At 1e-6 it never engaged, and S809 stalled at 2e-5.</p></li>
+<li><p><strong>NK is off.</strong> It has no pseudo-time term and stalls on these models.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">ANKADPC=True</span></code></strong> builds the preconditioner of every phase from the exact (AD) Jacobian. With the
+default finite-difference one the Newton phases returned linear residuals near 0.99, that is, the
+linear solve does almost nothing.</p></li>
+</ul>
+<p><img alt="Phases: previous and recommended option set" src="../_images/solver_phases_old_new.png" /></p>
+<p>The figure uses the 2D switch levels.</p>
+</section>
+<section id="pseudo-time-step">
+<h3>Pseudo-time step<a class="headerlink" href="#pseudo-time-step" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Option</p></th>
+<th class="head"><p>Value</p></th>
+<th class="head"><p>What it does and why</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ANKCFLLimit</span></code></p></td>
+<td><p>1e8</p></td>
+<td><p>Largest pseudo-time step; at 1e8 each step is close to Newton. With 1e6 a swept wing took 9282 iterations without converging, with 1e8 534. 1e4 diverged on bubbles; 1e13 acts as VLR off</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ANKCharTimeStepType</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;VLR&quot;</span></code></p></td>
+<td><p>Low-Mach scaling of the pseudo-time term of the flow equations (not of the Krylov preconditioner), so acoustic and flow waves advance together. Needed for the start-up: off from the start, 3 of 6 bubble cases failed, one on a wrong state (cd 176.7 instead of 111.1)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ANKStallSwitchCharOff</span></code> <strong>[branch]</strong></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">True</span></code></p></td>
+<td><p>Switches VLR off at the first stall of <code class="docutils literal notranslate"><span class="pre">CSANK</span></code>. VLR’s 1/M² term stays large where the velocity is about 0 (bubble, wall), so those cells never take a Newton step: floor at 7–8 orders. Bubble cases: 0 of 7 without it, 7 of 7 with it, cd unchanged</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="step-acceptance">
+<h3>Step acceptance<a class="headerlink" href="#step-acceptance" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Option</p></th>
+<th class="head"><p>Value</p></th>
+<th class="head"><p>What it does and why</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ANKPhysicalLSTol</span></code></p></td>
+<td><p>0.8</p></td>
+<td><p>Shrinks the step so that no cell changes ρ or energy by more than 80 % (default 20 %). One cell over the limit shrinks the step everywhere, and cells at a moving transition front always want large changes</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ANKUnsteadyLSTol</span></code></p></td>
+<td><p>2.0</p></td>
+<td><p>After the step, the pseudo-time residual may at most double (default: no growth). Otherwise the step is cut ×0.7, up to 12 times. The residual must rise before it falls while a front moves</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ANKTransitionGlobalLambda</span></code> <strong>[branch]</strong></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">False</span></code></p></td>
+<td><p>γ and R̅eθt leave the global step limit and are damped cell by cell (paper Algorithm 2). With the default, a few cells at the front set the step for the whole field: on a swept wing γ set it in 7143 of about 7200 iterations. With a bubble, cd cycled 56 ± 6 counts; with <code class="docutils literal notranslate"><span class="pre">False</span></code> it is fixed at 66.75</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ANKLinResMax</span></code></p></td>
+<td><p>0.9</p></td>
+<td><p>If the linear solve ends above this, the step is thrown away and the CFL halved. With the default 0.1 the CFL fell from 3.4e7 to 14 in 27 iterations and froze for 900</p></td>
+</tr>
+</tbody>
+</table>
+<p>The two line-search values came with the 2D set that converged 126 of 126 optimisation solves. They were
+not tested alone against the defaults.</p>
+</section>
+<section id="phase-switching-and-stopping">
+<h3>Phase switching and stopping<a class="headerlink" href="#phase-switching-and-stopping" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Option</p></th>
+<th class="head"><p>Value</p></th>
+<th class="head"><p>What it does and why</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ANKStallSwitchIters</span></code> <strong>[branch]</strong></p></td>
+<td><p>40</p></td>
+<td><p>If the residual has not halved in 40 iterations (below 1e-3, steps ≥ 0.5), go to the next phase without waiting for its threshold. The log says <code class="docutils literal notranslate"><span class="pre">ANK</span> <span class="pre">stall</span> <span class="pre">switch:</span> <span class="pre">...</span> <span class="pre">-&gt;</span> <span class="pre">coupled</span> <span class="pre">ANK</span></code>. At low Tu a transition equation cycles just above a threshold that is never reached. NACA 0012, Tu 0.03 %: 707 iterations stuck at 4.9 orders, against 196 iterations converged. 20 cost +54 %; 10 converged to a wrong state</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">turbL2Convergence</span></code> <strong>[branch]</strong></p></td>
+<td><p>0 (2D tests: 1e-8)</p></td>
+<td><p>With a value above 0 the run is converged only when each turbulence and transition residual is also below this factor times its own peak. That also removes the absolute linear tolerance, which otherwise makes the linear solves stop once the total residual is met. Why it exists: a run reported “8 orders” with R̅eθt only 4.7 orders down. In 2D, 1e-8 takes every equation to about 8 orders for 16 % more iterations, with the same cd. In 3D the transition equations reach only about 5 orders when the forces are already fixed, so 1e-8 is never met: use 0, and always 0 on a restart (the peak is that of the restarted solve). With 0, read the <code class="docutils literal notranslate"><span class="pre">Res</span></code> columns yourself (§4)</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="protecting-the-transition-front">
+<h3>Protecting the transition front<a class="headerlink" href="#protecting-the-transition-front" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Option</p></th>
+<th class="head"><p>Value</p></th>
+<th class="head"><p>What it does and why</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">transitionSrcDtRestrict</span></code> <strong>[branch]</strong></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">True</span></code> (default)</p></td>
+<td><p>Paper Eq. 59: in the ν̃, γ, R̅eθt rows the local pseudo-time step is limited to 0.9 / (source-term stiffness). It acts only at the transition front; the flow rows are not touched. Without it γ overshoots, gets clipped at 1e-10 and the run stalls</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">srcDtDeactivateIters</span></code> <strong>[branch]</strong></p></td>
+<td><p>200 (2D tests: 5)</p></td>
+<td><p>The restriction is released after this many consecutive clean <code class="docutils literal notranslate"><span class="pre">CSANK</span></code> steps (no backtrack), and re-armed by any backtrack. A stalled 3D state restarted with it released kept hundreds of clipped cells; with it on they were freed within 20 steps. 200 comes from the 3D runs; 200 and 5 were not compared on one case</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="options-that-define-the-physics">
+<h2>3. Options that define the physics<a class="headerlink" href="#options-that-define-the-physics" title="Link to this heading"></a></h2>
+<p>These change the answer.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Option</p></th>
+<th class="head"><p>Value</p></th>
+<th class="head"><p>What it does and why</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">turbulenceModel</span></code> <strong>[branch]</strong></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;SA-noft2-Gamma-Retheta&quot;</span></code></p></td>
+<td><p>GR: SA plus γ (0 laminar, 1 turbulent; it multiplies SA production) and R̅eθt, which carries the onset criterion from the free stream, so transition depends on the pressure gradient upstream. Fully turbulent SA on S809: 116 counts instead of 64</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">useft2SA</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">False</span></code></p></td>
+<td><p>Removes SA’s own laminar “trip” term, which would fight γ</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">turbIntensityInf</span></code> <strong>[branch]</strong></p></td>
+<td><p>Tu / 100</p></td>
+<td><p>Main physical input: sets the onset correlation (lower Tu, later transition). NACA 0012: cd 62.2 counts at Tu 0.5 %, 50.85 at 0.03 %</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">eddyVisInfRatio</span></code></p></td>
+<td><p>2.79e-7</p></td>
+<td><p>Free-stream eddy viscosity (ν̃/ν = 0.1, the paper’s value). The default 0.009 makes the boundary layer turbulent: +15 % cd on NLF(1)-0416 (65.58 → 75.51 counts)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">discretization</span></code>, <code class="docutils literal notranslate"><span class="pre">vis4</span></code></p></td>
+<td><p>matrix, 0.04</p></td>
+<td><p>Dissipation per wave (|u|, |u| ± c) instead of one scalar |u|+c. The scalar scheme makes results drift with Mach: NACA 0012 cdp 13.6 → 17.8 counts and x_tr 0.239 → 0.265 c from Mach 0.2 to 0.05. Matrix does not</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">epsShear</span></code> <strong>[branch: made an option]</strong></p></td>
+<td><p>0.0</p></td>
+<td><p>Floor on the convected-wave eigenvalue (V_l). 0 is the paper’s value; a floor adds dissipation exactly where transition is decided. The 3D matrix-dissipation adjoint with bubbles does not converge yet, and this limiter is being studied</p></td>
+</tr>
+</tbody>
+</table>
+<p>Leave these at their defaults:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">transitionCrossflow</span></code> (off);</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">turbResScale</span></code> (set by ADflow for GR);</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">MGCycle</span></code> (<code class="docutils literal notranslate"><span class="pre">&quot;sg&quot;</span></code>; no multigrid for transition).</p></li>
+</ul>
+</section>
+<section id="reading-the-log">
+<h2>4. Reading the log<a class="headerlink" href="#reading-the-log" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">resturb</span></code> in <code class="docutils literal notranslate"><span class="pre">monitorVariables</span></code> prints one residual per equation. Without it no stall can be diagnosed.</p>
+<p><strong>A healthy run, in order:</strong></p>
+<ol class="arabic simple">
+<li><p>The git banner on top, then <code class="docutils literal notranslate"><span class="pre">ANK</span></code> lines: the CFL grows, steps are often below 1, until the
+residual has fallen 2 orders.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">CANK</span></code> from 1e-2. Early on, <code class="docutils literal notranslate"><span class="pre">bind=gamma</span></code> and steps below 1 are normal: γ at the front limits the step
+for a while.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">CSANK</span></code> from 1e-4, the CFL reaches 1e8, steps 1.00. Here the residual falls fastest.</p></li>
+<li><p>At low Tu or with a laminar bubble, one to three <code class="docutils literal notranslate"><span class="pre">ANK</span> <span class="pre">stall</span> <span class="pre">switch</span></code> lines. They are part of the
+method, not an error.</p></li>
+<li><p>The run stops at 8 orders, with each <code class="docutils literal notranslate"><span class="pre">Res</span></code> column far below its peak.</p></li>
+</ol>
+<p>For scale, NACA 0012 at Mach 0.089 on 193 224 cells: 120–230 iterations with attached flow, a few hundred
+iterations (8 000–18 000 linear) with a laminar bubble. A 3D wing: see <code class="docutils literal notranslate"><span class="pre">nCycles</span></code> in §2.</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span> <span class="n">Iter</span>  <span class="n">Type</span>     <span class="n">CFL</span>       <span class="n">Step</span>  <span class="n">LinRes</span>  <span class="n">Res</span> <span class="n">rho</span>    <span class="n">Res</span> <span class="n">gamma</span>  <span class="n">Res</span> <span class="n">retheta</span>
+  <span class="mi">393</span>  <span class="n">CSANK</span>   <span class="mf">1.00E+08</span>  <span class="mf">1.00</span>  <span class="mf">0.029</span>   <span class="mf">1.26E-05</span>   <span class="mf">5.56E-06</span>   <span class="mf">9.76E-03</span>
+ <span class="n">ANK</span> <span class="n">stall</span> <span class="n">switch</span><span class="p">:</span> <span class="n">no</span> <span class="n">progress</span> <span class="ow">in</span>    <span class="mi">40</span> <span class="n">iterations</span> <span class="n">at</span> <span class="n">rel</span>  <span class="mf">2.23E-08</span> <span class="o">-&gt;</span> <span class="n">characteristic</span> <span class="n">time</span> <span class="n">step</span> <span class="n">off</span>
+  <span class="mi">394</span> <span class="o">*</span><span class="n">CSANK</span>   <span class="mf">1.00E+08</span>  <span class="mf">1.00</span>  <span class="mf">0.050</span>   <span class="mf">5.76E-07</span>   <span class="mf">2.23E-06</span>   <span class="mf">1.78E-03</span>
+  <span class="mi">395</span> <span class="o">*</span><span class="n">CSANK</span>   <span class="mf">1.00E+08</span>  <span class="mf">1.00</span>  <span class="mf">0.066</span>   <span class="mf">3.57E-08</span>   <span class="mf">2.45E-07</span>   <span class="mf">4.82E-04</span>
+</pre></div>
+</div>
+<p>How to read it:</p>
+<ul class="simple">
+<li><p><strong>CFL:</strong> size of the pseudo-time step.</p></li>
+<li><p><strong>Step:</strong> fraction of the update accepted (1.00 = full).</p></li>
+<li><p><strong>LinRes:</strong> how well the linear system was solved. 0.3–0.9 is normal deep in a 3D run.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">*</span></code>:</strong> the preconditioner was rebuilt.</p></li>
+<li><p><strong>Each <code class="docutils literal notranslate"><span class="pre">Res</span></code> column:</strong> compare it with its own peak, not with the total.</p></li>
+<li><p><strong>Converged:</strong> total down 8 orders, each <code class="docutils literal notranslate"><span class="pre">Res</span></code> column flat or falling, and cl and cd fixed to 4+ digits
+over the last 100 iterations.</p></li>
+</ul>
+<p><img alt="Previous against recommended option set, NACA 0012, Mach 0.089, Tu 0.03 %" src="../_images/lowmach_convergence.png" /></p>
+<ul class="simple">
+<li><p><strong>Left (attached flow):</strong> the previous set stops at 1e-5 below the coupling threshold. The recommended
+set switches phase on the stall and reaches 1e-10.</p></li>
+<li><p><strong>Right (laminar bubble):</strong> the previous set cycles by ±20 counts. The recommended set fixes cd, sits on
+the floor at 1e-8, switches VLR off, and drops to 1e-12.</p></li>
+</ul>
+<p><strong>Cost:</strong></p>
+<ul class="simple">
+<li><p>Memory is about 34 kB per cell plus 0.1 GB per rank (8 M cells is about 300 GB).</p></li>
+<li><p>A 2D airfoil takes 5–30 min on 8–32 ranks.</p></li>
+<li><p>A 10 M-cell wing takes 1–3 h on 256 ranks.</p></li>
+</ul>
+<p>Patterns and fixes: <a class="reference internal" href="troubleshooting.html"><span class="std std-doc">troubleshooting.md</span></a>. Every number: <a class="reference internal" href="solver_tuning.html"><span class="std std-doc">solver_tuning.md</span></a>.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="start_here.html" class="btn btn-neutral float-left" title="Start here" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="troubleshooting.html" class="btn btn-neutral float-right" title="Troubleshooting: why is my run not converging?" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2022, MDO Lab.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

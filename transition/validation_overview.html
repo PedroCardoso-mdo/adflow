@@ -1,0 +1,262 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Does the model give the right answer? &mdash; ADflow  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../_static/theme_overrides.css?v=f018f831" />
+      <link rel="stylesheet" type="text/css" href="../_static/transition_tables.css?v=3d67bfd3" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../_static/doctools.js?v=9a2dae69"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Transition models" href="models.html" />
+    <link rel="prev" title="Results: low Mach number and laminar bubbles" href="low_mach.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            ADflow
+              <img src="../_static/MDO_Lab_logo_RTD.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../introduction.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../install.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tutorial.html">Tutorial</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../options.html">Options</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../costFunctions.html">Cost Functions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../costFunctions.html#references">References</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../API.html">pyADflow API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../solvers.html">Solvers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../performance.html">Performance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../devguide.html">Developers Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../verification.html">Verification and Validation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../citation.html">Citation</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Transition models: getting started</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="index.html">ADflow with laminar–turbulent transition models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="start_here.html">Start here</a></li>
+<li class="toctree-l1"><a class="reference internal" href="solver_and_options.html">Solver and options</a></li>
+<li class="toctree-l1"><a class="reference internal" href="troubleshooting.html">Troubleshooting: why is my run not converging?</a></li>
+<li class="toctree-l1"><a class="reference internal" href="low_mach.html">Results: low Mach number and laminar bubbles</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Does the model give the right answer?</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#against-the-paper-and-the-experiments-2d">1. Against the paper and the experiments (2D)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#three-more-checks">2. Three more checks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#mesh-what-resolution-transition-needs">3. Mesh: what resolution transition needs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#what-has-not-been-validated">4. What has not been validated</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Transition models: reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="models.html">Transition models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="recipes.html">Validated solver recipes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="solver_tuning.html">Solver evidence: why the option set is what it is</a></li>
+<li class="toctree-l1"><a class="reference internal" href="options.html">Options added by this fork</a></li>
+<li class="toctree-l1"><a class="reference internal" href="validation.html">Validation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="verification.html">Verification</a></li>
+<li class="toctree-l1"><a class="reference internal" href="developer.html">Developer notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tried_and_rejected.html">Tried and rejected</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">ADflow</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Does the model give the right answer?</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/transition/validation_overview.md.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="does-the-model-give-the-right-answer">
+<h1>Does the model give the right answer?<a class="headerlink" href="#does-the-model-give-the-right-answer" title="Link to this heading"></a></h1>
+<p>Convergence is only half of the job; the converged answer must also be right. This page shows the
+evidence for GR with matrix dissipation, the set-up of the recommended option set. All the numbers are in
+<a class="reference internal" href="validation.html"><span class="std std-doc">validation.md</span></a>.</p>
+<section id="against-the-paper-and-the-experiments-2d">
+<h2>1. Against the paper and the experiments (2D)<a class="headerlink" href="#against-the-paper-and-the-experiments-2d" title="Link to this heading"></a></h2>
+<p>The model was implemented from Piotrowski &amp; Zingg (AIAA Journal, 2020). The first check is that this
+code gives the paper’s results on the paper’s cases:</p>
+<ul class="simple">
+<li><p>NLF(1)-0416 at Re 4e6, Tu 0.15 %;</p></li>
+<li><p>S809 at Re 2e6, Tu 0.07 %.</p></li>
+</ul>
+<p>Both are at Mach 0.1, on 193 224-cell meshes.</p>
+<p><img alt="GR with matrix dissipation against the paper and the experiment" src="../_images/val_gr_matrix.png" /></p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Quantity</p></th>
+<th class="head"><p>This code</p></th>
+<th class="head"><p>Paper</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>NLF(1)-0416, α 4°, cd</p></td>
+<td><p>65.2 counts (cl 0.961)</p></td>
+<td><p>65.4 counts (cl 0.964)</p></td>
+</tr>
+<tr class="row-odd"><td><p>S809 drag bucket, α 0–5°</p></td>
+<td><p>63.7–65.2 counts</p></td>
+<td><p>63–66 counts</p></td>
+</tr>
+</tbody>
+</table>
+<p>These are the runs of the figure (ν̃∞ ratio 2.79e-7). An earlier matrix series on the same airfoils, at
+5e-7 and with S809 on a 98 736-cell mesh, differs from the paper by 1.1 counts (NLF) and 1.2 counts (S809)
+on average (<a class="reference internal" href="validation.html"><span class="std std-doc">validation.md</span></a>, §2).</p>
+<p>How to read the figure:</p>
+<ul class="simple">
+<li><p><strong>Polars (left and middle).</strong> The red curve (this code) lies on the blue one (the paper, same model,
+another code). Both sit near the experiment in the low-drag bucket, where the flow is mostly laminar.</p></li>
+<li><p><strong>The S809 corner.</strong> At cl ≈ 0.8, where transition jumps to the leading edge, both codes put the
+corner at higher drag than the experiment. That is a property of the model, not of this
+implementation.</p></li>
+<li><p><strong>Transition location (right).</strong></p>
+<ul>
+<li><p>The upper-surface transition moves forward as cl grows, and the lower-surface one moves aft. This
+code follows the paper’s curves.</p></li>
+<li><p>On the upper surface the measured transition is further forward than both codes predict between cl
+0.4 and 0.7. On the lower surface both codes match the measured band.</p></li>
+</ul>
+</li>
+</ul>
+</section>
+<section id="three-more-checks">
+<h2>2. Three more checks<a class="headerlink" href="#three-more-checks" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Check</p></th>
+<th class="head"><p>Result</p></th>
+<th class="head"><p>Where</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Plain SA (no transition) against upstream ADflow</p></td>
+<td><p>Identical results: the branch does not change the fully turbulent solver</p></td>
+<td><p><a class="reference internal" href="verification.html"><span class="std std-doc">verification.md</span></a>, §4</p></td>
+</tr>
+<tr class="row-odd"><td><p>Flat plate (zero pressure gradient)</p></td>
+<td><p>cd 19.5–20.1 counts on three grids against a reference band of 18.4–19.5; transition at x ≈ 1.0, as in the reference (upper edge of the band)</p></td>
+<td><p><a class="reference internal" href="validation.html"><span class="std std-doc">validation.md</span></a>, §7</p></td>
+</tr>
+<tr class="row-even"><td><p>Derivatives (adjoint)</p></td>
+<td><p>GR adjoint against complex step on a wing: α 2e-7, span 1e-8, shape median 6e-8 (largest 7.2e-4), limited by the depth of the complex-step solve. On this code the fixed-state checks pass</p></td>
+<td><p><a class="reference internal" href="verification.html"><span class="std std-doc">verification.md</span></a>, §1–3</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="mesh-what-resolution-transition-needs">
+<h2>3. Mesh: what resolution transition needs<a class="headerlink" href="#mesh-what-resolution-transition-needs" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Requirement</p></th>
+<th class="head"><p>Value</p></th>
+<th class="head"><p>Why</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>First cell at the wall</p></td>
+<td><p>y⁺ &lt; 1</p></td>
+<td><p>The laminar layer is thin; the model needs the wall gradient</p></td>
+</tr>
+<tr class="row-odd"><td><p>Chordwise spacing where transition happens</p></td>
+<td><p>fine enough to resolve a laminar bubble</p></td>
+<td><p>With about 8 cells along a bubble a 3D case cycled; 2.5 times finer converged (<a class="reference internal" href="low_mach.html"><span class="std std-doc">low_mach.md</span></a>, §2)</p></td>
+</tr>
+<tr class="row-even"><td><p>Mesh study in 2D</p></td>
+<td><p>6 levels of the NACA 0012</p></td>
+<td><p>cd of the 193 224-cell level is about 2 % below the extrapolated value; read it as “a few per cent” (<a class="reference internal" href="validation.html"><span class="std std-doc">validation.md</span></a>, §3.1)</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="what-has-not-been-validated">
+<h2>4. What has not been validated<a class="headerlink" href="#what-has-not-been-validated" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><strong>3D against experiment.</strong> No 3D case has been compared with a corrected wind-tunnel measurement yet.</p></li>
+<li><p><strong>Crossflow transition.</strong> It was validated on one swept wing (<a class="reference internal" href="validation.html"><span class="std std-doc">validation.md</span></a>, §4), but
+it is off in the recommended option set.</p></li>
+<li><p><strong>Low Mach number against experiment.</strong> The 2D low-Mach study checks that the answer does not drift
+with Mach number. No experiment below Mach 0.1 was compared.</p></li>
+</ul>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="low_mach.html" class="btn btn-neutral float-left" title="Results: low Mach number and laminar bubbles" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="models.html" class="btn btn-neutral float-right" title="Transition models" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2022, MDO Lab.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>
