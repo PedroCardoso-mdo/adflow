@@ -53,7 +53,7 @@ of several million cells. Four lessons carry over to any 3D case:
 - **`turbL2Convergence` must be 0 in 3D.** The transition equations reached only 4.5–5.5 orders below
   their peaks when the total residual reached 8 orders and the forces were fixed to six digits. The 1e-8
   gate is never met.
-- **Clipped γ cells were a bug, now fixed (commit 39d6dbf1).** The source-term time-step restriction was
+- **Clipped γ cells were a bug, now fixed (commit 4379375d).** The source-term time-step restriction was
   refreshed on only one block per processor, and hundreds of cells were held at γ = 1e-10. Since the fix,
   3D wings converge from the free stream with no extra option.
 - **Some failures are the mesh.** A wing-body case cycled between 4 and 5.4 orders with a period of 12–15

@@ -43,7 +43,7 @@ Find the row that matches. Phases (`ANK`, `CANK`, `CSANK`) are the `Iter Type` c
 | cd oscillates by counts with a regular period; bubble visible in Cf | The global step limit makes the bubble cycle | `ANKTransitionGlobalLambda=False` |
 | CFL halving every iteration deep in the solve, Lin Res just above 0.1 | CFL controller reacting to inexact linear solves | `ANKLinResMax=0.9` |
 | Steps 0.01–0.3 for many iterations in the coupled phases | γ at the transition front limits the global step | `ANKTransitionGlobalLambda=False` |
-| γ residual constant to 3–4 digits, total residual flat at 4–7 orders | Cells clipped at γ = 1e-10 | `srcDtDeactivateIters` must not be 0 (200 in 3D); the build must contain commit 39d6dbf1 (see the git banner) |
+| γ residual constant to 3–4 digits, total residual flat at 4–7 orders | Cells clipped at γ = 1e-10 | `srcDtDeactivateIters` must not be 0 (200 in 3D); the build must contain commit 4379375d (see the git banner) |
 | Residual between 4 and 5.5 orders with a period of 12–15 iterations **at every CFL**; forces constant to 0.2 count | The transition decision sits on its threshold in a few cells: the mesh is too coarse along the chord in a bubble | No solver option fixes it. Refine the mesh along the chord in the bubble: about 8 cells along a bubble cycled, 2.5 times finer converged. See [low_mach.md](low_mach.md), §2 |
 
 ### Other cases: CFL ceiling, NK, crossflow, large 3D meshes
