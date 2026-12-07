@@ -15,7 +15,7 @@ With plain SA the code behaves as upstream (checked, see [verification.md](verif
 >
 > The rest of this page is a summary for developers.
 
-## The three models
+## The models
 
 | Short name     | How to select                                                      | Transport equations | Reference                                                                              | Status                                                                                                                                         |
 | -------------- | ------------------------------------------------------------------ | ------------------- | -------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -35,35 +35,30 @@ GR is the main model and the reference against which the other two are judged.
 | Adjoint | Tapenade forward, reverse and fast-reverse code for both transported models and for SA-BCM; field-split preconditioner; LGMRES                                                                              |
 | Output  | Transition diagnostics as volume and surface variables; a build stamp (git hash, branch, install time) printed at the top of every run                                                                      |
 
-## How to start
-
-Read [start_here.md](start_here.md). It gives the analysis chain, the reading order and the complete option
-dictionary.
-
 ## Pages
 
 **Getting started** (for users):
 
-| Page                                             | Content                                                                              |
-| ------------------------------------------------ | ------------------------------------------------------------------------------------ |
-| [start_here.md](start_here.md)                   | What the code is for, the analysis chain, reading order, five rules                  |
+| Page                                             | Content                                                                                                 |
+| ------------------------------------------------ | ------------------------------------------------------------------------------------------------------- |
+| [start_here.md](start_here.md)                   | What the code is for, the analysis chain, reading order, five rules                                     |
 | [solver_and_options.md](solver_and_options.md)   | The option dictionary; solver phases with the options that drive them; physics options; reading the log |
-| [troubleshooting.md](troubleshooting.md)         | Why a run is not converging: symptom in the log, cause, what to change               |
-| [low_mach.md](low_mach.md)                       | Low Mach number and laminar bubbles in 2D; lessons from 3D runs; what is open        |
-| [validation_overview.md](validation_overview.md) | GR with matrix dissipation against the paper and the experiments, in figures         |
+| [troubleshooting.md](troubleshooting.md)         | Why a run is not converging: symptom in the log, cause, what to change                                  |
+| [low_mach.md](low_mach.md)                       | Low Mach number and laminar bubbles in 2D; lessons from 3D runs; what is open                           |
+| [validation_overview.md](validation_overview.md) | GR with matrix dissipation against the paper and the experiments, in figures                            |
 
 **Reference** (for developers):
 
-| Page                                           | Content                                                                                      |
-| ---------------------------------------------- | -------------------------------------------------------------------------------------------- |
-| [models.md](models.md)                         | Equations implemented, constants, boundary and free-stream conditions, model options, limits |
-| [options.md](options.md)                       | Every option added over upstream: default, meaning, which model reads it                     |
-| [recipes.md](recipes.md)                       | Validated solver settings per model and case type, and what fails without them               |
-| [solver_tuning.md](solver_tuning.md)           | How to tune a solve that the recipes do not converge: low Mach, low Tu, laminar bubbles, 3D  |
-| [validation.md](validation.md)                 | What was computed, against what, with the numbers and a status label per case                |
-| [verification.md](verification.md)             | Derivative checks, comparison with upstream, smoke tests, and the state of each check        |
-| [developer.md](developer.md)                   | Code map, non-dimensionalisation, AD wiring and Tapenade, differences from upstream, build   |
-| [tried_and_rejected.md](tried_and_rejected.md) | Ideas and options that were tested and dropped, with the evidence                            |
+| Page                                           | Content                                                                                       |
+| ---------------------------------------------- | --------------------------------------------------------------------------------------------- |
+| [models.md](models.md)                         | Equations implemented, constants, boundary and free-stream conditions, model options, limits  |
+| [options.md](options.md)                       | Every option added over upstream: default, meaning, which model reads it                      |
+| [recipes.md](recipes.md)                       | Settings that converged each earlier campaign, per model and case type (all models)           |
+| [solver_tuning.md](solver_tuning.md)           | Evidence behind the recommended option set: the runs, the values that failed, worked examples |
+| [validation.md](validation.md)                 | What was computed, against what, with the numbers and a status label per case                 |
+| [verification.md](verification.md)             | Derivative checks, comparison with upstream, smoke tests, and the state of each check         |
+| [developer.md](developer.md)                   | Code map, non-dimensionalisation, AD wiring and Tapenade, differences from upstream, build    |
+| [tried_and_rejected.md](tried_and_rejected.md) | Ideas and options that were tested and dropped, with the evidence                             |
 
 Other material in the repository: `examples/transition/README.md` (runnable examples),
 `showcase/_manifest_2d.md` and `showcase/_manifest_3d.md` (inventories of every campaign with file-level

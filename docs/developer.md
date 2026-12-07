@@ -167,8 +167,8 @@ place, but **no rotating case has been run**. Near the axis in pure hover the li
 
 ## 5. Solver internals worth knowing
 
-Items already covered in [recipes.md](recipes.md) (ladders, line-search tolerances, CFL ceiling, memory)
-are not repeated.
+Items already covered in [solver_and_options.md](solver_and_options.md) (phases, line-search tolerances,
+CFL ceiling, memory) and [recipes.md](recipes.md) (ladders per case) are not repeated.
 
 | Topic                                          | Finding                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
 | ---------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |

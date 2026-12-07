@@ -10,8 +10,8 @@ Options added by this branch are marked **[branch]**.
 
 ## 1. The option dictionary
 
-GR, matrix dissipation, low Mach number and low Tu. Copy it into any script that uses ADflow. Options
-not listed stay at the ADflow default on purpose.
+GR, matrix dissipation, low Mach number and low Tu: one set for 2D and 3D. Copy it into any script that
+uses ADflow. Options not listed stay at the ADflow default on purpose.
 
 ```python
 from adflow import ADFLOW
@@ -36,22 +36,34 @@ options = {
     # solver (changes only how it converges)
     "nCycles": 60000,
     "L2Convergence": 1e-8,
-    "ANKCoupledSwitchTol": 1e-2,            # 2D studies: 1e-5
-    "ANKSecondOrdSwitchTol": 1e-4,          # 2D studies: 1e-6
+    "ANKCoupledSwitchTol": 1e-2,            # 2D low-Mach tests: 1e-5
+    "ANKSecondOrdSwitchTol": 1e-4,          # 2D low-Mach tests: 1e-6
     "ANKCFLLimit": 1e8,
     "ANKCharTimeStepType": "VLR",
     "ANKPhysicalLSTol": 0.8,
     "ANKUnsteadyLSTol": 2.0,
     "ANKADPC": True,
-    "srcDtDeactivateIters": 200,            # 2D: 5
+    "srcDtDeactivateIters": 200,            # 2D low-Mach tests: 5
     "ANKStallSwitchIters": 40,
     "ANKStallSwitchCharOff": True,
-    "turbL2Convergence": 0.0,               # 2D: 1e-8
+    "turbL2Convergence": 0.0,               # 2D low-Mach tests: 1e-8
     "ANKTransitionGlobalLambda": False,
     "ANKLinResMax": 0.9,
 }
 CFD = ADFLOW(options=options)
 ```
+
+**The values in the comments.** The main values come from the 3D runs. The 23 2D low-Mach cases
+([low_mach.md](low_mach.md)) were run with the values in the comments, and all of them converge. In 2D the
+same switch levels (1e-2, 1e-4) are the validated set of the airfoil polars ([validation_overview.md](validation_overview.md)), but
+that series ran without the five branch options, so the complete set with the main values has not been run
+in 2D. Start every new case, 2D or 3D, from the main values. If a 2D case stalls in a way that
+[troubleshooting.md](troubleshooting.md) does not cure, the values in the comments are the tested alternative.
+
+**The outputs.** `intermittency` (γ) and `fonset` in the volume, `cf` on the surface, show where transition
+happens: check them before trusting the forces. `eddyratio` shows where the flow is turbulent. `resturb`
+and `totalr` in `monitorVariables` print the per-equation residuals that every diagnosis in
+[troubleshooting.md](troubleshooting.md) needs.
 
 ## 2. How the solver works, and the options that drive it
 
@@ -67,15 +79,18 @@ Low Mach number, low Tu and laminar bubbles make three things hard:
 
 ### Phases
 
-| Log     | Phase                   | Linear system                                        | Entered below                                  |
-| ------- | ----------------------- | ---------------------------------------------------- | ---------------------------------------------- |
-| `ANK`   | segregated, first order | flow by Krylov; ν̃, γ, R̅eθt by separate sweeps        | start                                          |
-| `CANK`  | coupled, first order    | all unknowns in one system                           | `ANKCoupledSwitchTol` = 1e-2                   |
-| `CSANK` | coupled, second order   | exact (matrix-free) Jacobian: Newton-like            | `ANKSecondOrdSwitchTol` = 1e-4                 |
+| Log     | Phase                   | Linear system                                 | Entered below                  |
+| ------- | ----------------------- | --------------------------------------------- | ------------------------------ |
+| `ANK`   | segregated, first order | flow by Krylov; ν̃, γ, R̅eθt by separate sweeps | start                          |
+| `CANK`  | coupled, first order    | all unknowns in one system                    | `ANKCoupledSwitchTol` = 1e-2   |
+| `CSANK` | coupled, second order   | exact (matrix-free) Jacobian: Newton-like     | `ANKSecondOrdSwitchTol` = 1e-4 |
 
 - **Coupling early** took 29 times fewer iterations in 2D than never coupling, the default.
 - **Second order** must start early. At 1e-6 it never engaged, and S809 stalled at 2e-5.
 - **NK is off.** It has no pseudo-time term and stalls on these models.
+- **`ANKADPC=True`** builds the preconditioner of every phase from the exact (AD) Jacobian. With the
+  default finite-difference one the Newton phases returned linear residuals near 0.99, that is, the
+  linear solve does almost nothing.
 
 ![Phases: previous and recommended option set](figures/solver_phases_old_new.png)
 
@@ -106,15 +121,14 @@ not tested alone against the defaults.
 | Option | Value | What it does and why |
 | --- | --- | --- |
 | `ANKStallSwitchIters` **[branch]** | 40 | If the residual has not halved in 40 iterations (below 1e-3, steps ≥ 0.5), go to the next phase without waiting for its threshold. The log says `ANK stall switch: ... -> coupled ANK`. At low Tu a transition equation cycles just above a threshold that is never reached. NACA 0012, Tu 0.03 %: 707 iterations stuck at 4.9 orders, against 196 iterations converged. 20 cost +54 %; 10 converged to a wrong state |
-| `turbL2Convergence` **[branch]** | 1e-8 (2D), 0 (3D, restarts) | Converged only if each transition residual is also below this factor times its own peak. It also removes the absolute linear tolerance, which otherwise stops convergence once the total is met. A run at "8 orders" had R̅eθt only 4.7 orders down. In 3D the transition equations reach about 5 orders when the forces are fixed, so use 0 |
+| `turbL2Convergence` **[branch]** | 0 (2D tests: 1e-8) | With a value above 0 the run is converged only when each turbulence and transition residual is also below this factor times its own peak. That also removes the absolute linear tolerance, which otherwise makes the linear solves stop once the total residual is met. Why it exists: a run reported "8 orders" with R̅eθt only 4.7 orders down. In 2D, 1e-8 takes every equation to about 8 orders for 16 % more iterations, with the same cd. In 3D the transition equations reach only about 5 orders when the forces are already fixed, so 1e-8 is never met: use 0, and always 0 on a restart (the peak is that of the restarted solve). With 0, read the `Res` columns yourself (§4) |
 
 ### Protecting the transition front
 
 | Option | Value | What it does and why |
 | --- | --- | --- |
 | `transitionSrcDtRestrict` **[branch]** | `True` (default) | Paper Eq. 59: in the ν̃, γ, R̅eθt rows the local pseudo-time step is limited to 0.9 / (source-term stiffness). It acts only at the transition front; the flow rows are not touched. Without it γ overshoots, gets clipped at 1e-10 and the run stalls |
-| `srcDtDeactivateIters` **[branch]** | 200 (3D), 5 (2D) | The restriction is released after this many consecutive clean `CSANK` steps (no backtrack), and re-armed by any backtrack. A stalled 3D state restarted with it released kept hundreds of clipped cells; with it on they were freed within 20 steps. 200 comes from the 3D recipe; it was not compared with 5 in 3D |
-| `ANKADPC` | `True` | Preconditioner built from the AD Jacobian instead of the finite-difference one, which is too weak for the coupled transition system |
+| `srcDtDeactivateIters` **[branch]** | 200 (2D tests: 5) | The restriction is released after this many consecutive clean `CSANK` steps (no backtrack), and re-armed by any backtrack. A stalled 3D state restarted with it released kept hundreds of clipped cells; with it on they were freed within 20 steps. 200 comes from the 3D runs; 200 and 5 were not compared on one case |
 
 ## 3. Options that define the physics
 
@@ -137,6 +151,19 @@ Leave these at their defaults:
 ## 4. Reading the log
 
 `resturb` in `monitorVariables` prints one residual per equation. Without it no stall can be diagnosed.
+
+**A healthy run, in order:**
+1. The git banner on top, then `ANK` lines: the CFL grows, steps are often below 1, until the
+   residual has fallen 2 orders.
+2. `CANK` from 1e-2. Early on, `bind=gamma` and steps below 1 are normal: γ at the front limits the step
+   for a while.
+3. `CSANK` from 1e-4, the CFL reaches 1e8, steps 1.00. Here the residual falls fastest.
+4. At low Tu or with a laminar bubble, one to three `ANK stall switch` lines. They are part of the
+   method, not an error.
+5. The run stops at 8 orders, with each `Res` column far below its peak.
+
+For scale, NACA 0012 at Mach 0.089 on 193 224 cells: 120–230 iterations with attached flow, a few hundred
+iterations (8 000–18 000 linear) with a laminar bubble. A 3D wing: see `nCycles` in §2.
 
 ```
  Iter  Type     CFL       Step  LinRes  Res rho    Res gamma  Res retheta

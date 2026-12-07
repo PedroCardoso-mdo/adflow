@@ -8,7 +8,8 @@ plus three upstream options that gained a choice. Upstream options are documente
 
 "Models" says which model reads the option: GR = `SA-noft2-Gamma-Retheta`, SA-γ = `SA-noft2-Gamma`,
 SA-BCM = `useSABCM`, all = independent of the turbulence model. Model equations: [models.md](models.md).
-Validated values: [recipes.md](recipes.md). Tuning of the stall switch, the convergence gate and the
+Recommended values: [solver_and_options.md](solver_and_options.md); values of the earlier campaigns:
+[recipes.md](recipes.md). Tuning of the stall switch, the convergence gate and the
 low-Mach time-step options: [solver_tuning.md](solver_tuning.md). Options that existed during development and were removed:
 [tried_and_rejected.md](tried_and_rejected.md).
 

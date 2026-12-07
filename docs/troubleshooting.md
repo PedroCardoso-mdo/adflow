@@ -28,8 +28,8 @@ Three situations look like failures and are not.
 | What you see | Cause | What to do |
 | --- | --- | --- |
 | NaN, negative density or pressure in the first 10–50 iterations | Mesh: negative or nearly flat cells, or first-cell y⁺ far above 1 | Check the mesh (pyHyp log: minimum quality; `cgns_utils` negative volumes). y⁺ must be below 1 for transition |
-| Fully turbulent result (Cf high everywhere, γ = 1 everywhere) | `eddyVisInfRatio` at the ADflow default (9e-3) | Set it from the recipe (2.79e-7 for GR) |
-| Diverges when the CFL grows | `ANKCFLLimit` too low or too high, or CFL0 too large | Use 1e8 and the recipe's start-up values |
+| Fully turbulent result (Cf high everywhere, γ = 1 everywhere) | `eddyVisInfRatio` at the ADflow default (9e-3) | Set it as in the option set (2.79e-7 for GR) |
+| Diverges in the first iterations, while the CFL grows | Start-up CFL too large for the mesh | Check that `ANKCFLLimit` is 1e8 (option set). Then lower the start-up CFL `ANKCFL0` (default 5), for example to 1 |
 | Crash at start-up with an option error on `ANKCharTimeStepType` | Python's `None` was passed instead of the string `"None"` | Write `options["ANKCharTimeStepType"] = "None"` |
 
 ## 2. The residual stalls
@@ -110,4 +110,4 @@ These do not cure a mesh problem ([low_mach.md](low_mach.md), §2).
 ## 7. Where the evidence is
 
 Every row above comes from runs. Numbers, logs and the options that were tried and did not work are in
-[solver_tuning.md](solver_tuning.md) (sections 3, 5, 6 and 7) and [tried_and_rejected.md](tried_and_rejected.md).
+[solver_tuning.md](solver_tuning.md) (sections 3, 4, 6 and 7) and [tried_and_rejected.md](tried_and_rejected.md).

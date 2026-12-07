@@ -33,15 +33,15 @@ This documentation explains what happens inside step 4 and how to act at step 5.
 
 ## Read in this order
 
-| Order | Page                                           | You will learn                                                                          |
-| ----: | ---------------------------------------------- | --------------------------------------------------------------------------------------- |
-|     1 | [solver_and_options.md](solver_and_options.md) | The option set, what each option does and why, how the solver works, how to read the log |
-|     2 | [troubleshooting.md](troubleshooting.md)       | Why a run is not converging, from what the log shows, and what to change                |
-|     3 | [low_mach.md](low_mach.md)                     | The latest work: low Mach number, laminar bubbles, lessons from 3D runs                 |
-|     4 | [validation_overview.md](validation_overview.md) | Evidence that the model is right: comparison with the paper and with experiments     |
+| Order | Page                                             | You will learn                                                                           |
+| ----: | ------------------------------------------------ | ---------------------------------------------------------------------------------------- |
+|     1 | [solver_and_options.md](solver_and_options.md)   | The option set, what each option does and why, how the solver works, how to read the log |
+|     2 | [troubleshooting.md](troubleshooting.md)         | Why a run is not converging, from what the log shows, and what to change                 |
+|     3 | [low_mach.md](low_mach.md)                       | The latest work: low Mach number, laminar bubbles, lessons from 3D runs                  |
+|     4 | [validation_overview.md](validation_overview.md) | Evidence that the model is right: comparison with the paper and with experiments         |
 
 The other pages are reference material, written for the developers: every option
-([options.md](options.md)), the equations ([models.md](models.md)), the validated recipes per case
+([options.md](options.md)), the equations ([models.md](models.md)), the settings of each earlier campaign
 ([recipes.md](recipes.md)), the full solver study with all numbers ([solver_tuning.md](solver_tuning.md)),
 and the code ([developer.md](developer.md)).
 
@@ -53,23 +53,24 @@ and the code ([developer.md](developer.md)).
    - `ANKCFLLimit` (1e5) stalls the solver.
 2. **Matrix dissipation at low Mach number.** With the scalar scheme the drag and transition location drift
    with Mach number. With the matrix scheme they do not ([low_mach.md](low_mach.md)).
-3. **Keep the whole option set, including group 5** (stall switch, convergence gate, step control). Those
-   five options are what makes low-Mach, low-Tu and laminar-bubble cases converge, and they do not change
-   the converged answer.
+3. **Keep the whole option set, including the five options this branch added for low Mach number**
+   (`ANKStallSwitchIters`, `ANKStallSwitchCharOff`, `turbL2Convergence`, `ANKTransitionGlobalLambda`,
+   `ANKLinResMax`). They are what makes low-Tu and laminar-bubble cases converge, and they do not change the
+   converged answer.
 4. **Check every log for the git banner on top** (`| ADflow … | git <hash> (<branch>) |`). It tells which
    code produced the result. A run without it cannot be traced.
-5. **Write the volume solution in double precision** (`solutionPrecision="double"`, in every recipe). A
+5. **Write the volume solution in double precision** (`solutionPrecision="double"`, in the option set). A
    restart is the cheapest cure for most stalled runs, and a single-precision file cannot be used for it.
 
 ## Words used in these pages
 
-| Word              | Meaning                                                                                                   |
-| ----------------- | --------------------------------------------------------------------------------------------------------- |
-| orders            | how far the residual has dropped from the free-stream state: 8 orders = 1e-8 of the initial value         |
-| counts            | drag unit, 1 count = 0.0001 in cd                                                                         |
-| cdp / cdv         | pressure and viscous (friction) parts of cd                                                               |
-| Tu                | free-stream turbulence intensity in %; lower Tu = longer laminar run = harder to converge                 |
-| laminar bubble    | the laminar layer separates, becomes turbulent in the separated region and reattaches; hardest case      |
-| ANK / CANK / CSANK | the three solver phases ([solver_and_options.md](solver_and_options.md))                                     |
-| CFL               | size of the pseudo-time step; it grows as the solve converges, up to `ANKCFLLimit`                        |
-| recipe            | a validated set of options; the complete one for a 3D wing is written out in [solver_and_options.md](solver_and_options.md) |
+| Word               | Meaning                                                                                             |
+| ------------------ | --------------------------------------------------------------------------------------------------- |
+| orders             | how far the residual has dropped from the free-stream state: 8 orders = 1e-8 of the initial value   |
+| counts             | drag unit, 1 count = 0.0001 in cd                                                                   |
+| cdp / cdv          | pressure and viscous (friction) parts of cd                                                         |
+| Tu                 | free-stream turbulence intensity in %; lower Tu = longer laminar run = harder to converge           |
+| laminar bubble     | the laminar layer separates, becomes turbulent in the separated region and reattaches; hardest case |
+| ANK / CANK / CSANK | the three solver phases ([solver_and_options.md](solver_and_options.md))                            |
+| CFL                | size of the pseudo-time step; it grows as the solve converges, up to `ANKCFLLimit`                  |
+| option set         | the options of [solver_and_options.md](solver_and_options.md), §1; one set for 2D and 3D            |

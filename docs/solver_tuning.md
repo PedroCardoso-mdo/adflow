@@ -13,11 +13,11 @@ Every number names the cases it comes from. Options that were removed from the c
 
 **Where the numbers come from**
 
-| Set          | Cases                                                                                                               | Campaign                     |
-| ------------ | ------------------------------------------------------------------------------------------------------------------- | ---------------------------- |
-| 2D, attached | NACA 0012, 193 224 cells, α 2.7°, Re 2.9e6, Mach 0.05 / 0.089 / 0.125 / 0.2, Tu 0.5 / 0.3 / 0.1 / 0.03 % (16 cases) | `29_solver_lowmach`          |
-| 2D, bubble   | same mesh, Mach 0.089, Tu 0.03 %, Re 1e6 / 5e5 / 2e5, α 2.7 / 4 / 6° (7 cases with a laminar separation bubble)     | `29_solver_lowmach`          |
-| 3D           | wing and wing-body configurations at low Mach number (0.05–0.1), Tu 0.1–2 %, meshes of several million cells | not public |
+| Set          | Cases                                                                                                               | Campaign            |
+| ------------ | ------------------------------------------------------------------------------------------------------------------- | ------------------- |
+| 2D, attached | NACA 0012, 193 224 cells, α 2.7°, Re 2.9e6, Mach 0.05 / 0.089 / 0.125 / 0.2, Tu 0.5 / 0.3 / 0.1 / 0.03 % (16 cases) | `29_solver_lowmach` |
+| 2D, bubble   | same mesh, Mach 0.089, Tu 0.03 %, Re 1e6 / 5e5 / 2e5, α 2.7 / 4 / 6° (7 cases with a laminar separation bubble)     | `29_solver_lowmach` |
+| 3D           | wing and wing-body configurations at low Mach number (0.05–0.1), Tu 0.1–2 %, meshes of several million cells        | not public          |
 
 All of them use the GR model (`SA-noft2-Gamma-Retheta`) with matrix dissipation and crossflow off.
 "its" is the number of nonlinear ANK iterations; "lin" is the `Iter Tot` column of the log (linear
@@ -137,8 +137,8 @@ is never reached. At Tu 0.1 % the run crawls in first-order coupled ANK at 2e-6 
 threshold at 1e-6. The transition equations cycle, the mean-flow norm does not see it, and the phase
 that could fix it never starts.
 
-**Why not move the thresholds by hand.** Coupling and second order from 1e-4 is the remedy for S809 in
-[recipes.md](recipes.md), section 5. On these cases it fails:
+**Why not move the thresholds by hand.** Coupling and second order from 1e-4 is the remedy for S809
+(recipe `gr_2d_matrix` in [recipes.md](recipes.md), section 3). On these cases it fails:
 
 | Case (Mach 0.089) | Thresholds at 1e-4              | Stall switch, 40                                                   |
 | ----------------- | ------------------------------- | ------------------------------------------------------------------ |
@@ -162,7 +162,7 @@ a wrong state. 40 was never the cause of a failure in the 23 cases in 2D or in t
 **When it does not fire.** At Tu 0.5 % it stays silent at every Mach number: the thresholds are reached
 before 40 flat iterations accumulate. At Tu 0.03 % stages 1 and 2 fire at relative residuals of 1e-5
 to 2.3e-5 on the attached cases. It also stays silent while the steps are short (below 0.5): a stall
-with small steps is a different problem, see section 5.
+with small steps is a different problem, see [troubleshooting.md](troubleshooting.md), section 2.
 
 ### 3.2 `ANKStallSwitchCharOff`
 
@@ -329,17 +329,18 @@ replace the stall switch.
 
 ## 4. Evidence for the other options of the set
 
-| Option                      | Value              | What was measured                                                                                                                                                                                                                                                                                   |
-| --------------------------- | ------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `ANKTransitionGlobalLambda` | `False`            | Per-cell limiting of the γ and R̅eθt updates. Turns the bubble cycles into fixed values: Re 1e6 α 4° cd 66.75 (56 ± 6 counts without), Re 5e5 α 6° 111.09, Re 2e5 α 2.7° 109.19, constant to 0.01 count. The runs then stop on the floor of 3.2 instead of cycling. No effect on the attached cases. |
-| `ANKLinResMax`              | 0.9                | With the default 0.1 the CFL is halved every time a linear solve ends above 0.1. Deep in a solve that happens at CFL 1e8 (0.137): the CFL fell from 3.4e7 to 14 in 27 iterations and the run froze for 900 iterations at CFL about 10. 0.5 was also tried; 0.9 keeps the CFL at the limit.          |
-| `ANKCFLLimit`               | 1e8                | Do not lower it to stabilise a bubble case: 1e4 diverged, 1e3 was much slower on earlier campaigns. Do not raise it either: 1e13 switches the low-Mach time step off (section 2.2).                                                                                                                 |
-| `ANKCharTimeStepType`       | `"VLR"`            | Needed for the start-up transient at low Mach number (table in 3.2). `"Turkel"` was not tested.                                                                                                                                                                                                     |
-| `ANKUnsteadyLSTol`          | 2.0                | Lets a step be accepted while the unsteady residual at most doubles. On a 3D wing-body case, 1.0 removed the residual kick-backs but not the plateau. Keep 2.0. |
-| `srcDtDeactivateIters`      | 5 in 2D, 200 in 3D | Keeps the source-term time-step restriction on until that many consecutive clean second-order steps (see solver_and_options.md). Restart of a stalled 3D wing state with it at 0: hundreds of cells clipped to γ = 1e-10 stay clipped; with it on they are released within 20 steps. |
-| `solutionPrecision`         | `"double"`         | A single-precision volume is useless for a restart: γ residual 1.3e-5 after the restart against 1.0e-6 before.                                                                                                                                                                                      |
-| `useNKSolver`               | `False`            | Second-order coupled ANK at CFL 1e8 is the final phase. NK has no pseudo-time term and stalled on these models ([recipes.md](recipes.md), section 5).                                                                                                                                               |
-| `ANKMaxIter`                | 40 (default)       | The Krylov cap per step. A linear residual of 0.5–0.9 with the cap reached is normal on a 3D plateau (section 6, example D) and does not need a larger cap by itself.                                                                                                                               |
+What each option does, and the main number behind it, is in [solver_and_options.md](solver_and_options.md).
+This table adds only what is not there.
+
+| Option                      | Value      | Additional evidence                                                                                                                                                                                                    |
+| --------------------------- | ---------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `ANKTransitionGlobalLambda` | `False`    | Fixed cd on three bubble cases: Re 1e6 α 4° 66.75, Re 5e5 α 6° 111.09, Re 2e5 α 2.7° 109.19 counts, constant to 0.01 count. The runs then stop on the floor of 3.2 instead of cycling. No effect on the attached cases |
+| `ANKLinResMax`              | 0.9        | The CFL cut fired at a linear residual of 0.137, at CFL 1e8. 0.5 was also tried; 0.9 is the value that keeps the CFL at the limit                                                                                      |
+| `ANKCFLLimit`               | 1e8        | 1e3 was much slower on earlier campaigns. 1e13 is the same as switching the low-Mach time step off (section 2.2)                                                                                                       |
+| `ANKCharTimeStepType`       | `"VLR"`    | Table of 3.2. `"Turkel"` was not tested                                                                                                                                                                                |
+| `ANKUnsteadyLSTol`          | 2.0        | On a 3D wing-body case, 1.0 removed the residual kick-backs but not the plateau (example E)                                                                                                                            |
+| `solutionPrecision`         | `"double"` | A restart from a single-precision volume: γ residual 1.3e-5 after the restart against 1.0e-6 before                                                                                                                    |
+| `ANKMaxIter`                | 40         | A linear residual of 0.5–0.9 with the cap reached is normal on a 3D plateau (example D) and does not need a larger cap by itself                                                                                       |
 
 Dissipation is part of the answer at low Mach number, not only of the convergence. With the matrix
 scheme the transition location and the viscous drag do not depend on the Mach number (Tu 0.03 %:
@@ -393,11 +394,11 @@ Three stages of the stall switch, each one visible in the log.
 Re 1e6, α 4°, stopped on the floor at 7.7 orders with its volume written in double precision. Three
 restarts that work, all with unchanged cd (66.75 / 26.38 / 40.36):
 
-| Restart with                         | Gain                         |
-| ------------------------------------ | ---------------------------- |
+| Restart with                                   | Gain                         |
+| ---------------------------------------------- | ---------------------------- |
 | the recommended set (stage 3 fires at 1.85e-8) | +6.6 orders in 10004 lin     |
-| `ANKCharTimeStepType="None"`         | ρ 1.2e-5 → 3.7e-12 in 84 its |
-| `ANKCharPresCutoff=1.0`              | +6.6 orders in 5860 lin      |
+| `ANKCharTimeStepType="None"`                   | ρ 1.2e-5 → 3.7e-12 in 84 its |
+| `ANKCharPresCutoff=1.0`                        | +6.6 orders in 5860 lin      |
 
 Set `turbL2Convergence=0` on a restart (3.3). The value is the string `"None"` (`options["ANKCharTimeStepType"] = "None"`), not Python's `None`, which
 makes the run fail at start-up.
@@ -436,22 +437,22 @@ Tu 2 % case has not been rerun on it, so the mesh explanation is supported and n
 
 ## 7. Tested with existing options, and not recommended
 
-| Setting                                                | Case                            | Outcome                                                                                                                                                                                                                                                             |
-| ------------------------------------------------------ | ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `ANKCoupledSwitchTol` = `ANKSecondOrdSwitchTol` = 1e-4 | Mach 0.089, Tu 0.03 % and 0.1 % | 4.4 and 5.2 orders (3.1)                                                                                                                                                                                                                                            |
-| `ANKStallSwitchIters=10`                               | Mach 0.089, Tu 0.03 %           | 3.8 orders, wrong state (cd 41.24)                                                                                                                                                                                                                                  |
-| `ANKStallSwitchIters=20`                               | Mach 0.05, Tu 0.03 %            | converges, +54 % linear iterations                                                                                                                                                                                                                                  |
-| `ANKCharTimeStepType="None"` from free stream          | bubble cases                    | 2 of 6 converge (3.2)                                                                                                                                                                                                                                               |
-| `ANKCFLLimit=1e13`                                     | bubble cases                    | same as the line above                                                                                                                                                                                                                                              |
-| `ANKCFLLimit=1e4`                                      | bubble cases                    | diverged                                                                                                                                                                                                                                                            |
-| `ANKCharPresCutoff=1.0` without the stall switch       | 3 bubble cases                  | 0 of 3 (3.5)                                                                                                                                                                                                                                                        |
-| `ANKColScaleUnit=True`                                 | Mach 0.089, Tu 0.03 %           | 2.3 orders after 3.5 h                                                                                                                                                                                                                                              |
-| `MFFDType="wp"` with `MFFDFunctionError=1e-12`         | Mach 0.089, Tu 0.03 %           | 3.7 orders after 3.5 h                                                                                                                                                                                                                                              |
-| `ANKLinearSolveTol` 1e-3 and 1e-6 on the floor         | Re 1e6, α 4°                    | reached in 40–170 Krylov iterations, floor unchanged                                                                                                                                                                                                                |
+| Setting                                                | Case                            | Outcome                                                                                                                                                                                      |
+| ------------------------------------------------------ | ------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `ANKCoupledSwitchTol` = `ANKSecondOrdSwitchTol` = 1e-4 | Mach 0.089, Tu 0.03 % and 0.1 % | 4.4 and 5.2 orders (3.1)                                                                                                                                                                     |
+| `ANKStallSwitchIters=10`                               | Mach 0.089, Tu 0.03 %           | 3.8 orders, wrong state (cd 41.24)                                                                                                                                                           |
+| `ANKStallSwitchIters=20`                               | Mach 0.05, Tu 0.03 %            | converges, +54 % linear iterations                                                                                                                                                           |
+| `ANKCharTimeStepType="None"` from free stream          | bubble cases                    | 2 of 6 converge (3.2)                                                                                                                                                                        |
+| `ANKCFLLimit=1e13`                                     | bubble cases                    | same as the line above                                                                                                                                                                       |
+| `ANKCFLLimit=1e4`                                      | bubble cases                    | diverged                                                                                                                                                                                     |
+| `ANKCharPresCutoff=1.0` without the stall switch       | 3 bubble cases                  | 0 of 3 (3.5)                                                                                                                                                                                 |
+| `ANKColScaleUnit=True`                                 | Mach 0.089, Tu 0.03 %           | 2.3 orders after 3.5 h                                                                                                                                                                       |
+| `MFFDType="wp"` with `MFFDFunctionError=1e-12`         | Mach 0.089, Tu 0.03 %           | 3.7 orders after 3.5 h                                                                                                                                                                       |
+| `ANKLinearSolveTol` 1e-3 and 1e-6 on the floor         | Re 1e6, α 4°                    | reached in 40–170 Krylov iterations, floor unchanged                                                                                                                                         |
 | `transitionGammaFloor` 1e-2 and 1e-4                   | 3D wing, clipped γ cells        | No better than a control restart without it: the restart re-arms the source-term restriction, and that releases the cells. The cause was a bug in that restriction, fixed in commit 4379375d |
-| `ANKUnsteadyLSTol=1.0`                                 | 3D wing-body                    | no kick-backs, same plateau (example E) |
-| Scalar dissipation with `acousticScaleFactor` = Mach   | Mach 0.05 and 0.089, Tu 0.5 %   | converges every equation and gives Mach-independent answers (cd 62.91 / 12.07 / 50.85), but 8012 lin against 4732 for matrix                                                                                                                                        |
-| Time-accurate run from a cycling state                 | Re 1e6, α 4°                    | no result: the dual-time coupled ANK never accepts a step (linear residual 1.000, CFL halved to 5e-22)                                                                                                                                                              |
+| `ANKUnsteadyLSTol=1.0`                                 | 3D wing-body                    | no kick-backs, same plateau (example E)                                                                                                                                                      |
+| Scalar dissipation with `acousticScaleFactor` = Mach   | Mach 0.05 and 0.089, Tu 0.5 %   | converges every equation and gives Mach-independent answers (cd 62.91 / 12.07 / 50.85), but 8012 lin against 4732 for matrix                                                                 |
+| Time-accurate run from a cycling state                 | Re 1e6, α 4°                    | no result: the dual-time coupled ANK never accepts a step (linear residual 1.000, CFL halved to 5e-22)                                                                                       |
 
 ## 8. Limits of this evidence
 
